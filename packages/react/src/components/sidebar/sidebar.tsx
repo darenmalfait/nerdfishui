@@ -267,7 +267,7 @@ export function Sidebar({
 				<div
 					data-sidebar="sidebar"
 					data-slot="sidebar-inner"
-					className="bg-background group-data-[variant=floating]:border-border group-data-[variant=floating]:rounded-container flex h-full w-full flex-col group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+					className="bg-background group-data-[variant=floating]:border-border group-data-[variant=floating]:rounded-container group-data-[variant=floating]:shadow-raised flex h-full w-full flex-col group-data-[variant=floating]:border"
 				>
 					{children}
 				</div>
@@ -338,7 +338,7 @@ export function SidebarInset({ className, ...props }: SidebarInsetProps) {
 			data-slot="sidebar-inset"
 			className={cn(
 				'bg-background relative flex w-full flex-1 flex-col',
-				'md:peer-data-[variant=inset]:rounded-base md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
+				'md:peer-data-[variant=inset]:rounded-base md:peer-data-[variant=inset]:shadow-raised md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
 				className,
 			)}
 			{...props}

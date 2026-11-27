@@ -70,7 +70,7 @@ export function Slider({
 				key={index}
 				data-slot="slider-thumb"
 				className={cn(
-					'border-info bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-dragging:ring-4 data-focused:ring-4 data-touched:ring-4',
+					'border-info bg-background ring-ring/20 shadow-raised block size-4 shrink-0 rounded-full border transition-[color,box-shadow] hover:ring-4 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-dragging:ring-4 data-focused:ring-4 data-touched:ring-4',
 				)}
 				onPointerDown={handlePointerDown}
 			/>
@@ -128,7 +128,7 @@ export function SliderThumb({ className, ...props }: SliderThumbProps) {
 		<SliderPrimitive.Thumb
 			data-slot="slider-thumb"
 			className={cn(
-				'border-info bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-dragging:ring-4 data-focused:ring-4 data-touched:ring-4',
+				'border-info bg-background ring-ring/20 shadow-raised block size-4 shrink-0 rounded-full border transition-[color,box-shadow] hover:ring-4 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-dragging:ring-4 data-focused:ring-4 data-touched:ring-4',
 				className,
 			)}
 			{...props}

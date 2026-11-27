@@ -76,6 +76,14 @@ const colors: ColorPaletteType[] = [
 		],
 	},
 	{
+		name: 'State',
+		colors: [
+			toColor('state-hover', 'foreground'),
+			toColor('state-selected', 'foreground'),
+			toColor('state-active', 'foreground'),
+		],
+	},
+	{
 		name: 'Chart',
 		colors: [1, 2, 3, 4, 5].map((step) =>
 			toColor(`chart-${step}`, 'foreground'),

@@ -148,7 +148,7 @@ export function ComboboxPopup({ className, ...props }: ComboboxPopupProps) {
 				'p-popover-compact',
 				'max-h-[min(var(--available-height),20rem)] w-(--anchor-width) max-w-(--available-width)',
 				'scroll-pt-best-friends scroll-pb-best-friends overflow-y-auto overscroll-contain bg-[canvas]',
-				'border-border bg-surface text-foreground rounded-popover border shadow-md shadow-black/5',
+				'border-border bg-surface text-foreground rounded-popover shadow-floating border',
 				'origin-(--transform-origin) transition-[transform,scale,opacity] data-ending-style:scale-90',
 				'data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
 				className,

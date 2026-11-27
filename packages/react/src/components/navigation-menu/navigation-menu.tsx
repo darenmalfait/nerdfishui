@@ -174,7 +174,7 @@ export function NavigationMenuPopup({
 	return (
 		<NavigationMenuPrimitive.Popup
 			className={cn(
-				'data-[ending-style]:easing-[ease] bg-surface outline-border xs:w-[var(--popup-width)] rounded-popover data-ending-style:duration-fast relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) shadow-lg outline-1 transition-[opacity,transform,width,height,scale,translate] duration-(--duration) ease-(--easing) data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
+				'data-[ending-style]:easing-[ease] bg-surface outline-border xs:w-[var(--popup-width)] rounded-popover data-ending-style:duration-fast shadow-floating relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) outline-1 transition-[opacity,transform,width,height,scale,translate] duration-(--duration) ease-(--easing) data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
 				className,
 			)}
 			{...props}

@@ -205,7 +205,7 @@ export function ChartTooltipContent({
 	return (
 		<div
 			className={cn(
-				'border-border bg-background-secondary rounded-compact gap-best-friends p-best-friends grid min-w-[8rem] items-start border text-xs shadow-xl',
+				'border-border bg-background-secondary rounded-compact gap-best-friends p-best-friends shadow-floating grid min-w-[8rem] items-start border text-xs',
 				className,
 			)}
 		>

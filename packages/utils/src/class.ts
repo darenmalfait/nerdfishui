@@ -46,6 +46,7 @@ const twMerge = extendTailwindMerge<'nest-radius' | 'nest-inset'>({
 				'marquee-vertical',
 			],
 			ease: ['standard'],
+			shadow: ['hairline', 'raised', 'floating', 'overlay'],
 		},
 		classGroups: {
 			duration: [

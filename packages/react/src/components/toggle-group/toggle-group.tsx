@@ -44,7 +44,7 @@ export function ToggleGroup({
 			data-spacing={spacing}
 			style={{ ...style, '--gap': spacing } as unknown as CSSProperties}
 			className={cn(
-				'group/toggle-group flex items-center gap-1 data-[variant=outline]:shadow-xs',
+				'group/toggle-group data-[variant=outline]:shadow-hairline flex items-center gap-1',
 				'gap-[--spacing(var(--gap))]',
 				className,
 			)}

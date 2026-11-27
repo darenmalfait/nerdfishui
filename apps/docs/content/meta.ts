@@ -10,6 +10,7 @@ export default defineMeta({
 		'colors',
 		'spacing',
 		'radius',
+		'elevation',
 		'typography',
 		'duration',
 		'easing',

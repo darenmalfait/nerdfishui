@@ -55,7 +55,7 @@ export function DropdownMenuContent({
 				<BaseMenu.Popup
 					data-slot="dropdown-menu-content"
 					className={cn(
-						'bg-surface border-border p-best-friends rounded-popover border shadow-md',
+						'bg-surface border-border p-best-friends rounded-popover shadow-floating border',
 						'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 text-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 min-w-[12rem] origin-(--transform-origin) overflow-hidden',
 						className,
 					)}
@@ -280,7 +280,7 @@ export function DropdownMenuSubContent({
 				<BaseMenu.Popup
 					data-slot="dropdown-menu-content"
 					className={cn(
-						'border-border bg-surface text-foreground rounded-popover p-popover-compact border shadow-md',
+						'border-border bg-surface text-foreground rounded-popover p-popover-compact shadow-floating border',
 						'min-w-[12rem] origin-(--transform-origin) overflow-hidden',
 						'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
 						className,

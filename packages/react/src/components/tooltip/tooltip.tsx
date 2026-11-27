@@ -66,7 +66,7 @@ export function TooltipContent({
 				<TooltipPrimitive.Popup
 					data-slot="tooltip-content"
 					className={cn(
-						'bg-inverse text-on-inverse outline-border rounded-compact px-friends py-best-friends w-fit origin-(--transform-origin) text-xs text-balance shadow-sm outline -outline-offset-1 transition-[transform,scale,opacity] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
+						'bg-inverse text-on-inverse outline-border rounded-compact px-friends py-best-friends shadow-floating w-fit origin-(--transform-origin) text-xs text-balance outline -outline-offset-1 transition-[transform,scale,opacity] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
 						className,
 					)}
 					{...props}

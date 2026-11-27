@@ -55,7 +55,7 @@ export function InputOTPSlot({
 			className={cn(
 				inputVariants({ size: 'md' }),
 				'relative flex size-12 items-center justify-center',
-				'text-sm shadow-xs transition focus-visible:outline-none data-[active=true]:z-10 data-[active=true]:ring-[3px]',
+				'shadow-hairline text-sm transition focus-visible:outline-none data-[active=true]:z-10 data-[active=true]:ring-[3px]',
 				'data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive',
 				className,
 			)}

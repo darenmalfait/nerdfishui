@@ -208,7 +208,7 @@ const filterRemoveButtonVariants = cva(
 
 const filterAddButtonVariants = cva(
 	[
-		'inline-flex items-center shrink-0 justify-center transition text-foreground shadow-xs shadow-black/5',
+		'inline-flex items-center shrink-0 justify-center transition text-foreground shadow-hairline',
 		'[&_svg:not([role=img]):not([class*=text-]):not([class*=opacity-])]:opacity-60',
 	],
 	{
@@ -452,7 +452,7 @@ const filtersContainerVariants = cva(
 	},
 )
 
-const filterItemVariants = cva('flex items-center shadow-xs shadow-black/5', {
+const filterItemVariants = cva('flex items-center shadow-hairline', {
 	variants: {
 		variant: {
 			solid: 'gap-px',

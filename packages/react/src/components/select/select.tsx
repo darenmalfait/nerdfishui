@@ -111,7 +111,7 @@ export function SelectContent({
 						'relative max-h-(--available-height) min-w-(--anchor-width) overflow-x-hidden overflow-y-auto',
 						'p-popover-compact bg-surface text-foreground rounded-popover',
 						'origin-(--transform-origin)',
-						'border-border border shadow-md',
+						'border-border shadow-floating border',
 						'data-open:animate-in data-closed:animate-out',
 						'data-closed:fade-out-0 data-open:fade-in-0',
 						'data-closed:zoom-out-95 data-open:zoom-in-95',

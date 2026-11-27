@@ -27,6 +27,21 @@
 	--border-strong: oklch(0.8638 0.0134 251.57);
 	--ring: oklch(0.8638 0.0134 251.57);
 
+	/* Interaction tints of the foreground color, for hover, selected and
+	   pressed backgrounds on any neutral surface. */
+	--state-hover: oklch(0.1798 0.0158 227.42 / 5%);
+	--state-selected: oklch(0.1798 0.0158 227.42 / 10%);
+	--state-active: oklch(0.1798 0.0158 227.42 / 15%);
+
+	/* Elevation: pair with a hairline border; the shadow only adds depth. */
+	--elevation-hairline: 0 1px 2px 0 oklch(0 0 0 / 5%);
+	--elevation-raised:
+		0 1px 2px 0 oklch(0 0 0 / 4%), 0 2px 8px -2px oklch(0 0 0 / 6%);
+	--elevation-floating:
+		0 1px 2px 0 oklch(0 0 0 / 4%), 0 12px 32px -8px oklch(0 0 0 / 12%);
+	--elevation-overlay:
+		0 2px 6px 0 oklch(0 0 0 / 4%), 0 24px 56px -12px oklch(0 0 0 / 20%);
+
 	--accent: oklch(0.2897 0.0641 268.67);
 	--on-accent: oklch(1 0 0);
 
@@ -89,6 +104,19 @@
 	--border-strong: oklch(0.4812 0.0138 264.44);
 	--ring: oklch(0.4187 0.0112 258.36);
 
+	--state-hover: oklch(0.9113 0.0052 247.88 / 6%);
+	--state-selected: oklch(0.9113 0.0052 247.88 / 11%);
+	--state-active: oklch(0.9113 0.0052 247.88 / 16%);
+
+	/* Dark backgrounds swallow soft shadows, so these are stronger. */
+	--elevation-hairline: 0 1px 2px 0 oklch(0 0 0 / 30%);
+	--elevation-raised:
+		0 1px 2px 0 oklch(0 0 0 / 25%), 0 2px 8px -2px oklch(0 0 0 / 30%);
+	--elevation-floating:
+		0 1px 2px 0 oklch(0 0 0 / 30%), 0 12px 32px -8px oklch(0 0 0 / 45%);
+	--elevation-overlay:
+		0 2px 6px 0 oklch(0 0 0 / 30%), 0 24px 56px -12px oklch(0 0 0 / 55%);
+
 	--accent: oklch(0.7372 0.0636 268.54);
 	--on-accent: oklch(1 0 0);
 
@@ -138,6 +166,10 @@
 	--color-border-strong: var(--border-strong);
 	--color-ring: var(--ring);
 
+	--color-state-hover: var(--state-hover);
+	--color-state-selected: var(--state-selected);
+	--color-state-active: var(--state-active);
+
 	--color-accent: var(--accent);
 	--color-on-accent: var(--on-accent);
 
@@ -183,6 +215,11 @@
 	--radius-base: 12px;
 	--radius-container: 16px;
 	--radius-page: 32px;
+
+	--shadow-hairline: var(--elevation-hairline);
+	--shadow-raised: var(--elevation-raised);
+	--shadow-floating: var(--elevation-floating);
+	--shadow-overlay: var(--elevation-overlay);
 
 	--spacing: 0.25rem;
 
