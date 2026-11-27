@@ -23,7 +23,7 @@
     "./walk-object": "./src/walk-object.ts"
   },
   "scripts": {
-    "build": "tsx ../../scripts/build/main.ts --dts",
+    "build": "tsx ../../scripts/build/main.ts --dts --clean",
     "build:fast": "tsx ../../scripts/build/main.ts",
     "clean": "rm -rf node_modules .turbo",
     "dev": "pnpm build:fast --watch",
