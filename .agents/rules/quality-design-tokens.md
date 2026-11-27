@@ -55,6 +55,9 @@ readable on every neutral surface. `X-container` is a tinted `X` background for
 
 - Radius: `rounded-compact` · `rounded-base` · `rounded-container` ·
   `rounded-page`
+- New spacing / radius / duration / ease / animate theme key: also add it to
+  the `extendTailwindMerge` lists in `packages/utils/src/class.ts`, or `cn`
+  won't merge it with conflicting classes.
 - Nested corners: never hand-write `rounded-[calc(…radius…-…padding…)]`. The
   parent declares `nest-radius-{radius}` + `nest-inset-{spacing}`, and the child
   uses `rounded-inner`. Items inside a popover need no declaration.

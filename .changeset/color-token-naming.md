@@ -44,4 +44,6 @@ New nested-corner utilities: the parent declares `nest-radius-{radius}` and `nes
 
 `--color-gray-500` is now defined. Before, `*-gray-500` fell back to Tailwind's default gray.
 
+With `cn` now merging design-system classes (see `@nerdfish/utils`), variant overrides that never applied now do. Attachment `size="xs"` uses `rounded-base` (12px, was 16px), and Tabs `variant="line"` list gaps are 36 / 32 / 16 / 16px for lg / md / sm / xs (were 24 / 16 / 8 / 4px). A `className` override of spacing or radius on any component now wins reliably.
+
 Fixes: classes that matched no token now work (empty icon background, date-field invalid text, context-menu open sub-trigger). The sidebar `outline` menu button now shows its 1px ring.
