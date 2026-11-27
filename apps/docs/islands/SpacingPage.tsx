@@ -7,47 +7,47 @@ const spacing: SpacingType[] = [
 	{
 		name: 'spacing-bff',
 		variable: 'var(--spacing-bff)',
-		description: '0.25x',
+		description: '4px · tight gaps, icon-to-text, extra-small padding',
 	},
 	{
 		name: 'spacing-best-friends',
 		variable: 'var(--spacing-best-friends)',
-		description: '0.5x',
+		description: '8px · small gaps and padding, menu items, compact controls',
 	},
 	{
 		name: 'spacing-friends',
 		variable: 'var(--spacing-friends)',
-		description: '1x',
+		description: '16px · the default gap and padding',
 	},
 	{
 		name: 'spacing-casual',
 		variable: 'var(--spacing-casual)',
-		description: '1.5x',
+		description: '24px · between groups and inside dialogs',
 	},
 	{
-		name: '',
+		name: 'spacing-proximity-2',
 		variable: 'var(--spacing-proximity-2)',
-		description: '2x',
+		description: '32px · between related sections',
 	},
 	{
-		name: '',
+		name: 'spacing-proximity-3',
 		variable: 'var(--spacing-proximity-3)',
-		description: '3x',
+		description: '48px · between page sections',
 	},
 	{
 		name: 'spacing-acquaintances',
 		variable: 'var(--spacing-acquaintances)',
-		description: '4x',
+		description: '64px · large layout gaps',
 	},
 	{
 		name: 'spacing-distant',
 		variable: 'var(--spacing-distant)',
-		description: '5x',
+		description: '80px · page-level spacing',
 	},
 	{
 		name: 'spacing-strangers',
 		variable: 'var(--spacing-strangers)',
-		description: '7.5x',
+		description: '120px · hero and landing-page spacing',
 	},
 ]
 
@@ -56,7 +56,7 @@ export default function SpacingPage() {
 		<div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
 				{spacing.map((item) => (
-					<Spacing key={item.description} spacing={item} />
+					<Spacing key={item.name} spacing={item} />
 				))}
 			</div>
 		</div>

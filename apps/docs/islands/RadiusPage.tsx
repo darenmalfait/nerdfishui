@@ -21,6 +21,11 @@ const radii: RadiusType[] = [
 		description:
 			'Use for bigger elements, when the element contains other elements.',
 	},
+	{
+		name: 'rounded-page',
+		variable: 'var(--radius-page)',
+		description: 'Use for sheets and dialogs: the largest layers on a page.',
+	},
 ]
 
 export default function RadiusPage() {

@@ -7,6 +7,15 @@ export function ColorPalette({ colorPalette }: { colorPalette: ColorPalette }) {
 			<div className="flex items-center">
 				<div className="flex-1 pl-1 text-sm font-medium">
 					<h2 className="typography-heading-sm">{colorPalette.name}</h2>
+					{colorPalette.description ? (
+						<p className="typography-body text-foreground-muted mt-best-friends max-w-xl font-normal">
+							{colorPalette.description
+								.split('`')
+								.map((part, index) =>
+									index % 2 === 1 ? <code key={index}>{part}</code> : part,
+								)}
+						</p>
+					) : null}
 				</div>
 			</div>
 			<div className="gap-friends py-friends sm:gap-best-friends flex flex-col sm:flex-row">

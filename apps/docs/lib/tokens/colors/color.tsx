@@ -22,7 +22,7 @@ export function Color({ color }: { color: Color }) {
 	return (
 		<button
 			key={color.className}
-			className="group rounded-base gap-best-friends text-foreground sm:max-w-28.75&>svg]:absolute relative flex w-full flex-1 cursor-pointer flex-col [&>svg]:absolute [&>svg]:top-4 [&>svg]:right-4 [&>svg]:z-10 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:opacity-0 [&>svg]:transition-opacity"
+			className="group rounded-base gap-best-friends text-foreground relative flex w-full flex-1 cursor-pointer flex-col sm:max-w-28.75 [&>svg]:absolute [&>svg]:top-4 [&>svg]:right-4 [&>svg]:z-10 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:opacity-0 [&>svg]:transition-opacity"
 			data-last-copied={copiedText === color.className}
 			onClick={async () => {
 				await handleCopy(color.className)
@@ -31,17 +31,17 @@ export function Color({ color }: { color: Color }) {
 			}}
 			style={
 				{
-					'--text': color.foreground,
+					'--swatch-fg': color.foreground,
 					'--bg': color.variable,
 				} as CSSProperties
 			}
 		>
 			{!!copiedText ? (
-				<CheckIcon className="text-(--text) group-hover:opacity-100 group-data-[last-copied=true]:opacity-100" />
+				<CheckIcon className="text-(--swatch-fg) group-hover:opacity-100 group-data-[last-copied=true]:opacity-100" />
 			) : (
-				<ClipboardIcon className="text-(--text) group-hover:opacity-100" />
+				<ClipboardIcon className="text-(--swatch-fg) group-hover:opacity-100" />
 			)}
-			<div className="after:border-input rounded-base after:rounded-base md:rounded-base aspect-3/1 w-full flex-1 bg-(--bg) sm:aspect-2/3 sm:h-auto sm:w-auto" />
+			<div className="border-border rounded-base aspect-3/1 w-full flex-1 border bg-(--bg) sm:aspect-2/3 sm:h-auto sm:w-auto" />
 			<div className="gap-bff flex w-full flex-1 flex-col items-center justify-start">
 				<span className="text-foreground-muted group-hover:text-foreground group-data-[last-copied=true]:text-foreground line-clamp-1 flex font-mono text-xs tabular-nums transition-colors">
 					{color.name}

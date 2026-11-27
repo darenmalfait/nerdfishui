@@ -11,6 +11,7 @@ export type Color = z.infer<typeof colorSchema>
 
 export const colorPaletteSchema = z.object({
 	name: z.string(),
+	description: z.string().optional(),
 	colors: z.array(colorSchema),
 })
 

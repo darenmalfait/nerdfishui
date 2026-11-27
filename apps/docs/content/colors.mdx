@@ -1,9 +1,46 @@
 ---
 title: 'Colors'
-description: 'Color tokens used across the design system.'
+description: 'Semantic color tokens, how they pair up, and when to use which.'
 sidebar:
   label: 'Colors'
   order: 4
 ---
 
+Every color is a role, not a hue. Use the utility for the role you need (`bg-surface`, `text-foreground-muted`) and the theme takes care of light and dark mode.
+
+## Naming
+
+| Pattern                          | Meaning                                                     | Example                                    |
+| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
+| `X` / `on-X`                     | `on-X` is guaranteed readable on `X`.                       | `bg-accent text-on-accent`                 |
+| `foreground-*`                   | Readable on every neutral background and surface.           | `bg-surface text-foreground-muted`         |
+| `X-container` / `on-X-container` | A soft tint of `X`, with its readable text color.           | `bg-info-container text-on-info-container` |
+| `inverse` / `on-inverse`         | The opposite of the page, for tooltips and strong emphasis. | `bg-inverse text-on-inverse`               |
+| `state-*`                        | Interaction tints for hover, selected and pressed.          | `hover:bg-state-hover`                     |
+
+```tsx
+<button className="bg-accent text-on-accent">Save</button>
+<div className="bg-warning-container text-on-warning-container">Check your input</div>
+<li className="hover:bg-state-hover data-selected:bg-state-selected">Item</li>
+```
+
+Click a swatch to copy its class.
+
 <ColorsPage />
+
+## Theming
+
+Override the theme variables (without the `--color-` prefix) for light and dark mode. Values are the raw colors; the utilities follow.
+
+```css
+:root {
+	--accent: oklch(0.45 0.15 265);
+	--on-accent: oklch(1 0 0);
+}
+
+.dark,
+:root[data-theme='dark'] {
+	--accent: oklch(0.75 0.1 265);
+	--on-accent: oklch(0.18 0.02 265);
+}
+```
