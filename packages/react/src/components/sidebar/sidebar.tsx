@@ -512,7 +512,7 @@ export function SidebarMenuItem({ className, ...props }: SidebarMenuItemProps) {
 }
 
 const sidebarMenuButtonVariants = cva(
-	'peer/menu-button flex w-full items-center gap-best-friends overflow-hidden rounded-compact p-best-friends text-left text-sm outline-hidden ring-ring transition-[width,height,padding] hover:bg-state-hover hover:text-foreground focus-visible:ring-2 active:bg-state-selected active:text-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-state-selected data-[active=true]:font-medium data-[active=true]:text-foreground data-[state=open]:hover:bg-state-active data-[state=open]:hover:text-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+	'peer/menu-button flex w-full items-center gap-best-friends overflow-hidden rounded-compact p-best-friends text-left text-sm outline-hidden ring-ring transition-[width,height,padding] hover:bg-state-hover hover:text-foreground focus-visible:ring-2 active:bg-state-selected active:text-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-state-selected data-[active=true]:font-medium data-[active=true]:text-foreground data-popup-open:hover:bg-state-active data-popup-open:hover:text-foreground data-panel-open:hover:bg-state-active data-panel-open:hover:text-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
 	{
 		variants: {
 			variant: {
@@ -609,7 +609,7 @@ export function SidebarMenuAction({
 				'peer-data-[size=lg]/menu-button:top-2.5',
 				'group-data-[collapsible=icon]:hidden',
 				showOnHover &&
-					'peer-data-[active=true]/menu-button:text-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0',
+					'peer-data-[active=true]/menu-button:text-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-popup-open:opacity-100 md:opacity-0',
 				className,
 			),
 			...props,

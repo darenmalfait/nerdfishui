@@ -253,14 +253,14 @@ const filterAddButtonVariants = cva(
 
 const filterOperatorVariants = cva(
 	[
-		'transition text-foreground-muted hover:text-foreground data-[state=open]:text-foreground shrink-0 flex items-center relative focus-visible:z-1',
+		'transition text-foreground-muted hover:text-foreground data-popup-open:text-foreground shrink-0 flex items-center relative focus-visible:z-1',
 	],
 	{
 		variants: {
 			variant: {
 				solid: 'bg-background-muted',
 				outline:
-					'bg-background border border-border border-e-0 hover:bg-background-muted data-[state=open]:bg-background-muted [&+[data-slot=filters-remove]]:border-s',
+					'bg-background border border-border border-e-0 hover:bg-background-muted data-popup-open:bg-background-muted [&+[data-slot=filters-remove]]:border-s',
 			},
 			size: {
 				xs: filterSizeVariants({ size: 'xs' }),
@@ -1643,7 +1643,7 @@ interface FiltersProps<T = unknown> {
 	addButtonClassName?: string
 	addButton?: ReactNode
 	variant?: 'solid' | 'outline'
-	size?: 'md' | 'md' | 'lg'
+	size?: 'md' | 'lg'
 	radius?: 'md' | 'full'
 	i18n?: Partial<FiltersI18nConfig>
 	showSearchInput?: boolean
