@@ -59,7 +59,7 @@ export default function NavigationMenuExample() {
 								<NavigationMenuLink
 									render={
 										<a
-											className="from-muted/50 to-muted rounded-[calc(var(--radius-base)-theme(padding.best-friends))] flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline select-none focus:shadow-md focus-visible:outline-hidden"
+											className="from-background-muted/50 to-background-muted rounded-inner flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline select-none focus:shadow-md focus-visible:outline-hidden"
 											href="/"
 										/>
 									}

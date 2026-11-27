@@ -140,7 +140,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
 			data-slot="select-item"
 			className={cn(
 				"data-highlighted:bg-inverse data-highlighted:text-on-inverse data-highlighted:[&_svg:not([class*='text-'])]:text-on-inverse [&_svg:not([class*='text-'])]:text-foreground-muted gap-best-friends *:[span]:last:gap-best-friends pl-best-friends relative flex w-full cursor-default items-center pr-8 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center",
-				'py-best-friends rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+				'py-best-friends rounded-inner',
 				className,
 			)}
 			{...props}

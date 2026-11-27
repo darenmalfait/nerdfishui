@@ -18,13 +18,13 @@ export default function CardBlurredExample() {
 
 	return (
 		<div className="p-acquaintances rounded-container from-info/80 to-info/90 bg-linear-to-tr">
-			<Card className="bg-blurred text-on-info border-none">
+			<Card className="bg-blurred text-on-info nest-radius-container nest-inset-friends border-none">
 				<CardContent>
 					<div className="grid grid-cols-12 items-center justify-center gap-4">
 						<div className="relative col-span-4">
 							<img
 								alt="Album cover"
-								className="rounded-[calc(var(--radius-container)-theme(padding.friends))] object-cover"
+								className="rounded-inner object-cover"
 								height={200}
 								width={200}
 								src="https://avatars.githubusercontent.com/u/92470693"

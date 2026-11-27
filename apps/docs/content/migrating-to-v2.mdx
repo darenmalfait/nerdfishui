@@ -1,6 +1,6 @@
 ---
 title: 'Migrating to v2'
-description: 'Replace v1 color tokens with the v2 names.'
+description: 'Replace v1 color tokens with the v2 names, and adopt the new nested-radius utilities.'
 sidebar:
   label: 'Migrating to v2'
   order: 10
@@ -112,6 +112,10 @@ const manual = [
 	],
 	[/--subtext-1\b/, 'removed: use --foreground-subtle or --foreground-muted'],
 	[/--accent-muted\b/, 'removed: use bg-accent/10 or --accent with opacity'],
+	[
+		/rounded-\[calc\(/,
+		'nested radius: consider nest-radius-* / nest-inset-* + rounded-inner',
+	],
 	[
 		/\b(?:text|bg|border|fill|stroke)-(?:accent|destructive|success|info|warning)-foreground\b/,
 		'not a Nerdfish token (never was): use on-accent / on-destructive / …',
@@ -278,7 +282,25 @@ Only needed if you override the theme in your own CSS (`:root { … }` / `.dark 
 }
 ```
 
-## 4. Behavior changes
+## 4. Nested corners
+
+Replace hand-written `rounded-[calc(…radius… - …padding…)]` with `rounded-inner`. The parent declares its radius and padding; the child gets the radius minus the padding (never below 0).
+
+```tsx
+// v1
+<div className="rounded-container p-best-friends">
+	<img className="rounded-[calc(var(--radius-container)-theme(padding.best-friends))]" />
+</div>
+
+// v2
+<div className="rounded-container p-best-friends nest-radius-container nest-inset-best-friends">
+	<img className="rounded-inner" />
+</div>
+```
+
+Without a declaration, `rounded-inner` assumes a popover (`rounded-popover` + `p-popover-compact`), so items inside a menu or popover need only `rounded-inner`.
+
+## 5. Behavior changes
 
 - **Sidebar** `outline` menu buttons now show their 1px ring.
 - **`--spacing` is `0.25rem`** (was `4px`). Same size at the default font size; spacing now scales when users change their browser font size.

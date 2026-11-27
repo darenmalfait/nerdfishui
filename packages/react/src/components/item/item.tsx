@@ -28,7 +28,7 @@ export function ItemSeparator({ className, ...props }: ItemSeparatorProps) {
 }
 
 export const itemVariants = cva(
-	'group/item flex items-center border text-sm rounded-base transition-colors [a]:hover:bg-inverse/10 [a]:transition-colors duration-fast-min flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+	'group/item flex items-center border text-sm rounded-base nest-radius-base [&_[data-slot=item-media]]:rounded-inner transition-colors [a]:hover:bg-inverse/10 [a]:transition-colors duration-fast-min flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
 	{
 		variants: {
 			variant: {
@@ -37,9 +37,8 @@ export const itemVariants = cva(
 				muted: 'border-transparent bg-background-muted',
 			},
 			size: {
-				default:
-					'p-friends gap-friends [&_[data-slot=item-media]]:rounded-[calc(theme(borderRadius.base)-theme(padding.friends))]',
-				sm: 'p-best-friends gap-best-friends [&_[data-slot=item-media]]:rounded-[calc(theme(borderRadius.base)-theme(padding.best-friends))]',
+				default: 'p-friends nest-inset-friends gap-friends',
+				sm: 'p-best-friends nest-inset-best-friends gap-best-friends',
 			},
 		},
 		defaultVariants: {

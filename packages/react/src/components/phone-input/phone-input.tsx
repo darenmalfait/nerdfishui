@@ -192,7 +192,7 @@ function CountrySelect({
 					value={searchValue}
 					onChange={(e) => setSearchValue(e.target.value)}
 					className={cn([
-						'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]!',
+						'rounded-inner!',
 						'border-0 bg-transparent shadow-none',
 						'focus-visible:border-border focus-visible:ring-0 focus-visible:ring-offset-0',
 					])}

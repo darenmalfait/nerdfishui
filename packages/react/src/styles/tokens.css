@@ -8,6 +8,7 @@
  */
 @import './duration.css';
 @import './easing.css';
+@import './radius.css';
 
 :root {
 	--background: oklch(1 0 0);

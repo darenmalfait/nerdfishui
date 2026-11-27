@@ -808,7 +808,7 @@ function SelectOptionsPopover<T = unknown>({
 									<CommandItem
 										key={String(option.value)}
 										className={cn(
-											'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+											'rounded-inner',
 											'group flex items-center gap-2',
 										)}
 										onSelect={() => {
@@ -847,7 +847,7 @@ function SelectOptionsPopover<T = unknown>({
 										<CommandItem
 											key={String(option.value)}
 											className={cn(
-												'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+												'rounded-inner',
 												'group flex items-center gap-2',
 											)}
 											value={option.label}
@@ -961,7 +961,7 @@ function SelectOptionsPopover<T = unknown>({
 									<CommandItem
 										key={String(option.value)}
 										className={cn(
-											'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+											'rounded-inner',
 											'group flex items-center gap-2',
 										)}
 										onSelect={() => {
@@ -993,7 +993,7 @@ function SelectOptionsPopover<T = unknown>({
 										<CommandItem
 											key={String(option.value)}
 											className={cn(
-												'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+												'rounded-inner',
 												'group flex items-center gap-2',
 											)}
 											value={option.label}
@@ -1451,7 +1451,7 @@ function FilterValueSelector<T = unknown>({
 									<CommandItem
 										key={String(option.value)}
 										className={cn(
-											'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+											'rounded-inner',
 											'group flex items-center gap-2',
 										)}
 										onSelect={() => {
@@ -1482,7 +1482,7 @@ function FilterValueSelector<T = unknown>({
 										<CommandItem
 											key={String(option.value)}
 											className={cn(
-												'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+												'rounded-inner',
 												'group flex items-center gap-2',
 											)}
 											value={option.label}
@@ -1990,7 +1990,7 @@ export function Filters<T = unknown>({
 																	<CommandItem
 																		key={field.key}
 																		className={cn(
-																			'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+																			'rounded-inner',
 																			'group flex items-center gap-2',
 																		)}
 																		onSelect={() =>
@@ -2045,7 +2045,7 @@ export function Filters<T = unknown>({
 																	<CommandItem
 																		key={field.key}
 																		className={cn(
-																			'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+																			'rounded-inner',
 																			'group flex items-center gap-2',
 																		)}
 																		onSelect={() =>
@@ -2074,7 +2074,7 @@ export function Filters<T = unknown>({
 													<CommandItem
 														key={field.key}
 														className={cn(
-															'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+															'rounded-inner',
 															'group flex items-center gap-2',
 														)}
 														onSelect={() => field.key && addFilter(field.key)}

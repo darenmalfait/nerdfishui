@@ -90,7 +90,7 @@ export function DropdownMenuItem({
 			data-variant={variant}
 			className={cn(
 				'focus:bg-inverse focus:text-on-inverse p-popover-compact',
-				'rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
+				'rounded-inner',
 				"data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive-container/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! focus:data-[variant=destructive]:*:[svg]:text-destructive! focus:[&_svg:not([class*='text-'])]:text-on-inverse [&_svg:not([class*='text-'])]:text-foreground-muted gap-best-friends relative flex cursor-default items-center px-2 py-1.5 text-sm transition select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
@@ -166,7 +166,7 @@ export function DropdownMenuCheckboxItem({
 			data-slot="dropdown-menu-checkbox-item"
 			className={cn(
 				'focus:bg-inverse focus:text-on-inverse p-best-friends',
-				'rounded-[calc(var(--radius-base)-theme(padding.best-friends))]',
+				'rounded-inner',
 				"relative flex cursor-default items-center py-1.5 pr-2 pl-8 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
@@ -207,7 +207,7 @@ export function DropdownMenuRadioItem({
 			data-slot="dropdown-menu-radio-item"
 			className={cn(
 				'focus:bg-inverse focus:text-on-inverse p-best-friends',
-				'rounded-[calc(var(--radius-base)-theme(padding.best-friends))]',
+				'rounded-inner',
 				"relative flex cursor-default items-center pl-8 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
@@ -245,7 +245,7 @@ export function DropdownMenuSubTrigger({
 			data-inset={inset}
 			className={cn(
 				'focus:bg-inverse focus:text-on-inverse p-best-friends',
-				'rounded-[calc(var(--radius-base)-theme(padding.best-friends))]',
+				'rounded-inner',
 				'data-popup-open:bg-inverse data-popup-open:text-on-inverse flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-inset:pl-8',
 				"[&_svg:not([class*='text-'])]:text-foreground-muted gap-best-friends relative flex cursor-default items-center px-2 py-1.5 text-sm transition select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition [&_svg:not([class*='size-'])]:size-4",
 				className,

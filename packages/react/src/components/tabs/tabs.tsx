@@ -8,7 +8,7 @@ import { type ComponentProps, createContext, use } from 'react'
 const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
 	variants: {
 		variant: {
-			default: 'bg-background-muted p-bff',
+			default: 'bg-background-muted nest-radius-compact',
 			button: '',
 			line: 'border-b border-border',
 		},
@@ -24,10 +24,26 @@ const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
 		},
 	},
 	compoundVariants: [
-		{ variant: 'default', size: 'lg', className: 'p-best-friends gap-casual' },
-		{ variant: 'default', size: 'md', className: 'p-pff gap-friends' },
-		{ variant: 'default', size: 'sm', className: 'p-pff gap-best-friends' },
-		{ variant: 'default', size: 'xs', className: 'p-pff gap-bff' },
+		{
+			variant: 'default',
+			size: 'lg',
+			className: 'p-best-friends nest-inset-best-friends gap-casual',
+		},
+		{
+			variant: 'default',
+			size: 'md',
+			className: 'p-bff nest-inset-bff gap-friends',
+		},
+		{
+			variant: 'default',
+			size: 'sm',
+			className: 'p-bff nest-inset-bff gap-best-friends',
+		},
+		{
+			variant: 'default',
+			size: 'xs',
+			className: 'p-bff nest-inset-bff gap-bff',
+		},
 
 		{
 			variant: 'default',
@@ -100,26 +116,22 @@ const tabsTriggerVariants = cva(
 			{
 				variant: 'default',
 				size: 'lg',
-				className:
-					'py-best-friends px-friends rounded-[calc(theme(borderRadius.compact)-theme(padding.best-friends))]',
+				className: 'py-best-friends px-friends rounded-inner',
 			},
 			{
 				variant: 'default',
 				size: 'md',
-				className:
-					'py-best-friends px-friends rounded-[calc(theme(borderRadius.compact)-theme(padding.bff))]',
+				className: 'py-best-friends px-friends rounded-inner',
 			},
 			{
 				variant: 'default',
 				size: 'sm',
-				className:
-					'py-bff px-best-friends rounded-[calc(theme(borderRadius.compact)-theme(padding.bff))]',
+				className: 'py-bff px-best-friends rounded-inner',
 			},
 			{
 				variant: 'default',
 				size: 'xs',
-				className:
-					'py-1 px-2 rounded-[calc(theme(borderRadius.compact)-theme(padding.bff))]',
+				className: 'py-1 px-2 rounded-inner',
 			},
 
 			{

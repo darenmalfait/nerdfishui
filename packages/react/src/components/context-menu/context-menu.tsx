@@ -66,7 +66,7 @@ export function ContextMenuSubTrigger({
 			data-slot="context-menu-sub-trigger"
 			data-inset={inset}
 			className={cn(
-				"focus:bg-inverse focus:text-on-inverse data-[state=open]:bg-inverse data-[state=open]:text-on-inverse rounded-[calc(var(--radius-base)-theme(padding.best-friends))] px-best-friends py-best-friends flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+				"focus:bg-inverse focus:text-on-inverse data-[state=open]:bg-inverse data-[state=open]:text-on-inverse rounded-inner px-best-friends py-best-friends flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
 				className,
 			)}
 			{...props}
@@ -198,7 +198,7 @@ export function ContextMenuItem({
 			data-inset={inset}
 			data-variant={variant}
 			className={cn(
-				"focus:bg-inverse focus:text-on-inverse data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! [&_svg:not([class*='text-'])]:text-foreground-muted rounded-[calc(var(--radius-base)-theme(padding.best-friends))] px-best-friends py-best-friends gap-best-friends relative flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"focus:bg-inverse focus:text-on-inverse data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! [&_svg:not([class*='text-'])]:text-foreground-muted rounded-inner px-best-friends py-best-friends gap-best-friends relative flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...props}
@@ -219,7 +219,7 @@ export function ContextMenuCheckboxItem({
 		<ContextMenuPrimitive.CheckboxItem
 			data-slot="context-menu-checkbox-item"
 			className={cn(
-				"focus:bg-inverse focus:text-on-inverse rounded-[calc(var(--radius-base)-theme(padding.best-friends))] py-best-friends gap-best-friends relative flex cursor-default items-center ps-7 pe-2 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"focus:bg-inverse focus:text-on-inverse rounded-inner py-best-friends gap-best-friends relative flex cursor-default items-center ps-7 pe-2 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			checked={checked}
@@ -247,7 +247,7 @@ export function ContextMenuRadioItem({
 		<ContextMenuPrimitive.RadioItem
 			data-slot="context-menu-radio-item"
 			className={cn(
-				"focus:bg-inverse focus:text-on-inverse rounded-[calc(var(--radius-base)-theme(padding.best-friends))] py-best-friends gap-best-friends relative flex cursor-default items-center ps-7 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"focus:bg-inverse focus:text-on-inverse rounded-inner py-best-friends gap-best-friends relative flex cursor-default items-center ps-7 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...props}

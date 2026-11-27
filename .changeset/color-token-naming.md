@@ -40,6 +40,8 @@ Added: `border-strong`.
 
 `--spacing` is now `0.25rem` instead of `4px`. It matches at the default font size, and spacing now scales with the user's font size.
 
+New nested-corner utilities: the parent declares `nest-radius-{radius}` and `nest-inset-{spacing}`, and children use `rounded-inner` (parent radius minus inset, never below 0). Without a declaration, `rounded-inner` assumes the popover pairing. Menu items, tabs triggers, item media and toast icons use it now; their radii are unchanged.
+
 `--color-gray-500` is now defined. Before, `*-gray-500` fell back to Tailwind's default gray.
 
 Fixes: classes that matched no token now work (empty icon background, date-field invalid text, context-menu open sub-trigger). The sidebar `outline` menu button now shows its 1px ring.

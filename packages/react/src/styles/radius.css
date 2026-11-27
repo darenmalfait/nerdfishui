@@ -1,0 +1,22 @@
+/* Concentric corners: a child's radius is its parent's radius minus the
+ * parent's padding. The parent declares both with `nest-radius-*` and
+ * `nest-inset-*`; children use `rounded-inner`. Without a declaration it
+ * assumes the popover pairing (`rounded-popover` + `p-popover-compact`),
+ * since menu items are the common case. */
+@utility nest-radius-* {
+	--nest-radius: --value(--radius-*);
+}
+
+@utility nest-inset-* {
+	--nest-inset: --value(--spacing-*);
+}
+
+@utility rounded-inner {
+	border-radius: max(
+		0px,
+		calc(
+			var(--nest-radius, var(--radius-popover)) -
+				var(--nest-inset, var(--spacing-popover-compact))
+		)
+	);
+}

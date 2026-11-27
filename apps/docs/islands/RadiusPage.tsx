@@ -32,15 +32,19 @@ export default function RadiusPage() {
 				))}
 			</div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
-				<h2 className="typography-heading-sm mb-friends">Calculated radii</h2>
+				<h2 className="typography-heading-sm mb-friends">Nested radii</h2>
 				<p className="typography-body mb-friends">
-					When using radius within a container, it is visually better to
-					calculate the radius based on the container radius and the padding of
-					the container.
+					Inside a padded container, an element looks best when its radius is
+					the container radius minus the padding. Declare both on the parent
+					with <code>nest-radius-*</code> and <code>nest-inset-*</code>, then
+					use <code>rounded-inner</code> on the child. Without a declaration,{' '}
+					<code>rounded-inner</code> assumes a popover (
+					<code>rounded-popover</code> + <code>p-popover-compact</code>), which
+					is what menu items need.
 				</p>
-				<div className="rounded-container bg-inverse w-full p-2">
-					<div className="text-foreground bg-background w-full rounded-[calc(var(--radius-container)-theme(padding.2))] p-4">
-						rounded-[calc(theme(borderRadius.container)-theme(padding.2))]
+				<div className="rounded-container bg-inverse p-best-friends nest-radius-container nest-inset-best-friends w-full">
+					<div className="text-foreground bg-background p-friends rounded-inner w-full font-mono text-sm">
+						rounded-inner
 					</div>
 				</div>
 			</div>

@@ -55,6 +55,9 @@ readable on every neutral surface. `X-container` is a tinted `X` background for
 
 - Radius: `rounded-compact` · `rounded-base` · `rounded-container` ·
   `rounded-page`
+- Nested corners: never hand-write `rounded-[calc(…radius…-…padding…)]`. The
+  parent declares `nest-radius-{radius}` + `nest-inset-{spacing}`, and the child
+  uses `rounded-inner`. Items inside a popover need no declaration.
 - Focus:
   `outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]`
 - Duration: `duration-fast-min`, `duration-fast`, … · Easing: `ease-standard`
