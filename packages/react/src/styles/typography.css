@@ -87,7 +87,7 @@
 }
 
 @utility ins {
-	@apply bg-success-background text-success p-bff pl-casual relative block font-mono no-underline;
+	@apply bg-success-container text-success p-bff pl-casual relative block font-mono no-underline;
 
 	&::before {
 		@apply left-best-friends absolute font-mono content-['+'];
@@ -95,7 +95,7 @@
 }
 
 @utility del {
-	@apply bg-destructive-background text-destructive p-bff pl-casual relative block font-mono no-underline;
+	@apply bg-destructive-container text-destructive p-bff pl-casual relative block font-mono no-underline;
 
 	&::before {
 		@apply left-best-friends absolute font-mono content-['-'];
@@ -103,7 +103,7 @@
 }
 
 @utility mark {
-	@apply bg-accent px-bff text-accent-contrast rounded-[calc(var(--radius-compact)/2)];
+	@apply bg-accent px-bff text-on-accent rounded-[calc(var(--radius-compact)/2)];
 }
 
 @layer base {

@@ -7,13 +7,13 @@ export const badgeVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: 'bg-background-inverted text-foreground-inverted',
+				default: 'bg-inverse text-on-inverse',
 				muted: 'bg-background-muted text-foreground',
-				success: 'bg-success text-success-contrast',
-				warning: 'bg-warning text-warning-contrast',
-				info: 'bg-info text-info-contrast',
+				success: 'bg-success text-on-success',
+				warning: 'bg-warning text-on-warning',
+				info: 'bg-info text-on-info',
 				outline: 'bg-transparent border border-border text-foreground',
-				destructive: 'bg-destructive text-destructive-contrast',
+				destructive: 'bg-destructive text-on-destructive',
 			},
 			appearance: {
 				default: '',
@@ -40,7 +40,7 @@ export const badgeVariants = cva(
 			{
 				variant: 'default',
 				appearance: 'muted',
-				className: 'bg-background-inverted/70 text-foreground-inverted',
+				className: 'bg-inverse/70 text-on-inverse',
 			},
 			{
 				variant: 'muted',
@@ -50,22 +50,22 @@ export const badgeVariants = cva(
 			{
 				variant: 'success',
 				appearance: 'muted',
-				className: 'bg-success-background text-success',
+				className: 'bg-success-container text-success',
 			},
 			{
 				variant: 'warning',
 				appearance: 'muted',
-				className: 'bg-warning-background text-warning',
+				className: 'bg-warning-container text-warning',
 			},
 			{
 				variant: 'info',
 				appearance: 'muted',
-				className: 'bg-info-background text-info',
+				className: 'bg-info-container text-info',
 			},
 			{
 				variant: 'destructive',
 				appearance: 'muted',
-				className: 'bg-destructive-background text-destructive',
+				className: 'bg-destructive-container text-destructive',
 			},
 			/* Outline */
 			{

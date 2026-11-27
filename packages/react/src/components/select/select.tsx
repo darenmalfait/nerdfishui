@@ -109,7 +109,7 @@ export function SelectContent({
 					data-slot="select-content"
 					className={cn(
 						'relative max-h-(--available-height) min-w-(--anchor-width) overflow-x-hidden overflow-y-auto',
-						'p-popover-compact bg-popover text-popover-contrast rounded-popover',
+						'p-popover-compact bg-surface text-foreground rounded-popover',
 						'origin-(--transform-origin)',
 						'border-border border shadow-md',
 						'data-open:animate-in data-closed:animate-out',
@@ -139,7 +139,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
 		<SelectPrimitive.Item
 			data-slot="select-item"
 			className={cn(
-				"data-highlighted:bg-background-inverted data-highlighted:text-foreground-inverted data-highlighted:[&_svg:not([class*='text-'])]:text-foreground-inverted [&_svg:not([class*='text-'])]:text-foreground-muted gap-best-friends *:[span]:last:gap-best-friends pl-best-friends relative flex w-full cursor-default items-center pr-8 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center",
+				"data-highlighted:bg-inverse data-highlighted:text-on-inverse data-highlighted:[&_svg:not([class*='text-'])]:text-on-inverse [&_svg:not([class*='text-'])]:text-foreground-muted gap-best-friends *:[span]:last:gap-best-friends pl-best-friends relative flex w-full cursor-default items-center pr-8 text-sm select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center",
 				'py-best-friends rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
 				className,
 			)}
@@ -196,7 +196,7 @@ export function SelectScrollUpButton({
 		<SelectPrimitive.ScrollUpArrow
 			data-slot="select-scroll-up-button"
 			className={cn(
-				'bg-popover/70 text-foreground-muted rounded-t-base py-best-friends top-px left-px z-100 flex w-[calc(100%-2px)] cursor-default items-center justify-center backdrop-blur-sm',
+				'bg-surface/70 text-foreground-muted rounded-t-base py-best-friends top-px left-px z-100 flex w-[calc(100%-2px)] cursor-default items-center justify-center backdrop-blur-sm',
 				className,
 			)}
 			{...props}
@@ -217,7 +217,7 @@ export function SelectScrollDownButton({
 		<SelectPrimitive.ScrollDownArrow
 			data-slot="select-scroll-down-button"
 			className={cn(
-				'bg-popover/70 rounded-b-base py-best-friends bottom-px left-px z-100 flex w-[calc(100%-2px)] cursor-default items-center justify-center backdrop-blur-sm',
+				'bg-surface/70 rounded-b-base py-best-friends bottom-px left-px z-100 flex w-[calc(100%-2px)] cursor-default items-center justify-center backdrop-blur-sm',
 				className,
 			)}
 			{...props}

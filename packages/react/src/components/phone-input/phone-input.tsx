@@ -170,7 +170,7 @@ function CountrySelect({
 									size,
 								}),
 								'gap-bff flex w-auto shrink-0 items-center rounded-e-none',
-								'hover:bg-background-inverted/20 group/phone-input-trigger h-full',
+								'hover:bg-inverse/20 group/phone-input-trigger h-full',
 							)}
 						>
 							<ComboboxValue>

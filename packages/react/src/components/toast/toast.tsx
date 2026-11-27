@@ -44,8 +44,8 @@ export function Toaster({ position = 'top-center', ...props }: ToasterProps) {
 			icons={toastIcons}
 			style={
 				{
-					'--normal-bg': 'var(--color-popover)',
-					'--normal-text': 'var(--color-popover-contrast)',
+					'--normal-bg': 'var(--color-surface)',
+					'--normal-text': 'var(--color-foreground)',
 					'--normal-border': 'var(--color-border)',
 				} as CSSProperties
 			}
@@ -59,12 +59,12 @@ export function Toaster({ position = 'top-center', ...props }: ToasterProps) {
 						'[&_[data-icon]]:!p-best-friends [&_[data-icon]]:!rounded-[calc(theme(borderRadius.popover)-theme(padding.popover-compact))] [&_[data-icon]]:!ml-px [&_[data-icon]]:!flex [&_[data-icon]]:!size-auto [&_[data-icon]]:!items-center [&_[data-icon]]:!justify-center',
 					),
 					success:
-						'[&_[data-icon]]:!bg-success [&_[data-icon]]:!text-success-contrast  !text-success !border-success/10',
-					info: '[&_[data-icon]]:!bg-info [&_[data-icon]]:!text-info-contrast !text-info !border-info/10',
+						'[&_[data-icon]]:!bg-success [&_[data-icon]]:!text-on-success  !text-success !border-success/10',
+					info: '[&_[data-icon]]:!bg-info [&_[data-icon]]:!text-on-info !text-info !border-info/10',
 					warning:
-						'[&_[data-icon]]:!bg-warning [&_[data-icon]]:!text-warning-contrast !text-warning !border-warning/10',
+						'[&_[data-icon]]:!bg-warning [&_[data-icon]]:!text-on-warning !text-warning !border-warning/10',
 					error:
-						'[&_[data-icon]]:!bg-destructive [&_[data-icon]]:!text-destructive-contrast !text-destructive !border-destructive/10',
+						'[&_[data-icon]]:!bg-destructive [&_[data-icon]]:!text-on-destructive !text-destructive !border-destructive/10',
 
 					description: '!text-foreground-muted',
 
@@ -72,7 +72,7 @@ export function Toaster({ position = 'top-center', ...props }: ToasterProps) {
 					actionButton:
 						'focus-within:!ring-ring focus-within:!ring-[3px] !outline-none !relative !inline-flex !gap-best-friends !items-center !justify-center hover:!scale-[105%] !rounded-base !border !px-[1.5em] !py-[1em] !font-medium !transition-all active:!scale-95 disabled:!pointer-events-none !border-transparent !bg-foreground !text-background hover:!bg-foreground/80 disabled:!bg-foreground/90 disabled:!text-background/60 !text-xs',
 					cancelButton:
-						'focus-within:!ring-ring focus-within:!ring-[3px] !outline-none !relative !inline-flex !gap-best-friends !items-center !justify-center hover:!scale-[105%] !rounded-base !border !px-[1.5em] !py-[1em] !font-medium !transition-all active:!scale-95 disabled:!pointer-events-none !bg-transparent !text-foreground !border-border hover:!bg-background-inverted/5 disabled:!text-foreground/50 disabled:!border-muted !text-xs',
+						'focus-within:!ring-ring focus-within:!ring-[3px] !outline-none !relative !inline-flex !gap-best-friends !items-center !justify-center hover:!scale-[105%] !rounded-base !border !px-[1.5em] !py-[1em] !font-medium !transition-all active:!scale-95 disabled:!pointer-events-none !bg-transparent !text-foreground !border-border hover:!bg-inverse/5 disabled:!text-foreground/50 disabled:!border-muted !text-xs',
 				},
 			}}
 			{...props}

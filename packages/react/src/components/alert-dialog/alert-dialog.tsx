@@ -67,7 +67,7 @@ export function AlertDialogContent({
 			<AlertDialogPrimitive.Popup
 				data-slot="alert-dialog-content"
 				className={cn(
-					'bg-popover text-popover-contrast grid w-full sm:max-w-[calc(100%-2rem)]',
+					'bg-surface text-foreground grid w-full sm:max-w-[calc(100%-2rem)]',
 					'fixed bottom-0 w-full sm:top-[50%] sm:bottom-auto sm:left-[50%] sm:translate-x-[-50%] sm:translate-y-[-50%]',
 					'rounded-container gap-friends p-friends border-border border shadow-lg focus-visible:outline-none sm:max-w-128 sm:scale-[calc(1-0.1*var(--nested-dialogs))]',
 					'duration-fast',

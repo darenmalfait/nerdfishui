@@ -37,13 +37,19 @@ color names over raw Tailwind / shadcn aliases.
 
 ### Colors
 
-| Avoid                   | Use                               |
-| ----------------------- | --------------------------------- |
-| `bg-card`               | `bg-background-surface`           |
-| `bg-muted`              | `bg-background-muted`             |
-| `text-muted-foreground` | `text-foreground-muted`           |
-| `border` (alone)        | `border-border`                   |
-| `bg-destructive/10`     | `bg-destructive-background-muted` |
+Pairs use the `on-*` convention: `on-X` is readable on `X`. `foreground-*` is
+readable on every neutral surface. `X-container` is a tinted `X` background for
+`on-X-container` content.
+
+| Avoid                                    | Use                                         |
+| ---------------------------------------- | ------------------------------------------- |
+| `bg-card` / `bg-popover`                 | `bg-surface`                                |
+| `bg-muted`                               | `bg-background-muted`                       |
+| `text-muted-foreground`                  | `text-foreground-muted`                     |
+| `border` (alone)                         | `border-border`                             |
+| `text-primary-foreground` / `-contrast`  | `text-on-accent`, `text-on-destructive`, …  |
+| `bg-destructive/20` + `text-destructive` | `bg-destructive-container text-on-destructive-container` |
+| `bg-foreground text-background`          | `bg-inverse text-on-inverse`                |
 
 ### Radius & motion
 

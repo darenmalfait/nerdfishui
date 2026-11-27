@@ -28,7 +28,7 @@ export default function ProgressCircleExample() {
 					value={cpuUsage}
 					size={80}
 					strokeWidth={6}
-					className="text-info-background"
+					className="text-info-container"
 					indicatorClassName="text-info"
 				>
 					<div className="text-info text-center">

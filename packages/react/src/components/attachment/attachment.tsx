@@ -5,7 +5,7 @@ import { type ComponentProps, type ReactElement } from 'react'
 import { Button } from '../button/button'
 
 const attachmentVariants = cva(
-	'group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-container border border-border bg-background-surface text-foreground focus-visible:outline-none transition-[color,box-shadow] duration-fast focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px] has-[>a,>button]:hover:bg-background-muted data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed',
+	'group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-container border border-border bg-surface text-foreground focus-visible:outline-none transition-[color,box-shadow] duration-fast focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px] has-[>a,>button]:hover:bg-background-muted data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed',
 	{
 		variants: {
 			size: {
@@ -47,7 +47,7 @@ export function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-	"relative flex aspect-square h-auto w-10 shrink-0 items-center justify-center overflow-hidden rounded-base bg-background-muted text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-compact group-data-[state=error]/attachment:bg-destructive-background-muted group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
+	"relative flex aspect-square h-auto w-10 shrink-0 items-center justify-center overflow-hidden rounded-base bg-background-muted text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-compact group-data-[state=error]/attachment:bg-destructive-container/50 group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
 	{
 		variants: {
 			variant: {
@@ -123,7 +123,7 @@ export function AttachmentDescription({
 		<span
 			data-slot="attachment-description"
 			className={cn(
-				'mt-bff text-foreground-muted group-data-[state=error]/attachment:text-destructive-muted block max-w-full min-w-0 truncate text-xs',
+				'mt-bff text-foreground-muted group-data-[state=error]/attachment:text-on-destructive-container block max-w-full min-w-0 truncate text-xs',
 				className,
 			)}
 			{...props}

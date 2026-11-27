@@ -14,11 +14,11 @@ export const buttonVariants = cva(
 				secondary:
 					'border-transparent bg-background-muted text-foreground hover:bg-foreground/20 disabled:bg-background-muted/50 disabled:text-foreground-muted/80',
 				accent:
-					'border-transparent bg-accent text-accent-contrast hover:bg-accent/75 disabled:bg-accent/20 disabled:text-accent',
+					'border-transparent bg-accent text-on-accent hover:bg-accent/75 disabled:bg-accent/20 disabled:text-accent',
 				destructive:
-					'border-destructive bg-destructive text-destructive-contrast hover:bg-destructive/80 disabled:bg-destructive-background/50 disabled:border-destructive/20 disabled:text-destructive/50',
+					'border-destructive bg-destructive text-on-destructive hover:bg-destructive/80 disabled:bg-destructive-container/50 disabled:border-destructive/20 disabled:text-destructive/50',
 				success:
-					'border-success bg-success text-success-contrast hover:bg-success/80 disabled:bg-success-background/50 disabled:border-success/20 disabled:text-success/50',
+					'border-success bg-success text-on-success hover:bg-success/80 disabled:bg-success-container/50 disabled:border-success/20 disabled:text-success/50',
 				outline:
 					'bg-transparent text-foreground border-border hover:bg-background-muted disabled:text-foreground/50 disabled:border-muted',
 				ghost:

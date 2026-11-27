@@ -38,7 +38,7 @@ export default function RadiusPage() {
 					calculate the radius based on the container radius and the padding of
 					the container.
 				</p>
-				<div className="rounded-container bg-background-inverted w-full p-2">
+				<div className="rounded-container bg-inverse w-full p-2">
 					<div className="text-foreground bg-background w-full rounded-[calc(var(--radius-container)-theme(padding.2))] p-4">
 						rounded-[calc(theme(borderRadius.container)-theme(padding.2))]
 					</div>

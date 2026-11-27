@@ -148,7 +148,7 @@ export function ComboboxPopup({ className, ...props }: ComboboxPopupProps) {
 				'p-popover-compact',
 				'max-h-[min(var(--available-height),20rem)] w-(--anchor-width) max-w-(--available-width)',
 				'scroll-pt-best-friends scroll-pb-best-friends overflow-y-auto overscroll-contain bg-[canvas]',
-				'border-border bg-popover text-popover-contrast rounded-popover border shadow-md shadow-black/5',
+				'border-border bg-surface text-foreground rounded-popover border shadow-md shadow-black/5',
 				'origin-(--transform-origin) transition-[transform,scale,opacity] data-ending-style:scale-90',
 				'data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
 				className,
@@ -203,7 +203,7 @@ export function ComboboxItem({ className, ...props }: ComboboxItemProps) {
 				'py-best-friends rounded-[calc(var(--radius-popover)-theme(padding.popover-compact))]',
 				'text-foreground gap-best-friends relative items-center ps-7 pe-2 text-sm transition-colors select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50',
 				'[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60',
-				'data-highlighted:text-foreground-inverted data-highlighted:bg-background-inverted data-highlighted:[&_svg:not([role=img])]:text-foreground-inverted',
+				'data-highlighted:text-on-inverse data-highlighted:bg-inverse data-highlighted:[&_svg:not([role=img])]:text-on-inverse',
 				className,
 			)}
 			{...props}

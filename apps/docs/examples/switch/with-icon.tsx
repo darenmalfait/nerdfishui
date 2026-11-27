@@ -8,10 +8,10 @@ export default function SwitchIconExample() {
 		<div className="flex items-center">
 			<Switch
 				size="lg"
-				className="data-[checked]:bg-background-inverted data-[unchecked]:bg-background-secondary"
+				className="data-[checked]:bg-inverse data-[unchecked]:bg-background-secondary"
 			>
 				<SwitchThumb className="group/thumb">
-					<SunIcon className="text-foreground-inverted size-3 group-data-[checked]/thumb:hidden" />
+					<SunIcon className="text-on-inverse size-3 group-data-[checked]/thumb:hidden" />
 					<MoonIcon className="hidden size-3 group-data-[checked]/thumb:block" />
 				</SwitchThumb>
 			</Switch>

@@ -45,7 +45,7 @@ export function InputGroup({
 }
 
 export const inputGroupAddonVariants = cva(
-	"text-foreground-muted flex h-auto cursor-text items-center justify-center gap-best-friends py-best-friends text-sm font-medium select-none [&>svg:not([class*='size-'])]:size-4 [&>kbd]:rounded-[calc(var(--radius)-5px)] group-data-[disabled=true]/input-group:opacity-50",
+	"text-foreground-muted flex h-auto cursor-text items-center justify-center gap-best-friends py-best-friends text-sm font-medium select-none [&>svg:not([class*='size-'])]:size-4 group-data-[disabled=true]/input-group:opacity-50",
 	{
 		variants: {
 			align: {

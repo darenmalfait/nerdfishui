@@ -13,5 +13,6 @@ export default defineMeta({
 		'typography',
 		'duration',
 		'easing',
+		'migrating-to-v2',
 	],
 })

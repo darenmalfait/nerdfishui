@@ -7,13 +7,13 @@ const alertVariants = cva(
 		variants: {
 			variant: {
 				default: 'bg-background-muted text-foreground',
-				info: 'bg-info-background text-info-muted [&>svg]:text-current *:data-[slot=alert-description]:text-info-muted/80',
+				info: 'bg-info-container text-on-info-container [&>svg]:text-current *:data-[slot=alert-description]:text-on-info-container/80',
 				destructive:
-					'bg-destructive-background text-destructive-muted [&>svg]:text-current *:data-[slot=alert-description]:text-destructive-muted/80',
+					'bg-destructive-container text-on-destructive-container [&>svg]:text-current *:data-[slot=alert-description]:text-on-destructive-container/80',
 				warning:
-					'bg-warning-background text-warning-muted [&>svg]:text-current *:data-[slot=alert-description]:text-warning-muted/80',
+					'bg-warning-container text-on-warning-container [&>svg]:text-current *:data-[slot=alert-description]:text-on-warning-container/80',
 				success:
-					'bg-success-background text-success-muted [&>svg]:text-current *:data-[slot=alert-description]:text-success-muted/80',
+					'bg-success-container text-on-success-container [&>svg]:text-current *:data-[slot=alert-description]:text-on-success-container/80',
 			},
 		},
 		defaultVariants: {

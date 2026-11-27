@@ -223,9 +223,9 @@ export default function SidebarExample() {
 										render={
 											<SidebarMenuButton
 												size="lg"
-												className="data-[state=open]:bg-sidebar-muted data-[state=open]:text-sidebar-muted-contrast"
+												className="data-[state=open]:bg-background-muted data-[state=open]:text-foreground"
 											>
-												<div className="bg-sidebar-secondary text-sidebar-secondary-contrast rounded-compact flex aspect-square size-8 shrink-0 items-center justify-center">
+												<div className="bg-inverse text-on-inverse rounded-compact flex aspect-square size-8 shrink-0 items-center justify-center">
 													<activeTeam.logo className="size-4" />
 												</div>
 
@@ -248,7 +248,7 @@ export default function SidebarExample() {
 										sideOffset={4}
 									>
 										<DropdownMenuGroup>
-											<DropdownMenuLabel className="text-muted-contrast text-xs">
+											<DropdownMenuLabel className="text-foreground-muted text-xs">
 												Teams
 											</DropdownMenuLabel>
 											{data.teams.map((team, index) => (
@@ -329,7 +329,7 @@ export default function SidebarExample() {
 									<SidebarMenuItem key={item.name}>
 										<SidebarMenuButton
 											tooltip="View Project"
-											className="text-sidebar-foreground"
+											className="text-foreground"
 											render={<a href={item.url} />}
 										>
 											<item.icon />
@@ -351,16 +351,16 @@ export default function SidebarExample() {
 											>
 												<DropdownMenuGroup>
 													<DropdownMenuItem>
-														<Folder className="text-muted-contrast" />
+														<Folder className="text-foreground-muted" />
 														<span>View Project</span>
 													</DropdownMenuItem>
 													<DropdownMenuItem>
-														<Forward className="text-muted-contrast" />
+														<Forward className="text-foreground-muted" />
 														<span>Share Project</span>
 													</DropdownMenuItem>
 													<DropdownMenuSeparator />
 													<DropdownMenuItem>
-														<Trash2 className="text-muted-contrast" />
+														<Trash2 className="text-foreground-muted" />
 														<span>Delete Project</span>
 													</DropdownMenuItem>
 												</DropdownMenuGroup>
@@ -369,8 +369,8 @@ export default function SidebarExample() {
 									</SidebarMenuItem>
 								))}
 								<SidebarMenuItem>
-									<SidebarMenuButton className="text-sidebar-foreground/70">
-										<MoreHorizontal className="text-sidebar-foreground/70" />
+									<SidebarMenuButton className="text-foreground/70">
+										<MoreHorizontal className="text-foreground/70" />
 										<span>More</span>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -385,7 +385,7 @@ export default function SidebarExample() {
 										render={
 											<SidebarMenuButton
 												size="lg"
-												className="data-[state=open]:bg-sidebar-muted data-[state=open]:text-sidebar-muted-contrast"
+												className="data-[state=open]:bg-background-muted data-[state=open]:text-foreground"
 											>
 												<Avatar className="rounded-compact h-8 w-8">
 													<AvatarImage

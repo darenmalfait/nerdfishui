@@ -176,7 +176,7 @@ export const badgeVariants = cva(
 		variants: {
 			variant: {
 				default: 'bg-background-muted text-foreground',
-				accent: 'bg-accent text-accent-contrast',
+				accent: 'bg-accent text-on-accent',
 			},
 		},
 		defaultVariants: { variant: 'default' },

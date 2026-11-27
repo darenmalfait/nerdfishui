@@ -19,7 +19,7 @@ export function Progress({ className, children, ...props }: ProgressProps) {
 			>
 				<ProgressPrimitive.Indicator
 					data-slot="progress-indicator"
-					className="bg-background-inverted duration-fast block h-full w-full transition-[width]"
+					className="bg-inverse duration-fast block h-full w-full transition-[width]"
 				/>
 			</ProgressPrimitive.Track>
 			{children}

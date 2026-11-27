@@ -11,7 +11,7 @@ export const inputVariants = cva(
 		// disabled
 		'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
 		// selection
-		'selection:bg-background-inverted selection:text-foreground-inverted',
+		'selection:bg-inverse selection:text-on-inverse',
 		// file
 		'file:text-foreground file:text-md file:mr-friends file:inline-flex file:h-full file:items-center file:border-0 file:bg-transparent file:font-medium',
 		// invalid

@@ -10,30 +10,30 @@
 @import '@nerdfish/react/styles/typography.css';
 
 :root {
-	--blume-background: var(--base);
-	--blume-foreground: var(--text);
-	--blume-muted: var(--mantle);
-	--blume-muted-foreground: var(--subtext-0);
-	--blume-border: var(--overlay-0);
-	--blume-accent: var(--brand);
-	--blume-accent-foreground: var(--brand-contrast);
-	--blume-action: var(--brand);
-	--blume-action-foreground: var(--brand-contrast);
-	--blume-code-background: var(--mantle);
+	--blume-background: var(--background);
+	--blume-foreground: var(--foreground);
+	--blume-muted: var(--background-muted);
+	--blume-muted-foreground: var(--foreground-muted);
+	--blume-border: var(--border);
+	--blume-accent: var(--accent);
+	--blume-accent-foreground: var(--on-accent);
+	--blume-action: var(--accent);
+	--blume-action-foreground: var(--on-accent);
+	--blume-code-background: var(--background-muted);
 	--blume-radius: var(--radius-base);
 }
 
 :root[data-theme='dark'] {
-	--blume-background: var(--base);
-	--blume-foreground: var(--text);
-	--blume-muted: var(--mantle);
-	--blume-muted-foreground: var(--subtext-0);
-	--blume-border: var(--overlay-0);
-	--blume-accent: var(--brand);
-	--blume-accent-foreground: var(--brand-contrast);
-	--blume-action: var(--brand);
-	--blume-action-foreground: var(--brand-contrast);
-	--blume-code-background: var(--mantle);
+	--blume-background: var(--background);
+	--blume-foreground: var(--foreground);
+	--blume-muted: var(--background-muted);
+	--blume-muted-foreground: var(--foreground-muted);
+	--blume-border: var(--border);
+	--blume-accent: var(--accent);
+	--blume-accent-foreground: var(--on-accent);
+	--blume-action: var(--accent);
+	--blume-action-foreground: var(--on-accent);
+	--blume-code-background: var(--background-muted);
 	--blume-radius: var(--radius-base);
 }
 

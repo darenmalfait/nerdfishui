@@ -33,7 +33,7 @@ function Presets({
 							<button
 								key={value.toISOString()}
 								type="button"
-								className="m-bff hover:bg-background-inverted/20 inline-flex text-sm first:ml-0"
+								className="m-bff hover:bg-inverse/20 inline-flex text-sm first:ml-0"
 								onClick={() => onChange?.(value)}
 							>
 								{label}

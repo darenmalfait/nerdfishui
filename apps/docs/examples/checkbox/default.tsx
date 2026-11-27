@@ -29,11 +29,11 @@ export default function CheckboxExample() {
 					Enable notifications
 				</Label>
 			</div>
-			<Label className="hover:bg-background-muted/20 gap-best-friends p-friends rounded-base has-aria-checked:border-info has-aria-checked:bg-info-background flex items-start border">
+			<Label className="hover:bg-background-muted/20 gap-best-friends p-friends rounded-base has-aria-checked:border-info has-aria-checked:bg-info-container flex items-start border">
 				<Checkbox
 					id="toggle-2"
 					defaultChecked
-					className="data-checked:bg-info-background-muted data-checked:border-info/20 data-checked:text-info"
+					className="data-checked:bg-info-container/50 data-checked:border-info/20 data-checked:text-info"
 				/>
 				<div className="grid gap-1.5 font-normal">
 					<p className="text-sm leading-none font-medium">

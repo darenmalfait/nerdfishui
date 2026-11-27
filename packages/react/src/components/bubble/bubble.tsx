@@ -26,7 +26,7 @@ const bubbleVariants = cva(
 				ghost:
 					'border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-background-muted',
 				destructive:
-					'*:data-[slot=bubble-content]:bg-destructive-background-muted *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive-background',
+					'*:data-[slot=bubble-content]:bg-destructive-container/50 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive-container',
 			},
 		},
 		defaultVariants: {
@@ -96,7 +96,7 @@ export function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-	'bg-background-muted ring-background-surface absolute z-10 flex w-fit shrink-0 items-center justify-center gap-bff rounded-full px-bff py-bff text-sm ring-[3px] has-[button]:p-0',
+	'bg-background-muted ring-surface absolute z-10 flex w-fit shrink-0 items-center justify-center gap-bff rounded-full px-bff py-bff text-sm ring-[3px] has-[button]:p-0',
 	{
 		variants: {
 			side: {

@@ -19,7 +19,7 @@ export function Command({ className, ...props }: CommandProps) {
 		<CommandPrimitive
 			data-slot="command"
 			className={cn(
-				'bg-popover text-popover-contrast flex h-full w-full flex-col overflow-hidden',
+				'bg-surface text-foreground flex h-full w-full flex-col overflow-hidden',
 				className,
 			)}
 			{...props}
@@ -140,7 +140,7 @@ export function CommandItem({ className, ...props }: CommandItemProps) {
 		<CommandPrimitive.Item
 			data-slot="command-item"
 			className={cn(
-				"data-[selected=true]:bg-background-inverted data-[selected=true]:text-foreground-inverted data-[selected=true]:[&_svg:not([class*='text-'])]:text-foreground-inverted [&_svg:not([class*='text-'])]:text-foreground-muted px-best-friends py-best-friends gap-best-friends relative flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"data-[selected=true]:bg-inverse data-[selected=true]:text-on-inverse data-[selected=true]:[&_svg:not([class*='text-'])]:text-on-inverse [&_svg:not([class*='text-'])]:text-foreground-muted px-best-friends py-best-friends gap-best-friends relative flex cursor-default items-center text-sm select-none focus-visible:outline-hidden data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...props}

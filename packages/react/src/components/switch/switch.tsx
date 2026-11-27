@@ -26,7 +26,7 @@ export const switchVariants = cva<{
 	}
 }>(
 	`
-    peer data-[checked]:bg-success data-[unchecked]:bg-background-inverted/15 focus-visible:border-ring focus-visible:ring-ring/50  
+    peer data-[checked]:bg-success data-[unchecked]:bg-inverse/15 focus-visible:border-ring focus-visible:ring-ring/50  
     aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 
     inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition outline-none focus-visible:ring-[3px] 
     disabled:cursor-not-allowed disabled:opacity-50 
@@ -52,7 +52,7 @@ const switchThumbVariants = cva<{
 		[key in SizeVariants]: string
 	}
 }>(
-	'bg-foreground data-[checked]:bg-success-contrast pointer-events-none rounded-full ring-0 transition-transform flex items-center justify-center',
+	'bg-foreground data-[checked]:bg-on-success pointer-events-none rounded-full ring-0 transition-transform flex items-center justify-center',
 	{
 		variants: {
 			size: {

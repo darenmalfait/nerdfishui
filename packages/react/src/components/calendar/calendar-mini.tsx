@@ -222,7 +222,7 @@ export function CalendarMiniDay({
 			<span
 				className={cn(
 					'text-foreground-muted text-[10px] font-medium',
-					isSelected && 'text-foreground-inverted/70',
+					isSelected && 'text-on-inverse/70',
 				)}
 			>
 				{month}

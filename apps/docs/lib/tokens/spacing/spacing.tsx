@@ -7,7 +7,7 @@ export function Spacing({ spacing }: { spacing: Spacing }) {
 				style={{
 					height: spacing.variable,
 				}}
-				className="bg-background-inverted rounded-base w-1/2"
+				className="bg-inverse rounded-base w-1/2"
 			/>
 			<div className="flex-1 text-sm">{spacing.description}</div>
 			<div className="text-foreground-muted text-right text-sm">
