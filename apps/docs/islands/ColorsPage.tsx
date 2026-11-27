@@ -6,12 +6,23 @@ import {
 	type ColorPalette as ColorPaletteType,
 } from '../lib/tokens/colors/types'
 
+// Swatches read the theme variables (`--accent`), which are always defined.
+// The `--color-*` aliases only exist once a utility uses them.
+const themeVariables: Record<string, string> = {
+	inverse: 'foreground',
+	'on-inverse': 'background',
+}
+
+function toVariable(name: string) {
+	return `var(--${themeVariables[name] ?? name})`
+}
+
 function toColor(name: string, foreground: string, utility = 'bg'): Color {
 	return {
 		name,
 		className: `${utility}-${name}`,
-		variable: `var(--color-${name})`,
-		foreground: `var(--color-${foreground})`,
+		variable: toVariable(name),
+		foreground: toVariable(foreground),
 	}
 }
 
