@@ -55,11 +55,13 @@ readable on every neutral surface. `X-container` is a tinted `X` background for
 
 - Radius: `rounded-compact` · `rounded-base` · `rounded-container` ·
   `rounded-page`
-- Elevation: `shadow-hairline` (controls) · `shadow-raised` (cards) ·
+- Elevation: `shadow-hairline` (controls, cards) · `shadow-raised` (segmented
+  groups, slider thumbs) ·
   `shadow-floating` (menus, popovers, tooltips) · `shadow-overlay` (dialogs,
   sheets). Never raw `shadow-sm/md/lg` or `shadow-black/5`.
 - Interaction states: `bg-state-hover` · `bg-state-selected` ·
-  `bg-state-active` instead of ad-hoc `bg-inverse/10` or `bg-foreground/5`.
+  `bg-state-active` instead of ad-hoc `bg-inverse/10` or `bg-foreground/5`. Highlighted menu
+  items use `bg-state-selected text-foreground`, never an inverted `bg-inverse`.
 - New spacing / radius / shadow / duration / ease / animate theme key: also add it to
   the `extendTailwindMerge` lists in `packages/utils/src/class.ts`, or `cn`
   won't merge it with conflicting classes.

@@ -9,6 +9,8 @@ const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
 	variants: {
 		variant: {
 			default: 'bg-background-muted nest-radius-compact',
+			segmented:
+				'bg-surface border border-border shadow-raised nest-radius-compact',
 			button: '',
 			line: 'border-b border-border',
 		},
@@ -25,46 +27,46 @@ const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
 	},
 	compoundVariants: [
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			size: 'lg',
 			className: 'p-best-friends nest-inset-best-friends gap-casual',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			size: 'md',
 			className: 'p-bff nest-inset-bff gap-friends',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			size: 'sm',
 			className: 'p-bff nest-inset-bff gap-best-friends',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			size: 'xs',
 			className: 'p-bff nest-inset-bff gap-bff',
 		},
 
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			shape: 'default',
 			size: 'lg',
 			className: 'rounded-compact',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			shape: 'default',
 			size: 'md',
 			className: 'rounded-compact',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			shape: 'default',
 			size: 'sm',
 			className: 'rounded-compact',
 		},
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			shape: 'default',
 			size: 'xs',
 			className: 'rounded-compact',
@@ -76,7 +78,7 @@ const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
 		{ variant: 'line', size: 'xs', className: 'gap-4' },
 
 		{
-			variant: 'default',
+			variant: ['default', 'segmented'],
 			shape: 'pill',
 			className: 'rounded-full [&_[role=tab]]:rounded-full',
 		},
@@ -101,6 +103,8 @@ const tabsTriggerVariants = cva(
 			variant: {
 				default:
 					'text-foreground-muted aria-selected:bg-background hover:text-foreground aria-selected:text-foreground aria-selected:shadow-hairline',
+				segmented:
+					'text-foreground-muted hover:text-foreground hover:bg-state-hover aria-selected:bg-state-selected aria-selected:text-foreground',
 				button:
 					'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-foreground hover:text-foreground aria-selected:bg-background-muted aria-selected:text-foreground',
 				line: 'border-b-2 text-foreground-muted border-transparent aria-selected:border-foreground hover:text-foreground aria-selected:text-foreground aria-selected:text-foreground',
@@ -114,22 +118,22 @@ const tabsTriggerVariants = cva(
 		},
 		compoundVariants: [
 			{
-				variant: 'default',
+				variant: ['default', 'segmented'],
 				size: 'lg',
 				className: 'py-best-friends px-friends rounded-inner',
 			},
 			{
-				variant: 'default',
+				variant: ['default', 'segmented'],
 				size: 'md',
 				className: 'py-best-friends px-friends rounded-inner',
 			},
 			{
-				variant: 'default',
+				variant: ['default', 'segmented'],
 				size: 'sm',
 				className: 'py-bff px-best-friends rounded-inner',
 			},
 			{
-				variant: 'default',
+				variant: ['default', 'segmented'],
 				size: 'xs',
 				className: 'py-1 px-2 rounded-inner',
 			},
@@ -188,7 +192,7 @@ const tabsContentVariants = cva(
 
 // Context
 type TabsContextType = {
-	variant?: 'default' | 'button' | 'line'
+	variant?: 'default' | 'segmented' | 'button' | 'line'
 	size?: 'lg' | 'sm' | 'xs' | 'md'
 }
 const TabsContext = createContext<TabsContextType>({

@@ -203,7 +203,7 @@ export function ComboboxItem({ className, ...props }: ComboboxItemProps) {
 				'py-best-friends rounded-inner',
 				'text-foreground gap-best-friends relative items-center ps-7 pe-2 text-sm transition-colors select-none focus-visible:outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50',
 				'[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60',
-				'data-highlighted:text-on-inverse data-highlighted:bg-inverse data-highlighted:[&_svg:not([role=img])]:text-on-inverse',
+				'data-highlighted:text-foreground data-highlighted:bg-state-selected data-highlighted:[&_svg:not([role=img])]:text-foreground',
 				className,
 			)}
 			{...props}

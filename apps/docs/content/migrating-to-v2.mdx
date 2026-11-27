@@ -306,4 +306,5 @@ Without a declaration, `rounded-inner` assumes a popover (`rounded-popover` + `p
 - **Components where a dead override now applies:** Attachment `size="xs"` radius is 12px (was 16px). Tabs `variant="line"` list gaps are 36 / 32 / 16 / 16px for lg / md / sm / xs (were 24 / 16 / 8 / 4px).
 - **Sidebar** `outline` menu buttons now show their 1px ring.
 - **Shadows and states:** components use the new elevation tokens (`shadow-hairline`, `shadow-raised`, `shadow-floating`, `shadow-overlay`); menus, popovers and dialogs get a softer, wider shadow. Pressed toggles use `bg-state-selected`. Use these tokens, and `bg-state-hover` / `bg-state-selected` / `bg-state-active`, for your own layers and interactive rows. See the Elevation page.
+- **Menus:** highlighted items in dropdown, context menu, select, combobox and command are a soft `bg-state-selected` fill instead of an inverted dark bar. If you styled menu items to match the old look, use `bg-state-selected text-foreground`.
 - **`--spacing` is `0.25rem`** (was `4px`). Same size at the default font size; spacing now scales when users change their browser font size.

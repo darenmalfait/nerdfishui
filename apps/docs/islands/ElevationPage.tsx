@@ -5,13 +5,13 @@ const levels = [
 		name: 'shadow-hairline',
 		className: 'shadow-hairline',
 		description:
-			'Controls that sit on a surface: inputs, outline buttons, toggles, the selected tab.',
+			'Controls and cards that sit on a surface: inputs, outline buttons, toggles, the selected tab, cards.',
 	},
 	{
 		name: 'shadow-raised',
 		className: 'shadow-raised',
 		description:
-			'Resting content a step above the page: cards, slider thumbs, floating sidebars.',
+			'Groups and handles a step above the page: segmented tabs, slider thumbs, floating sidebars.',
 	},
 	{
 		name: 'shadow-floating',
