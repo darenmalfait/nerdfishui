@@ -36,9 +36,7 @@ export default function CardBlurredExample() {
 								<div className="flex flex-col gap-0">
 									<h3 className="text-on-info font-semibold">Daily Mix</h3>
 									<p className="text-on-info text-sm">12 Tracks</p>
-									<h1 className="text-large mt-2 font-medium">
-										Frontend Radio
-									</h1>
+									<h1 className="mt-2 text-lg font-medium">Frontend Radio</h1>
 								</div>
 								<Button
 									icon

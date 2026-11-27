@@ -121,11 +121,11 @@ export default function ScrollAreaExample() {
 									<div>
 										<a
 											href="#"
-											className="text-foreground hover:text-primary text-sm font-medium"
+											className="text-foreground hover:text-accent text-sm font-medium"
 										>
 											{user.name}
 										</a>
-										<div className="text-muted-foreground text-sm font-normal">
+										<div className="text-foreground-muted text-sm font-normal">
 											{user.email}
 										</div>
 									</div>

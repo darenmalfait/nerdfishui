@@ -9,7 +9,7 @@ export default function DatePickerCustomTriggerExample() {
 		<div className="flex flex-row flex-wrap items-center gap-12">
 			<DatePicker>
 				<Button variant="ghost" icon>
-					<CalendarIcon className="mr-sm size-4" />
+					<CalendarIcon className="size-4" />
 				</Button>
 			</DatePicker>
 		</div>

@@ -82,7 +82,7 @@ export default function InputGroupExample() {
 			<InputGroup>
 				<InputGroupInput placeholder="@handle" />
 				<InputGroupAddon align="inline-end">
-					<div className="bg-primary text-primary-foreground flex size-4 items-center justify-center rounded-full">
+					<div className="bg-accent text-on-accent flex size-4 items-center justify-center rounded-full">
 						<CheckIcon className="size-3" />
 					</div>
 				</InputGroupAddon>

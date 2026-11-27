@@ -21,7 +21,7 @@ import {
 
 export default function CommandExample() {
 	return (
-		<Command className="rounded-base w-112.5 max-w-[calc(100vw-3rem)] border shadow-md">
+		<Command className="rounded-base shadow-floating w-112.5 max-w-[calc(100vw-3rem)] border">
 			<CommandInput placeholder="Type a command or search…" />
 			<CommandList>
 				<CommandEmpty>No results found.</CommandEmpty>

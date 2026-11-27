@@ -17,7 +17,7 @@ export default function CalendarRangeExample() {
 				selected={range}
 				onSelect={setRange}
 				cellSize="32px"
-				className="rounded-base border-border p-friends border shadow-sm"
+				className="rounded-base border-border p-friends shadow-hairline border"
 				captionLayout="dropdown"
 			/>
 		</div>

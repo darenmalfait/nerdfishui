@@ -108,7 +108,7 @@ export default function FiltersExample() {
 						{
 							value: 'todo',
 							label: 'To Do',
-							icon: <ClockIcon className="text-primary size-3" />,
+							icon: <ClockIcon className="text-accent size-3" />,
 						},
 						{
 							value: 'in-progress',
@@ -305,7 +305,7 @@ export default function FiltersExample() {
 	])
 
 	return (
-		<div className="content-starIcont items-starIcont self-starIcont flex grow gap-2.5 space-y-6">
+		<div className="flex grow content-start items-start gap-2.5 space-y-6 self-start">
 			<div className="flex-1">
 				<Filters
 					filters={filters}

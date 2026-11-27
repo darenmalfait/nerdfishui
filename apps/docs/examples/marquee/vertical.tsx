@@ -90,12 +90,12 @@ function TestimonialCard({
 						<figcaption className="text-foreground flex items-center gap-1 text-sm font-medium">
 							{name} <span className="text-xs">{country}</span>
 						</figcaption>
-						<p className="text-muted-foreground text-xs font-medium">
+						<p className="text-foreground-muted text-xs font-medium">
 							{username}
 						</p>
 					</div>
 				</div>
-				<blockquote className="text-econdary-foreground mt-3 text-sm">
+				<blockquote className="text-foreground-muted mt-3 text-sm">
 					{body}
 				</blockquote>
 			</CardContent>

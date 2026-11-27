@@ -14,9 +14,9 @@ export default function CardBlurredFooterExample() {
 				width={200}
 			/>
 			<CardFooter className="bg-blurred bottom-casual mx-best-friends p-best-friends rounded-inner absolute right-0 left-0 flex justify-between">
-				<p className="text-tiny text-white/80">Available soon.</p>
+				<p className="text-xs text-white/80">Available soon.</p>
 				<Button
-					className="bg-blurred! border-border text-white shadow-md"
+					className="bg-blurred! border-border shadow-raised text-white"
 					size="sm"
 				>
 					Notify me

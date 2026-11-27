@@ -33,10 +33,10 @@ export default function ProgressCircleExample() {
 				>
 					<div className="text-info text-center">
 						<div className="text-base font-bold">{Math.round(cpuUsage)}%</div>
-						<div className="text-muted-foreground text-xs">CPU</div>
+						<div className="text-foreground-muted text-xs">CPU</div>
 					</div>
 				</ProgressCircle>
-				<span className="text-muted-foreground text-xs">Processor Usage</span>
+				<span className="text-foreground-muted text-xs">Processor Usage</span>
 			</div>
 		</div>
 	)

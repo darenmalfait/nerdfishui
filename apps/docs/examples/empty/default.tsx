@@ -33,7 +33,7 @@ export default function EmptyExample() {
 			<Button
 				variant="link"
 				render={<a href="#" />}
-				className="text-muted-foreground items-center"
+				className="text-foreground-muted items-center"
 				size="sm"
 			>
 				Learn More <ExternalLinkIcon className="ml-bff size-4" />

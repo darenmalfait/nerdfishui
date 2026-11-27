@@ -44,7 +44,7 @@ export default function CollapsibleCardExample() {
 				<CardHeader className="h-auto items-center gap-0">
 					<div className="gap-friends flex items-center justify-between">
 						<div>
-							<div className="text-muted-foreground text-sm font-medium">
+							<div className="text-foreground-muted text-sm font-medium">
 								Conversion Rate
 							</div>
 							<div className="flex items-center gap-1.5">
@@ -70,7 +70,7 @@ export default function CollapsibleCardExample() {
 					<CardContent className="space-y-friends mt-friends text-sm">
 						{stats.map((stat, index) => (
 							<div key={index} className="flex items-center justify-between">
-								<span className="text-muted-foreground">{stat.label}</span>
+								<span className="text-foreground-muted">{stat.label}</span>
 								<div className="flex items-center space-x-2">
 									<span className="text-foreground font-semibold">
 										${stat.value.toLocaleString()}

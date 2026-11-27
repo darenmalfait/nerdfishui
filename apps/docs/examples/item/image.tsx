@@ -52,7 +52,7 @@ export default function ItemImageExample() {
 						<ItemContent>
 							<ItemTitle className="line-clamp-1">
 								{song.title} -{' '}
-								<span className="text-muted-foreground">{song.album}</span>
+								<span className="text-foreground-muted">{song.album}</span>
 							</ItemTitle>
 							<ItemDescription>{song.artist}</ItemDescription>
 						</ItemContent>

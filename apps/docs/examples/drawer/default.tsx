@@ -92,7 +92,7 @@ export default function DrawerExample() {
 								<div className="text-7xl font-bold tracking-tighter">
 									{goal}
 								</div>
-								<div className="text-muted-foreground text-[0.70rem] uppercase">
+								<div className="text-foreground-muted text-[0.70rem] uppercase">
 									Calories/day
 								</div>
 							</div>

@@ -59,13 +59,13 @@ export default function NavigationMenuExample() {
 								<NavigationMenuLink
 									render={
 										<a
-											className="from-background-muted/50 to-background-muted rounded-inner flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline select-none focus:shadow-md focus-visible:outline-hidden"
+											className="from-background-muted/50 to-background-muted rounded-inner focus:shadow-raised flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline select-none focus-visible:outline-hidden"
 											href="/"
 										/>
 									}
 								>
 									<div className="mt-4 mb-2 text-lg font-medium">ReUI</div>
-									<p className="text-muted-foreground text-sm leading-tight">
+									<p className="text-foreground-muted text-sm leading-tight">
 										Beautifully designed components built with Tailwind CSS.
 									</p>
 								</NavigationMenuLink>
@@ -112,19 +112,19 @@ export default function NavigationMenuExample() {
 							<li>
 								<NavigationMenuLink render={<a href="#" />}>
 									<div className="font-medium">Components</div>
-									<div className="text-muted-foreground">
+									<div className="text-foreground-muted">
 										Browse all components in the library.
 									</div>
 								</NavigationMenuLink>
 								<NavigationMenuLink render={<a href="#" />}>
 									<div className="font-medium">Documentation</div>
-									<div className="text-muted-foreground">
+									<div className="text-foreground-muted">
 										Learn how to use the library.
 									</div>
 								</NavigationMenuLink>
 								<NavigationMenuLink render={<a href="#" />}>
 									<div className="font-medium">Blog</div>
-									<div className="text-muted-foreground">
+									<div className="text-foreground-muted">
 										Read our latest blog posts.
 									</div>
 								</NavigationMenuLink>
@@ -204,7 +204,7 @@ function ListItem({
 		<li {...props}>
 			<NavigationMenuLink render={<a href={href} />}>
 				<div className="text-sm leading-none font-medium">{title}</div>
-				<p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
+				<p className="text-foreground-muted line-clamp-2 text-sm leading-snug">
 					{children}
 				</p>
 			</NavigationMenuLink>

@@ -223,7 +223,7 @@ export default function SidebarExample() {
 										render={
 											<SidebarMenuButton
 												size="lg"
-												className="data-[state=open]:bg-background-muted data-[state=open]:text-foreground"
+												className="data-popup-open:bg-state-selected data-popup-open:text-foreground"
 											>
 												<div className="bg-inverse text-on-inverse rounded-compact flex aspect-square size-8 shrink-0 items-center justify-center">
 													<activeTeam.logo className="size-4" />
@@ -242,7 +242,7 @@ export default function SidebarExample() {
 										}
 									/>
 									<DropdownMenuContent
-										className="rounded-compact w-[--radix-dropdown-menu-trigger-width] min-w-56"
+										className="rounded-compact w-(--anchor-width) min-w-56"
 										align="start"
 										side="right"
 										sideOffset={4}
@@ -295,7 +295,7 @@ export default function SidebarExample() {
 														<SidebarMenuButton tooltip={item.title}>
 															<item.icon />
 															<span>{item.title}</span>
-															<ChevronRight className="duration-fast ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+															<ChevronRight className="duration-fast ml-auto transition-transform group-data-open/collapsible:rotate-90" />
 														</SidebarMenuButton>
 													}
 												/>
@@ -385,7 +385,7 @@ export default function SidebarExample() {
 										render={
 											<SidebarMenuButton
 												size="lg"
-												className="data-[state=open]:bg-background-muted data-[state=open]:text-foreground"
+												className="data-popup-open:bg-state-selected data-popup-open:text-foreground"
 											>
 												<Avatar className="rounded-compact h-8 w-8">
 													<AvatarImage
@@ -407,7 +407,7 @@ export default function SidebarExample() {
 										}
 									/>
 									<DropdownMenuContent
-										className="rounded-compact w-[--radix-dropdown-menu-trigger-width] min-w-56"
+										className="rounded-compact w-(--anchor-width) min-w-56"
 										side="bottom"
 										align="end"
 										sideOffset={4}

@@ -17,7 +17,7 @@ export default function SliderTicksExample() {
 					<SliderThumb />
 				</Slider>
 				<span
-					className="text-foreground-muted gap-1.125 mt-3 flex w-full items-center justify-between px-0.5 text-xs font-medium"
+					className="text-foreground-muted gap-bff mt-3 flex w-full items-center justify-between px-0.5 text-xs font-medium"
 					aria-hidden="true"
 				>
 					{ticks.map((_, i) => (
