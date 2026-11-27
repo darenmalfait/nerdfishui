@@ -15,9 +15,9 @@ export const radioItemVariants = cva<{
 	}
 }>(
 	`
-    peer border-border text-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 
+    peer border-border bg-background hover:border-border-strong data-checked:border-accent data-checked:bg-accent focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 
     aria-invalid:border-destructive aspect-square shrink-0 
-    rounded-full border shadow-hairline transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50
+    relative rounded-full border shadow-hairline transition-[color,background-color,box-shadow,border-color] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50
     disabled:[&+[data-slot=label]]:opacity-50
   `,
 	{
@@ -75,7 +75,7 @@ export function RadioGroupItem({
 
 	return (
 		<RadioPrimitive.Root
-			data-slot="radio-group-item relative"
+			data-slot="radio-group-item"
 			className={cn(radioItemVariants({ size: effectiveSize }), className)}
 			{...props}
 		>
@@ -83,7 +83,7 @@ export function RadioGroupItem({
 				data-slot="radio-group-indicator"
 				className="relative flex size-full items-center justify-center"
 			>
-				<CircleIcon className="fill-foreground" />
+				<CircleIcon className="fill-on-accent stroke-on-accent" />
 			</RadioPrimitive.Indicator>
 		</RadioPrimitive.Root>
 	)

@@ -20,9 +20,11 @@ export const buttonVariants = cva(
 				success:
 					'border-success bg-success text-on-success hover:bg-success/80 disabled:bg-success-container/50 disabled:border-success/20 disabled:text-success/50',
 				outline:
-					'bg-transparent text-foreground border-border hover:bg-background-muted disabled:text-foreground/50 disabled:border-muted',
+					'bg-transparent text-foreground border-border hover:bg-state-hover disabled:text-foreground/50 disabled:border-border/50',
 				ghost:
-					'border-transparent text-current hover:bg-background-muted disabled:text-foreground/50',
+					'border-transparent text-current hover:bg-state-hover disabled:text-foreground/50',
+				floating:
+					'bg-surface text-foreground border-border shadow-raised hover:bg-surface-muted disabled:text-foreground/50',
 				link: 'border-none bg-transparent text-foreground underline-offset-4 hover:underline disabled:text-foreground/50',
 			},
 			size: {

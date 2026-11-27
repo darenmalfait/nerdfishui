@@ -50,22 +50,22 @@ export const badgeVariants = cva(
 			{
 				variant: 'success',
 				appearance: 'muted',
-				className: 'bg-success-container text-success',
+				className: 'bg-success-container text-on-success-container',
 			},
 			{
 				variant: 'warning',
 				appearance: 'muted',
-				className: 'bg-warning-container text-warning',
+				className: 'bg-warning-container text-on-warning-container',
 			},
 			{
 				variant: 'info',
 				appearance: 'muted',
-				className: 'bg-info-container text-info',
+				className: 'bg-info-container text-on-info-container',
 			},
 			{
 				variant: 'destructive',
 				appearance: 'muted',
-				className: 'bg-destructive-container text-destructive',
+				className: 'bg-destructive-container text-on-destructive-container',
 			},
 			/* Outline */
 			{
