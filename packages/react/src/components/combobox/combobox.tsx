@@ -19,7 +19,7 @@ export function ComboboxControl({ className, ...props }: ComboboxControlProps) {
 	return (
 		<span
 			data-slot="combobox-control"
-			className={cn('relative', className)}
+			className={cn('relative block', className)}
 			{...props}
 		/>
 	)
