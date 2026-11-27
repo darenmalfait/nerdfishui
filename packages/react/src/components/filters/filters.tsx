@@ -169,7 +169,7 @@ const filterRemoveButtonVariants = cva(
 		variants: {
 			variant: {
 				solid: 'bg-background-muted',
-				outline: 'border border-border border-s-0 hover:bg-background-muted',
+				outline: 'border border-border border-s-0 hover:bg-state-hover',
 			},
 			size: {
 				xs: filterSizeVariants({
@@ -214,8 +214,8 @@ const filterAddButtonVariants = cva(
 	{
 		variants: {
 			variant: {
-				solid: 'border border-border hover:bg-background-muted/60',
-				outline: 'border border-border hover:bg-background-muted',
+				solid: 'border border-border hover:bg-state-hover',
+				outline: 'border border-border hover:bg-state-hover',
 			},
 			size: {
 				xs: filterSizeVariants({
@@ -1272,7 +1272,7 @@ function FilterValueSelector<T = unknown>({
 					value={startDate}
 					onChange={(e) => onChange([e.target.value, endDate] as T[])}
 					onInputChange={field.onInputChange}
-					className={cn('hover:bg-background-muted w-36', field.className)}
+					className={cn('hover:bg-state-hover w-36', field.className)}
 					field={field}
 				/>
 				<div
@@ -1289,7 +1289,7 @@ function FilterValueSelector<T = unknown>({
 					value={endDate}
 					onChange={(e) => onChange([startDate, e.target.value] as T[])}
 					onInputChange={field.onInputChange}
-					className={cn('hover:bg-background-muted w-36', field.className)}
+					className={cn('hover:bg-state-hover w-36', field.className)}
 					field={field}
 				/>
 			</div>

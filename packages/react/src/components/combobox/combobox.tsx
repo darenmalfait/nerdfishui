@@ -410,7 +410,7 @@ export function ComboboxChipRemove({
 				<ComboboxPrimitive.ChipRemove
 					data-slot="combobox-chip-remove"
 					className={cn(
-						'hover:bg-background-muted/10 ms-1 -mr-1 cursor-pointer p-0 [&_svg]:opacity-60 hover:[&_svg]:opacity-100',
+						'hover:bg-state-hover ms-1 -mr-1 cursor-pointer p-0 [&_svg]:opacity-60 hover:[&_svg]:opacity-100',
 						className,
 					)}
 					{...props}

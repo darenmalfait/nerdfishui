@@ -28,7 +28,7 @@ export function ItemSeparator({ className, ...props }: ItemSeparatorProps) {
 }
 
 export const itemVariants = cva(
-	'group/item flex items-center border text-sm rounded-base nest-radius-base [&_[data-slot=item-media]]:rounded-inner transition-colors [a]:hover:bg-inverse/10 [a]:transition-colors duration-fast-min flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+	'group/item flex items-center border text-sm rounded-base nest-radius-base [&_[data-slot=item-media]]:rounded-inner transition-colors [a]:hover:bg-state-hover [a]:transition-colors duration-fast-min flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
 	{
 		variants: {
 			variant: {

@@ -106,7 +106,7 @@ const tabsTriggerVariants = cva(
 				segmented:
 					'text-foreground-muted hover:text-foreground hover:bg-state-hover aria-selected:bg-state-selected aria-selected:text-foreground',
 				button:
-					'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-foreground hover:text-foreground aria-selected:bg-background-muted aria-selected:text-foreground',
+					'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-foreground hover:text-foreground aria-selected:bg-state-selected aria-selected:text-foreground',
 				line: 'border-b-2 text-foreground-muted border-transparent aria-selected:border-foreground hover:text-foreground aria-selected:text-foreground aria-selected:text-foreground',
 			},
 			size: {
