@@ -214,7 +214,7 @@ export default function SidebarExample() {
 	return (
 		<div className="p-best-friends border-border rounded-base relative h-fit translate-0 transform overflow-hidden overflow-y-auto border **:max-h-125!">
 			<SidebarProvider className="min-h-125!">
-				<Sidebar collapsible="icon">
+				<Sidebar collapsible="icon" variant="inset">
 					<SidebarHeader>
 						<SidebarMenu>
 							<SidebarMenuItem>

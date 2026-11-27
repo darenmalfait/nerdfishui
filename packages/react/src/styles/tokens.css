@@ -19,6 +19,9 @@
 	--surface-muted: oklch(0.9657 0.0051 247.88);
 	--surface-strong: oklch(0.9356 0.0052 247.88);
 
+	/* App-shell background behind white sheets (e.g. the inset sidebar layout). */
+	--canvas: var(--surface-muted);
+
 	--foreground: oklch(0.1798 0.0158 227.42);
 	--foreground-muted: oklch(0.4798 0.0328 243.64);
 	--foreground-subtle: oklch(0.8638 0.0134 251.57);
@@ -96,6 +99,9 @@
 	--surface-muted: oklch(0.2811 0.0057 271.21);
 	--surface-strong: oklch(0.4187 0.0112 258.36);
 
+	/* Darker than the sheets so they stay raised; surface-muted is lighter here. */
+	--canvas: var(--background-muted);
+
 	--foreground: oklch(0.9113 0.0052 247.88);
 	--foreground-muted: oklch(0.7519 0.0103 252.84);
 	--foreground-subtle: oklch(0.4187 0.0112 258.36);
@@ -154,6 +160,7 @@
 	--color-surface: var(--surface);
 	--color-surface-muted: var(--surface-muted);
 	--color-surface-strong: var(--surface-strong);
+	--color-canvas: var(--canvas);
 
 	--color-foreground: var(--foreground);
 	--color-foreground-muted: var(--foreground-muted);

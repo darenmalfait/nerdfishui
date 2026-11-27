@@ -161,7 +161,7 @@ export function SidebarProvider({
 						} as CSSProperties
 					}
 					className={cn(
-						'group/sidebar-wrapper has-data-[variant=inset]:bg-background flex min-h-svh w-full',
+						'group/sidebar-wrapper has-data-[variant=inset]:bg-canvas flex min-h-svh w-full',
 						className,
 					)}
 					{...props}
@@ -267,7 +267,7 @@ export function Sidebar({
 				<div
 					data-sidebar="sidebar"
 					data-slot="sidebar-inner"
-					className="bg-background group-data-[variant=floating]:border-border group-data-[variant=floating]:rounded-container group-data-[variant=floating]:shadow-raised flex h-full w-full flex-col group-data-[variant=floating]:border"
+					className="bg-background group-data-[variant=inset]:bg-canvas group-data-[variant=floating]:border-border group-data-[variant=floating]:rounded-container group-data-[variant=floating]:shadow-raised flex h-full w-full flex-col group-data-[variant=floating]:border"
 				>
 					{children}
 				</div>
