@@ -5,7 +5,7 @@ import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
 import { type ComponentProps } from 'react'
 
 export const toggleVariants = cva(
-	"inline-flex items-center justify-center gap-bff rounded-compact text-sm font-medium hover:bg-background-muted hover:text-foreground-muted disabled:pointer-events-none disabled:opacity-50 data-[pressed]:bg-background-muted data-[pressed]:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20  aria-invalid:border-destructive whitespace-nowrap",
+	"inline-flex items-center justify-center gap-bff rounded-compact text-sm font-medium hover:bg-background-muted hover:text-foreground-muted disabled:pointer-events-none disabled:opacity-50 data-pressed:bg-inverse/10 data-pressed:text-foreground data-pressed:hover:bg-inverse/15 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20  aria-invalid:border-destructive whitespace-nowrap",
 	{
 		variants: {
 			variant: {
