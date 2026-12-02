@@ -1,5 +1,44 @@
 # @nerdfish/utils
 
+## 3.1.0
+
+### Minor Changes
+
+- `cn` now understands the Nerdfish theme scales, so conflicting design-system
+  classes merge like core Tailwind ones: the last one wins. This covers spacing
+  (`bff` … `strangers`, `proximity-*`, `popover*`), radius (`compact`, `base`,
+  `container`, `page`, `popover`, `inner`), durations (`fast-min` … `slow-max`),
+  `ease-standard`, the custom animations, and `nest-radius-*` / `nest-inset-*`.
+
+  Before, `cn('p-bff', 'p-friends')` kept both classes and CSS order decided the
+  winner, so a `className` override of padding or radius often had no effect.
+
+- Add elevation and interaction-state tokens.
+
+  - `shadow-hairline`, `shadow-raised`, `shadow-floating` and `shadow-overlay`:
+    a soft shadow meant to pair with a hairline border, defined per theme so it
+    stays visible in dark mode.
+  - `bg-state-hover`, `bg-state-selected` and `bg-state-active`: tints of the
+    text color for hover, selected and pressed backgrounds.
+
+  Components use them instead of ad-hoc Tailwind shadows: inputs, outline
+  buttons, toggles, switch, radio, OTP and the selected tab are `hairline`;
+  card, slider thumb and the floating sidebar are `raised`; menus, popovers,
+  select, combobox, tooltips and the chart tooltip are `floating`; dialog, alert
+  dialog and sheet are `overlay`. Floating and overlay layers get a softer,
+  wider shadow than before. Toggle's pressed state uses `bg-state-selected` /
+  `bg-state-active`.
+
+  `cn` (`@nerdfish/utils`) merges the new shadow names with other `shadow-*`
+  classes.
+
+### Patch Changes
+
+- The build now empties `dist` before writing, so files left over from earlier
+  builds are no longer published. `@nerdfish/react`'s `dist` still contained
+  2025-era bundled dependency copies (including a broken `sonner`) that could
+  shadow the real packages and break imports such as `@nerdfish/react/toast`.
+
 ## 3.0.1
 
 ### Patch Changes
