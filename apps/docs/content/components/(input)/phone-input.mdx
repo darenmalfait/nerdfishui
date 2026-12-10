@@ -1,9 +1,47 @@
 ---
 title: 'Phone Input'
-description: 'A phone input component with country code selection.'
+description: 'A phone number field with a searchable country picker.'
 sidebar:
   label: 'Phone Input'
   order: 40
 ---
 
 <Component path="phone-input/default" />
+
+## Behavior
+
+- Formats the number as you type, using the selected country's pattern.
+- Type or paste a number with a dial code (`+31 6 12345678`) and the country switches to match.
+- Search the country list by name, ISO code (`be`) or dial code (`32`).
+- `value` and `onChange` use E.164 (`+32470123456`). `onChange` sends `''` when only a dial code is left, so `required` checks work.
+- Country names follow `locale`, or the browser locale when it's not set.
+
+## Validation
+
+The input formats numbers but doesn't check that they exist. To validate, use
+[`libphonenumber-js`](https://www.npmjs.com/package/libphonenumber-js) in your schema:
+
+```tsx
+import { isValidPhoneNumber } from 'libphonenumber-js'
+
+const schema = z.object({
+	phone: z.string().refine(isValidPhoneNumber, 'Enter a valid phone number.'),
+})
+```
+
+## Props
+
+| Prop                 | Type                      | Default                    |
+| -------------------- | ------------------------- | -------------------------- |
+| `value`              | `string`                  | —                          |
+| `onChange`           | `(phone: string) => void` | —                          |
+| `defaultCountry`     | `CountryCode`             | `'us'`                     |
+| `preferredCountries` | `CountryCode[]`           | `[]`                       |
+| `countries`          | `CountryCode[]`           | all                        |
+| `locale`             | `string`                  | browser locale             |
+| `searchPlaceholder`  | `string`                  | `'Search country or code'` |
+| `emptyText`          | `string`                  | `'No country found.'`      |
+| `variant`, `size`    | Same as `Input`           | `'default'`, `'md'`        |
+
+Other props go to the underlying `<input>`. `CountryCode` is a lowercase
+ISO 3166-1 alpha-2 code.

@@ -16,15 +16,17 @@ import {
 	FieldGroup,
 	FieldLabel,
 } from '@nerdfish/react/field'
-import { PhoneInput } from '@nerdfish/react/phone-input'
-import { toast } from '@nerdfish/react/toast'
+import { type CountryCode, PhoneInput } from '@nerdfish/react/phone-input'
+import { toast, Toaster } from '@nerdfish/react/toast'
 import { z } from 'zod'
 
 const validationSchema = z.object({
-	phone: z.string().min(10).max(15),
+	phone: z.string().min(1, 'Enter a phone number.'),
 })
 
 type FormData = z.infer<typeof validationSchema>
+
+const PREFERRED_COUNTRIES: CountryCode[] = ['be', 'nl', 'fr', 'de']
 
 export default function PhoneInputExample() {
 	const form = useForm<FormData>({
@@ -40,6 +42,7 @@ export default function PhoneInputExample() {
 
 	return (
 		<Card className="w-87.5 max-w-[calc(100vw-3rem)]">
+			<Toaster />
 			<CardHeader>
 				<CardTitle>Submit your phone</CardTitle>
 			</CardHeader>
@@ -56,12 +59,13 @@ export default function PhoneInputExample() {
 							control={form.control}
 							render={({ field, fieldState }) => (
 								<Field data-invalid={fieldState.invalid}>
-									<FieldLabel htmlFor="form-phone-input-title">
+									<FieldLabel htmlFor="form-phone-input-phone">
 										Phone
 									</FieldLabel>
 									<PhoneInput
-										variant="default"
-										size="lg"
+										id="form-phone-input-phone"
+										defaultCountry="be"
+										preferredCountries={PREFERRED_COUNTRIES}
 										{...field}
 										aria-invalid={fieldState.invalid}
 									/>

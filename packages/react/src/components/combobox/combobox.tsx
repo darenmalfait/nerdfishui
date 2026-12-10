@@ -9,8 +9,13 @@ import { Badge } from '../badge/badge'
 import { inputVariants } from '../input/input'
 
 // Root - Groups all parts of the combobox
-export type ComboboxProps = ComponentProps<typeof ComboboxPrimitive.Root>
-export function Combobox({ ...props }: ComboboxProps) {
+export type ComboboxProps<
+	Value = unknown,
+	Multiple extends boolean | undefined = false,
+> = ComboboxPrimitive.Root.Props<Value, Multiple>
+export function Combobox<Value, Multiple extends boolean | undefined = false>({
+	...props
+}: ComboboxProps<Value, Multiple>) {
 	return <ComboboxPrimitive.Root data-slot="combobox" {...props} />
 }
 

@@ -315,3 +315,13 @@ Without a declaration, `rounded-inner` assumes a popover (`rounded-popover` + `p
 
 - **Animations:** `animate-shake`, `animate-pop`, `animate-rubber`, `animate-squeeze`, `animate-loader` and `animate-loader-inner` are gone, with their keyframes. No component used them. If you do, copy the keyframes from the v1 `tokens.css` into your own stylesheet.
 - **`bg-blurred`** is gone. Use a solid `bg-surface` instead, or write the blur in your own CSS if the design needs it.
+
+## 7. Phone Input
+
+`PhoneInput` is rebuilt on [`react-international-phone`](https://github.com/ybrusentsov/react-international-phone) instead of `react-phone-number-input`. It loads much less code and formats as you type.
+
+- **Country codes are lowercase:** `defaultCountry="BE"` becomes `defaultCountry="be"`. `CountryCode` changes the same way.
+- **Props from `react-phone-number-input` are gone** (`international`, `withCountryCallingCode`, `countrySelectComponent`, …). The new props are `defaultCountry`, `preferredCountries`, `countries`, `locale`, `searchPlaceholder`, `emptyText` and `popupClassName`.
+- **`scrollAreaClassName` is removed.** The country list scrolls on its own.
+- **`value` and `onChange` still use E.164 strings.** `onChange` sends `''` when only a dial code is left.
+- **No built-in validation.** Use `isValidPhoneNumber` from `libphonenumber-js` in your schema.
