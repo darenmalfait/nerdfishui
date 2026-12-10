@@ -4,7 +4,7 @@ import { Skeleton } from '@nerdfish/react/skeleton'
 
 export default function SkeletonContentBlogPostBlock() {
 	return (
-		<div className="flex w-full max-w-3xl flex-col gap-6">
+		<div className="flex w-3xl max-w-[calc(100vw-3rem)] flex-col gap-6">
 			<Skeleton className="h-10 w-3/4" />
 			<div className="flex items-center gap-4">
 				<Skeleton className="size-12 rounded-full" />
