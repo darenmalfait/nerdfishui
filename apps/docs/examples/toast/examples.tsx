@@ -1,11 +1,12 @@
 'use client'
 
 import { Button } from '@nerdfish/react/button'
-import { toast } from '@nerdfish/react/toast'
+import { toast, Toaster } from '@nerdfish/react/toast'
 
 export default function ToastExamplesExample() {
 	return (
 		<div className="flex flex-wrap gap-2">
+			<Toaster />
 			<Button variant="outline" onClick={() => toast('Event has been created')}>
 				Default
 			</Button>

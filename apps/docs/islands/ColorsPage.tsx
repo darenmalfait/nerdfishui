@@ -1,5 +1,7 @@
 'use client'
 
+import { Toaster } from '@nerdfish/react/toast'
+
 import { ColorPalette } from '../lib/tokens/colors/color-palette'
 import {
 	type Color,
@@ -129,6 +131,7 @@ const colors: ColorPaletteType[] = [
 export default function ColorsPage() {
 	return (
 		<div>
+			<Toaster />
 			<div className="grid gap-8 lg:gap-16 xl:gap-20">
 				{colors.map((colorPalette) => (
 					<ColorPalette key={colorPalette.name} colorPalette={colorPalette} />
