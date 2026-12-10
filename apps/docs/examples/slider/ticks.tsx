@@ -20,19 +20,19 @@ export default function SliderTicksExample() {
 					className="text-foreground-muted gap-bff mt-3 flex w-full items-center justify-between px-0.5 text-xs font-medium"
 					aria-hidden="true"
 				>
-					{ticks.map((_, i) => (
+					{ticks.map((tick) => (
 						<span
-							key={i}
+							key={tick}
 							className="flex w-0 flex-col items-center justify-center gap-2"
 						>
 							<span
 								className={cn(
 									'bg-foreground-muted h-1 w-px',
-									i % skipInterval !== 0 && 'h-0.5',
+									tick % skipInterval !== 0 && 'h-0.5',
 								)}
 							/>
-							<span className={cn(i % skipInterval !== 0 && 'opacity-0')}>
-								{i}
+							<span className={cn(tick % skipInterval !== 0 && 'opacity-0')}>
+								{tick}
 							</span>
 						</span>
 					))}

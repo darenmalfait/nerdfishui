@@ -1,10 +1,11 @@
 'use client'
 
+import { type ComponentProps, createContext, use, useMemo } from 'react'
 import { Radio as RadioPrimitive } from '@base-ui/react/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
 import { CircleIcon } from 'lucide-react'
-import { type ComponentProps, createContext, use } from 'react'
+
 import { type InputVariants } from '../input/input'
 
 type SizeVariants = InputVariants['size']
@@ -49,8 +50,10 @@ export function RadioGroup({
 	size = 'md',
 	...props
 }: RadioGroupProps) {
+	const contextValue = useMemo(() => ({ size }), [size])
+
 	return (
-		<RadioGroupContext value={{ size }}>
+		<RadioGroupContext value={contextValue}>
 			<RadioGroupPrimitive
 				data-slot="radio-group"
 				className={cn('gap-friends grid', className)}

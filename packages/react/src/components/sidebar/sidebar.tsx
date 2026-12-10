@@ -1,9 +1,5 @@
 'use client'
 
-import { useRender } from '@base-ui/react/use-render'
-import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
-
-import { PanelLeftIcon } from 'lucide-react'
 import {
 	createContext,
 	type ReactElement,
@@ -16,6 +12,10 @@ import {
 	type ComponentProps,
 	type CSSProperties,
 } from 'react'
+import { useRender } from '@base-ui/react/use-render'
+import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
+import { PanelLeftIcon } from 'lucide-react'
+
 import { useIsMobile } from '../../hooks/use-is-mobile'
 import { useMountEffect } from '../../hooks/use-mount-effect'
 import { Button } from '../button/button'
@@ -84,28 +84,28 @@ export function SidebarProvider({
 	// This is the internal state of the sidebar.
 	// We use openProp and setOpenProp for control from outside the component.
 	const [_open, _setOpen] = useState(defaultOpen)
-	const open = openProp ?? _open
-	const openRef = useRef(open)
+	const isOpen = openProp ?? _open
+	const openRef = useRef(isOpen)
 	const setOpenPropRef = useRef(setOpenProp)
 	const isMobileRef = useRef(isMobile)
 	useLayoutEffect(() => {
-		openRef.current = open
+		openRef.current = isOpen
 		setOpenPropRef.current = setOpenProp
 		isMobileRef.current = isMobile
 	})
 
 	const setOpen = useCallback(
 		(value: boolean | ((value: boolean) => boolean)) => {
-			const openState =
+			const isOpenState =
 				typeof value === 'function' ? value(openRef.current) : value
 			if (setOpenPropRef.current) {
-				setOpenPropRef.current(openState)
+				setOpenPropRef.current(isOpenState)
 			} else {
-				_setOpen(openState)
+				_setOpen(isOpenState)
 			}
 
 			// This sets the cookie to keep the sidebar state.
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+			document.cookie = `${SIDEBAR_COOKIE_NAME}=${isOpenState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
 		},
 		[],
 	)
@@ -118,13 +118,15 @@ export function SidebarProvider({
 	// Adds a keyboard shortcut to toggle the sidebar.
 	useMountEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (
+			if (!(
 				event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
 				(event.metaKey || event.ctrlKey)
-			) {
-				event.preventDefault()
-				toggleSidebar()
+			)) {
+				return
 			}
+
+			event.preventDefault()
+			toggleSidebar()
 		}
 
 		window.addEventListener('keydown', handleKeyDown)
@@ -133,19 +135,27 @@ export function SidebarProvider({
 
 	// We add a state so that we can do data-state="expanded" or "collapsed".
 	// This makes it easier to style the sidebar with Tailwind classes.
-	const state = open ? 'expanded' : 'collapsed'
+	const state = isOpen ? 'expanded' : 'collapsed'
 
 	const contextValue = useMemo<SidebarContextProps>(
 		() => ({
 			state,
-			open,
+			open: isOpen,
 			setOpen,
 			isMobile,
 			openMobile,
 			setOpenMobile,
 			toggleSidebar,
 		}),
-		[state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar],
+		[
+			state,
+			isOpen,
+			setOpen,
+			isMobile,
+			openMobile,
+			setOpenMobile,
+			toggleSidebar,
+		],
 	)
 
 	return (
@@ -311,6 +321,7 @@ export function SidebarRail({ className, ...props }: SidebarRailProps) {
 
 	return (
 		<button
+			type="button"
 			data-sidebar="rail"
 			data-slot="sidebar-rail"
 			aria-label="Toggle Sidebar"
@@ -680,11 +691,13 @@ export function SidebarMenuSkeleton({
 	)
 }
 
-export type SideMenuSubProps = ComponentProps<'ul'>
+export type SidebarMenuSubProps = ComponentProps<'ul'>
+/** @deprecated Use `SidebarMenuSubProps`. */
+export type SideMenuSubProps = SidebarMenuSubProps
 export function SidebarMenuSub({
 	className,
 	...props
-}: SideMenuSubProps): ReactElement {
+}: SidebarMenuSubProps): ReactElement {
 	return (
 		<ul
 			data-slot="sidebar-menu-sub"

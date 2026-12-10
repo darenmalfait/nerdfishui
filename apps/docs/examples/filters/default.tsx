@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@nerdfish/react/button'
 import {
 	createFilter,
@@ -29,9 +30,8 @@ import {
 	UsersIcon,
 	WalletIcon,
 } from 'lucide-react'
-import { useState } from 'react'
 
-const PriorityIconIcon = ({ priority }: { priority: string }) => {
+function PriorityIconIcon({ priority }: { priority: string }) {
 	const colors = {
 		low: 'bg-foreground-subtle',
 		medium: 'bg-info',

@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import {
 	CommandDialog,
 	CommandEmpty,
@@ -19,17 +20,18 @@ import {
 	Smile,
 	User,
 } from 'lucide-react'
-import * as React from 'react'
 
 export default function CommandDialogExample() {
 	const [open, setOpen] = React.useState(false)
 
 	React.useEffect(() => {
 		const down = (e: KeyboardEvent) => {
-			if (e.key === 'j' && (e.metaKey || e.ctrlKey)) {
-				e.preventDefault()
-				setOpen((o) => !o)
+			if (!(e.key === 'j' && (e.metaKey || e.ctrlKey))) {
+				return
 			}
+
+			e.preventDefault()
+			setOpen((o) => !o)
 		}
 
 		document.addEventListener('keydown', down)

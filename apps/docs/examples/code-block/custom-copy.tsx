@@ -5,7 +5,7 @@ import { CodeBlock } from '@nerdfish/react/code-block'
 import { useCopyToClipboard } from '@nerdfish/react/hooks/use-copy-to-clipboard'
 import { CheckIcon, CopyIcon } from 'lucide-react'
 
-const codeText = `export async function fetchUser(id: string) {
+const CODE_TEXT = `export async function fetchUser(id: string) {
   const response = await fetch(\`/api/users/\${id}\`)
 
   if (!response.ok) {
@@ -39,8 +39,8 @@ export default function CodeBlockCustomCopyExample() {
 		<CodeBlock
 			title="api.ts"
 			language="typescript"
-			code={codeText}
-			actions={<CustomCopyAction code={codeText} />}
+			code={CODE_TEXT}
+			actions={<CustomCopyAction code={CODE_TEXT} />}
 		/>
 	)
 }

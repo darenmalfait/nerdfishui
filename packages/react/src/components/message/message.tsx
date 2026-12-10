@@ -1,5 +1,5 @@
-import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
 import { type ComponentProps } from 'react'
+import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
 
 const messageVariants = cva(
 	'group/message relative flex w-full min-w-0 gap-best-friends text-sm',

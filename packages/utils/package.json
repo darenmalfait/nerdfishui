@@ -39,7 +39,7 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@nerdfish/config": "^3.0.1",
+    "@nerdfish/config": "^4.4.0",
     "eslint": "^9.39.4",
     "prettier": "^3.9.4",
     "typescript": "^5.9.3"

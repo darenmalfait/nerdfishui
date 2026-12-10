@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@nerdfish/react/button'
 import { ButtonGroup } from '@nerdfish/react/button-group'
 import {
@@ -10,9 +11,8 @@ import {
 	DropdownMenuTrigger,
 } from '@nerdfish/react/dropdown-menu'
 import { ChevronDownIcon } from 'lucide-react'
-import { useState } from 'react'
 
-const descriptionsMap = {
+const DESCRIPTIONS_MAP = {
 	merge:
 		'All commits from the source branch are added to the destination branch via a merge commit.',
 	squash:
@@ -21,7 +21,7 @@ const descriptionsMap = {
 		'All commits from the source branch are added to the destination branch individually.',
 }
 
-const labelsMap = {
+const LABELS_MAP = {
 	merge: 'Create a merge commit',
 	squash: 'Squash and merge',
 	rebase: 'Rebase and merge',
@@ -29,11 +29,11 @@ const labelsMap = {
 
 export default function ButtonGroupUseCase() {
 	const [selectedOption, setSelectedOption] =
-		useState<keyof typeof labelsMap>('merge')
+		useState<keyof typeof LABELS_MAP>('merge')
 
 	return (
 		<ButtonGroup>
-			<Button variant="success">{labelsMap[selectedOption]}</Button>
+			<Button variant="success">{LABELS_MAP[selectedOption]}</Button>
 
 			<DropdownMenu>
 				<DropdownMenuTrigger
@@ -45,8 +45,8 @@ export default function ButtonGroupUseCase() {
 				/>
 				<DropdownMenuContent className="max-w-75">
 					<DropdownMenuGroup>
-						{Object.entries(labelsMap).map(([key, label]) => {
-							const option = key as keyof typeof labelsMap
+						{Object.entries(LABELS_MAP).map(([key, label]) => {
+							const option = key as keyof typeof LABELS_MAP
 							return (
 								<DropdownMenuItem
 									onSelect={() => setSelectedOption(option)}
@@ -54,7 +54,7 @@ export default function ButtonGroupUseCase() {
 								>
 									<div className="gap-best-friends flex flex-col">
 										<span className="font-bold">{label}</span>
-										<p className="text-sm">{descriptionsMap[option]}</p>
+										<p className="text-sm">{DESCRIPTIONS_MAP[option]}</p>
 									</div>
 								</DropdownMenuItem>
 							)

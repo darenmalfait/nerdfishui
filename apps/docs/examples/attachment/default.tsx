@@ -13,7 +13,7 @@ import {
 import { Spinner } from '@nerdfish/react/spinner'
 import { FileCodeIcon, XIcon } from 'lucide-react'
 
-const images = [
+const IMAGES = [
 	{
 		name: 'workspace.png',
 		meta: 'PNG · 820 KB',
@@ -38,7 +38,7 @@ export default function AttachmentExample() {
 	return (
 		<div className="gap-friends py-casual mx-auto flex w-full max-w-sm flex-col">
 			<AttachmentGroup>
-				{images.map((image) => (
+				{IMAGES.map((image) => (
 					<Attachment key={image.name} orientation="vertical">
 						<AttachmentMedia variant="image">
 							<img src={image.src} alt={image.alt} width={900} height={900} />

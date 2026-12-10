@@ -21,7 +21,7 @@ import {
 } from '@nerdfish/react/select'
 import { Textarea } from '@nerdfish/react/textarea'
 
-const months = [
+const MONTHS = [
 	{ label: 'MM', value: null },
 	{ label: '01', value: '01' },
 	{ label: '02', value: '02' },
@@ -30,7 +30,7 @@ const months = [
 	{ label: '05', value: '05' },
 ]
 
-const years = [
+const YEARS = [
 	{ label: 'YYYY', value: null },
 	{ label: '2024', value: '2024' },
 	{ label: '2025', value: '2025' },
@@ -79,12 +79,12 @@ export default function FieldExample() {
 									<FieldLabel htmlFor="checkout-exp-month-ts6">
 										Month
 									</FieldLabel>
-									<Select items={months}>
+									<Select items={MONTHS}>
 										<SelectTrigger id="checkout-exp-month-ts6">
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
-											{months.map((month) => (
+											{MONTHS.map((month) => (
 												<SelectItem key={month.value} value={month.value}>
 													{month.label}
 												</SelectItem>
@@ -96,12 +96,12 @@ export default function FieldExample() {
 									<FieldLabel htmlFor="checkout-7j9-exp-year-f59">
 										Year
 									</FieldLabel>
-									<Select items={years}>
+									<Select items={YEARS}>
 										<SelectTrigger id="checkout-7j9-exp-year-f59">
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
-											{years.map((year) => (
+											{YEARS.map((year) => (
 												<SelectItem key={year.value} value={year.value}>
 													{year.label}
 												</SelectItem>

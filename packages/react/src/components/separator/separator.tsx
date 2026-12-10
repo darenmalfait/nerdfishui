@@ -1,6 +1,6 @@
+import { type ComponentProps } from 'react'
 import { Separator as SeparatorPrimitive } from '@base-ui/react/separator'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive>
 

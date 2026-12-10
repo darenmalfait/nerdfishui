@@ -1,7 +1,7 @@
 'use client'
 
-import { Progress } from '@nerdfish/react/progress'
 import { useEffect, useState } from 'react'
+import { Progress } from '@nerdfish/react/progress'
 
 import { type Easing } from './types'
 

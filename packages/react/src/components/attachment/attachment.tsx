@@ -1,7 +1,8 @@
+import { type ComponentProps, type ReactElement } from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
-import { type ComponentProps, type ReactElement } from 'react'
+
 import { Button } from '../button/button'
 
 const attachmentVariants = cva(

@@ -1,9 +1,10 @@
 'use client'
 
+import { use, type ComponentProps } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import { OTPInput, OTPInputContext, type RenderProps } from 'input-otp'
 import { MinusIcon } from 'lucide-react'
-import { use, type ComponentProps } from 'react'
+
 import { inputVariants } from '../input/input'
 
 export type InputOTPProps = ComponentProps<typeof OTPInput>
@@ -64,7 +65,7 @@ export function InputOTPSlot({
 			{char}
 			{hasFakeCaret ? (
 				<div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-					<div className="animate-caret-blink bg-inverse h-4 w-px duration-1000" />
+					<div className="motion-safe:animate-caret-blink bg-inverse h-4 w-px duration-1000" />
 				</div>
 			) : null}
 		</div>

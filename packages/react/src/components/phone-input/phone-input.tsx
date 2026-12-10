@@ -1,6 +1,4 @@
 /* eslint-disable react/jsx-pascal-case */
-import { cn, type VariantProps } from '@nerdfish/utils/class'
-import { ChevronDownIcon } from 'lucide-react'
 import {
 	type ComponentProps,
 	createContext,
@@ -10,6 +8,9 @@ import {
 } from 'react'
 import * as BasePhoneInput from 'react-phone-number-input'
 import flags from 'react-phone-number-input/flags'
+import { cn, type VariantProps } from '@nerdfish/utils/class'
+import { ChevronDownIcon } from 'lucide-react'
+
 import { useControllableState } from '../../hooks/use-controllable-state'
 import {
 	Combobox,
@@ -163,6 +164,7 @@ function CountrySelect({
 				<ComboboxTrigger
 					render={
 						<button
+							type="button"
 							disabled={disabled}
 							className={cn(
 								inputVariants({

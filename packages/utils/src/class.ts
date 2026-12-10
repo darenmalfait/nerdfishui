@@ -4,7 +4,7 @@ import { extendTailwindMerge } from 'tailwind-merge'
 // Keep in sync with the theme keys in @nerdfish/react/styles (tokens.css,
 // radius.css, duration.css, easing.css). Without them, tailwind-merge can't
 // tell that `p-bff` and `p-friends` conflict, and keeps both.
-const spacing = [
+const SPACING = [
 	'bff',
 	'best-friends',
 	'friends',
@@ -25,13 +25,13 @@ const spacing = [
 	'popover-compact',
 ]
 
-const radius = ['compact', 'base', 'container', 'page', 'popover']
+const RADIUS = ['compact', 'base', 'container', 'page', 'popover']
 
 const twMerge = extendTailwindMerge<'nest-radius' | 'nest-inset'>({
 	extend: {
 		theme: {
-			spacing,
-			radius: [...radius, 'inner'],
+			spacing: SPACING,
+			radius: [...RADIUS, 'inner'],
 			animate: [
 				'accordion-down',
 				'accordion-up',
@@ -58,8 +58,8 @@ const twMerge = extendTailwindMerge<'nest-radius' | 'nest-inset'>({
 					],
 				},
 			],
-			'nest-radius': [{ 'nest-radius': radius }],
-			'nest-inset': [{ 'nest-inset': spacing }],
+			'nest-radius': [{ 'nest-radius': RADIUS }],
+			'nest-inset': [{ 'nest-inset': SPACING }],
 		},
 	},
 })

@@ -1,6 +1,7 @@
+import { type ReactElement, type ComponentProps } from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
-import { type ReactElement, type ComponentProps } from 'react'
+
 import { Separator } from '../../components/separator/separator'
 
 export type ItemGroupProps = ComponentProps<'div'>

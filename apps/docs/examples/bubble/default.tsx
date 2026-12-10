@@ -2,7 +2,7 @@
 
 import { Bubble, BubbleContent } from '@nerdfish/react/bubble'
 
-const variants = [
+const VARIANTS = [
 	'default',
 	'secondary',
 	'muted',
@@ -15,7 +15,7 @@ const variants = [
 export default function BubbleExample() {
 	return (
 		<div className="gap-best-friends py-casual mx-auto flex w-full max-w-sm flex-col">
-			{variants.map((variant) => (
+			{VARIANTS.map((variant) => (
 				<Bubble key={variant} variant={variant}>
 					<BubbleContent className="capitalize">{variant} bubble</BubbleContent>
 				</Bubble>

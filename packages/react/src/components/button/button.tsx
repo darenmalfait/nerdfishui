@@ -1,8 +1,8 @@
 'use client'
 
+import { type ReactElement } from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import { type VariantProps, cva } from '@nerdfish/utils/class'
-import { type ReactElement } from 'react'
 
 export const buttonVariants = cva(
 	'focus-within:ring-ring focus-within:ring-[3px] focus-visible:!outline-none relative inline-flex gap-best-friends items-center justify-center rounded-base border font-medium transition active:scale-95 disabled:pointer-events-none',

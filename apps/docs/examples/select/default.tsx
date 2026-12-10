@@ -10,7 +10,7 @@ import {
 	SelectValue,
 } from '@nerdfish/react/select'
 
-const fruits = [
+const FRUITS = [
 	{ label: 'Select a fruit', value: null },
 	{ label: 'Apple', value: 'apple' },
 	{ label: 'Banana', value: 'banana' },
@@ -20,14 +20,14 @@ const fruits = [
 ]
 export default function SelectExample() {
 	return (
-		<Select items={fruits}>
+		<Select items={FRUITS}>
 			<SelectTrigger className="w-45">
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent>
 				<SelectGroup>
 					<SelectLabel>Fruits</SelectLabel>
-					{fruits.map((fruit) => (
+					{FRUITS.map((fruit) => (
 						<SelectItem key={fruit.value} value={fruit.value}>
 							{fruit.label}
 						</SelectItem>

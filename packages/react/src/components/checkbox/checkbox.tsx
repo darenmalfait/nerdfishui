@@ -1,9 +1,9 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
 import { cn } from '@nerdfish/utils/class'
 import { CheckIcon, MinusIcon } from 'lucide-react'
-import { type ComponentProps } from 'react'
 
 export type CheckboxProps = ComponentProps<typeof CheckboxPrimitive.Root>
 export function Checkbox({ className, ...props }: CheckboxProps) {

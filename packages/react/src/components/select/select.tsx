@@ -1,7 +1,8 @@
+import { type ComponentProps } from 'react'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { cn } from '@nerdfish/utils/class'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
-import { type ComponentProps } from 'react'
+
 import { inputVariants, type InputVariants } from '../input/input'
 
 export type SelectProps = ComponentProps<typeof SelectPrimitive.Root>
@@ -22,10 +23,13 @@ export function SelectPortal({ ...props }: SelectPortalProps) {
 export type SelectPositionerProps = ComponentProps<
 	typeof SelectPrimitive.Positioner
 >
-export function SelectPositioner({ ...props }: SelectPositionerProps) {
+export function SelectPositioner({
+	className,
+	...props
+}: SelectPositionerProps) {
 	return (
 		<SelectPrimitive.Positioner
-			className="z-500"
+			className={cn('z-500', className)}
 			data-slot="select-positioner"
 			{...props}
 		/>
@@ -112,7 +116,7 @@ export function SelectContent({
 						'p-popover-compact bg-surface text-foreground rounded-popover',
 						'origin-(--transform-origin)',
 						'border-border shadow-floating border',
-						'data-open:animate-in data-closed:animate-out',
+						'motion-safe:data-open:animate-in motion-safe:data-closed:animate-out',
 						'data-closed:fade-out-0 data-open:fade-in-0',
 						'data-closed:zoom-out-95 data-open:zoom-in-95',
 						'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2',

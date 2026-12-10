@@ -1,17 +1,17 @@
 'use client'
 
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import {
 	Slider as SliderPrimitive,
 	type SliderRootChangeEventDetails,
 } from '@base-ui/react/slider'
-import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps, type ReactNode, useState } from 'react'
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
 } from '@nerdfish/react/tooltip'
+import { cn } from '@nerdfish/utils/class'
 
 export type SliderProps = ComponentProps<typeof SliderPrimitive.Root> & {
 	showTooltip?: boolean
@@ -64,36 +64,6 @@ export function Slider({
 		})
 	}
 
-	const renderThumb = (thumbValue: number, index: number) => {
-		const thumb = (
-			<SliderPrimitive.Thumb
-				key={index}
-				data-slot="slider-thumb"
-				className={cn(
-					'border-info bg-background ring-ring/20 shadow-raised block size-4 shrink-0 rounded-full border transition-[color,box-shadow] hover:ring-4 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-dragging:ring-4 data-focused:ring-4 data-touched:ring-4',
-				)}
-				onPointerDown={handlePointerDown}
-			/>
-		)
-
-		if (!showTooltip) return thumb
-
-		return (
-			<TooltipProvider key={index}>
-				<Tooltip open={showTooltipState}>
-					<TooltipTrigger render={thumb} />
-					<TooltipContent
-						className="px-2 py-1 text-xs"
-						sideOffset={8}
-						side={props.orientation === 'vertical' ? 'right' : 'top'}
-					>
-						<p>{tooltipContent ? tooltipContent(thumbValue) : thumbValue}</p>
-					</TooltipContent>
-				</Tooltip>
-			</TooltipProvider>
-		)
-	}
-
 	return (
 		<SliderPrimitive.Root
 			data-slot="slider"
@@ -113,12 +83,53 @@ export function Slider({
 					<SliderPrimitive.Indicator className="bg-info absolute h-full data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
 				</SliderPrimitive.Track>
 				{showTooltip
-					? internalValues.map((thumbValue, index) =>
-							renderThumb(thumbValue, index),
-						)
+					? internalValues.map((thumbValue, index) => (
+							<SliderTooltipThumb
+								// eslint-disable-next-line react-x/no-array-index-key -- thumbs are positional
+								key={index}
+								value={thumbValue}
+								isOpen={showTooltipState}
+								side={props.orientation === 'vertical' ? 'right' : 'top'}
+								tooltipContent={tooltipContent}
+								onPointerDown={handlePointerDown}
+							/>
+						))
 					: children}
 			</SliderPrimitive.Control>
 		</SliderPrimitive.Root>
+	)
+}
+
+interface SliderTooltipThumbProps {
+	value: number
+	isOpen: boolean
+	side: 'right' | 'top'
+	tooltipContent?: (value: number) => ReactNode
+	onPointerDown: () => void
+}
+
+function SliderTooltipThumb({
+	value,
+	isOpen,
+	side,
+	tooltipContent,
+	onPointerDown,
+}: SliderTooltipThumbProps) {
+	return (
+		<TooltipProvider>
+			<Tooltip open={isOpen}>
+				<TooltipTrigger
+					render={<SliderThumb onPointerDown={onPointerDown} />}
+				/>
+				<TooltipContent
+					className="px-2 py-1 text-xs"
+					sideOffset={8}
+					side={side}
+				>
+					<p>{tooltipContent ? tooltipContent(value) : value}</p>
+				</TooltipContent>
+			</Tooltip>
+		</TooltipProvider>
 	)
 }
 

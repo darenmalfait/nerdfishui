@@ -1,7 +1,8 @@
+import { type ComponentProps } from 'react'
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu'
 import { cn } from '@nerdfish/utils/class'
 import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react'
-import { type ComponentProps } from 'react'
+
 import { Kbd } from '../kbd/kbd'
 
 export type ContextMenuProps = ComponentProps<typeof ContextMenuPrimitive.Root>
@@ -88,7 +89,7 @@ export function ContextMenuSubPopup({
 		<ContextMenuPrimitive.Popup
 			data-slot="context-menu-sub-popup"
 			className={cn(
-				'bg-surface text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 rounded-popover p-best-friends border-border shadow-floating max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto border focus-visible:outline-none',
+				'bg-surface text-foreground motion-safe:data-open:animate-in motion-safe:data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 rounded-popover p-best-friends border-border shadow-floating max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto border focus-visible:outline-none',
 				className,
 			)}
 			{...props}
@@ -139,7 +140,7 @@ function ContextMenuPopup({
 		<ContextMenuPrimitive.Popup
 			data-slot="context-menu-content"
 			className={cn(
-				'bg-surface text-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 rounded-popover p-best-friends border-border shadow-floating max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto border focus-visible:outline-none',
+				'bg-surface text-foreground motion-safe:data-open:animate-in motion-safe:data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 rounded-popover p-best-friends border-border shadow-floating max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto border focus-visible:outline-none',
 				className,
 			)}
 			{...props}
@@ -319,12 +320,13 @@ export type ContextMenuPositionerProps = ComponentProps<
 	typeof ContextMenuPrimitive.Positioner
 >
 export function ContextMenuPositioner({
+	className,
 	...props
 }: ContextMenuPositionerProps) {
 	return (
 		<ContextMenuPrimitive.Positioner
 			data-slot="context-menu-positioner"
-			className="focus-visible:outline-none"
+			className={cn('focus-visible:outline-none', className)}
 			{...props}
 		/>
 	)

@@ -1,14 +1,16 @@
 'use client'
 
-import { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
-import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group'
-import { cn, type VariantProps } from '@nerdfish/utils/class'
 import {
 	type ComponentProps,
 	createContext,
 	type CSSProperties,
 	use,
+	useMemo,
 } from 'react'
+import { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
+import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group'
+import { cn, type VariantProps } from '@nerdfish/utils/class'
+
 import { toggleVariants } from '../toggle/toggle'
 
 const ToggleGroupContext = createContext<
@@ -36,6 +38,11 @@ export function ToggleGroup({
 	style,
 	...props
 }: ToggleGroupProps) {
+	const contextValue = useMemo(
+		() => ({ variant, size, spacing }),
+		[variant, size, spacing],
+	)
+
 	return (
 		<ToggleGroupPrimitive
 			data-slot="toggle-group"
@@ -50,9 +57,7 @@ export function ToggleGroup({
 			)}
 			{...props}
 		>
-			<ToggleGroupContext value={{ variant, size, spacing }}>
-				{children}
-			</ToggleGroupContext>
+			<ToggleGroupContext value={contextValue}>{children}</ToggleGroupContext>
 		</ToggleGroupPrimitive>
 	)
 }

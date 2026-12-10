@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@nerdfish/react/avatar'
 import {
 	Breadcrumb,
@@ -68,7 +69,6 @@ import {
 	SquareTerminal,
 	Trash2,
 } from 'lucide-react'
-import * as React from 'react'
 
 export const iframeHeight = '800px'
 

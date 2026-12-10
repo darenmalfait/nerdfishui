@@ -1,5 +1,6 @@
 'use client'
 
+import { type CSSProperties, type ReactNode } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import {
 	CircleCheckIcon,
@@ -8,7 +9,6 @@ import {
 	OctagonXIcon,
 	TriangleAlertIcon,
 } from 'lucide-react'
-import { type CSSProperties, type ReactNode } from 'react'
 import {
 	Toaster as Sonner,
 	type ToasterProps as SonnerToasterProps,
@@ -29,17 +29,21 @@ const toastIcons: {
 	warning: <TriangleAlertIcon className="size-4!" />,
 	error: <OctagonXIcon className="size-4!" />,
 	loading: (
-		<span className="inline-flex size-4! animate-spin">
+		<span className="inline-flex size-4! motion-safe:animate-spin">
 			<Loader2Icon className="size-full" />
 		</span>
 	),
 }
 
-export function Toaster({ position = 'top-center', ...props }: ToasterProps) {
+export function Toaster({
+	className,
+	position = 'top-center',
+	...props
+}: ToasterProps) {
 	return (
 		<Sonner
 			theme="dark"
-			className="toaster group"
+			className={cn('toaster group', className)}
 			position={position}
 			icons={toastIcons}
 			style={

@@ -1,6 +1,7 @@
+import { createContext, use, useMemo, type ComponentProps } from 'react'
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
 import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
-import { createContext, use, type ComponentProps } from 'react'
+
 import { type InputVariants } from '../input/input'
 
 // Define a context for `size` state
@@ -97,8 +98,10 @@ export function Switch({
 	...props
 }: SwitchProps) {
 	const effectiveSize = size ?? 'md'
+	const contextValue = useMemo(() => ({ size: effectiveSize }), [effectiveSize])
+
 	return (
-		<SwitchContext value={{ size: effectiveSize }}>
+		<SwitchContext value={contextValue}>
 			<SwitchPrimitive.Root
 				data-slot="switch"
 				className={cn(switchVariants({ size: effectiveSize }), className)}

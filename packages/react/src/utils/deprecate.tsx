@@ -5,10 +5,12 @@ const warnedMessages: {
 } = {}
 
 const warnOnce = (message: string) => {
-	if (!warnedMessages[message]) {
-		console.warn(message)
-		warnedMessages[message] = true
+	if (warnedMessages[message]) {
+		return
 	}
+
+	console.warn(message)
+	warnedMessages[message] = true
 }
 
 function deprecateComponent<P extends object>(

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Badge } from '@nerdfish/react/badge'
 import { Button } from '@nerdfish/react/button'
 import { Card, CardContent, CardHeader } from '@nerdfish/react/card'
@@ -10,7 +11,6 @@ import {
 } from '@nerdfish/react/collapsible'
 import { cn } from '@nerdfish/utils/class'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from 'lucide-react'
-import { useState } from 'react'
 
 export default function CollapsibleCardExample() {
 	const [isOpen, setIsOpen] = useState(false)
@@ -68,8 +68,11 @@ export default function CollapsibleCardExample() {
 				</CardHeader>
 				<CollapsibleContent>
 					<CardContent className="space-y-friends mt-friends text-sm">
-						{stats.map((stat, index) => (
-							<div key={index} className="flex items-center justify-between">
+						{stats.map((stat) => (
+							<div
+								key={stat.label}
+								className="flex items-center justify-between"
+							>
 								<span className="text-foreground-muted">{stat.label}</span>
 								<div className="flex items-center space-x-2">
 									<span className="text-foreground font-semibold">

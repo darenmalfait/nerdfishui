@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import {
 	createFilter,
 	Filters,
@@ -7,7 +8,6 @@ import {
 	type FilterFieldConfig,
 } from '@nerdfish/react/filters'
 import { CircleDotIcon } from 'lucide-react'
-import { useState } from 'react'
 
 const fields: FilterFieldConfig[] = [
 	{
@@ -23,14 +23,14 @@ const fields: FilterFieldConfig[] = [
 	},
 ]
 
-const rows = [
+const ROWS = [
 	{ variant: 'outline', size: 'md', radius: 'md' },
 	{ variant: 'solid', size: 'md', radius: 'md' },
 	{ variant: 'solid', size: 'md', radius: 'full' },
 	{ variant: 'outline', size: 'lg', radius: 'full' },
 ] as const
 
-function FiltersRow({ row }: { row: (typeof rows)[number] }) {
+function FiltersRow({ row }: { row: (typeof ROWS)[number] }) {
 	const [filters, setFilters] = useState<Filter[]>(() => [
 		createFilter('status', 'is', ['open']),
 	])
@@ -57,7 +57,7 @@ function FiltersRow({ row }: { row: (typeof rows)[number] }) {
 export default function FiltersVariantsExample() {
 	return (
 		<div className="gap-casual flex flex-col">
-			{rows.map((row) => (
+			{ROWS.map((row) => (
 				<FiltersRow
 					key={`${row.variant}-${row.size}-${row.radius}`}
 					row={row}

@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@nerdfish/react/avatar'
 import { Card, CardContent } from '@nerdfish/react/card'
 import { Marquee } from '@nerdfish/react/marquee'
 
-const testimonials = [
+const TESTIMONIALS = [
 	{
 		name: 'Ava Green',
 		username: '@ava',
@@ -66,7 +66,7 @@ function TestimonialCard({
 	name,
 	username,
 	body,
-}: (typeof testimonials)[number]) {
+}: (typeof TESTIMONIALS)[number]) {
 	return (
 		<Card className="w-64">
 			<CardContent>
@@ -94,12 +94,12 @@ export default function MarqueeExample() {
 	return (
 		<div className="relative flex w-full flex-col items-center justify-center gap-1 overflow-hidden py-8">
 			<Marquee pauseOnHover repeat={3} className="[--duration:120s]">
-				{testimonials.map((review) => (
+				{TESTIMONIALS.map((review) => (
 					<TestimonialCard key={review.username} {...review} />
 				))}
 			</Marquee>
 			<Marquee pauseOnHover reverse repeat={3} className="[--duration:120s]">
-				{testimonials.map((review) => (
+				{TESTIMONIALS.map((review) => (
 					<TestimonialCard key={review.username} {...review} />
 				))}
 			</Marquee>

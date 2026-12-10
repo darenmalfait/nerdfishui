@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { parseDate, today, getLocalTimeZone } from '@internationalized/date'
 import { Button } from '@nerdfish/react/button'
 import { DateField, DateInput } from '@nerdfish/react/date-field'
@@ -7,7 +8,6 @@ import { DatePicker } from '@nerdfish/react/date-picker'
 import { InputGroup, InputGroupAddon } from '@nerdfish/react/input-group'
 import { format } from 'date-fns'
 import { CalendarIcon } from 'lucide-react'
-import { useState } from 'react'
 
 export default function DatePickerInputExample() {
 	const [date, setDate] = useState<string | null | undefined>(() =>

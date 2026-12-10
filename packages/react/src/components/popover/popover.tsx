@@ -1,6 +1,6 @@
+import { type ComponentProps } from 'react'
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type PopoverProps = ComponentProps<typeof PopoverPrimitive.Root>
 export function Popover({ ...props }: PopoverProps) {

@@ -1,5 +1,5 @@
-import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
 import * as React from 'react'
+import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
 
 export const inputVariants = cva(
 	cn(

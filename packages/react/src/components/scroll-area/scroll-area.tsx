@@ -1,6 +1,6 @@
+import { type ComponentProps } from 'react'
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive.Root>
 export function ScrollArea({ className, children, ...props }: ScrollAreaProps) {

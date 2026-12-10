@@ -1,7 +1,8 @@
 'use client'
 
-import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
 import { useMemo, type ComponentProps } from 'react'
+import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
+
 import { Label } from '../label/label'
 import { Separator } from '../separator/separator'
 
@@ -209,16 +210,27 @@ export function FieldError({
 			return null
 		}
 
-		if (errors.length == 1) {
-			return errors[0]?.message
+		const messages = [
+			...new Set(
+				errors
+					.map((error) => error?.message)
+					.filter((message): message is string => Boolean(message)),
+			),
+		]
+
+		if (messages.length === 0) {
+			return null
+		}
+
+		if (messages.length === 1) {
+			return messages[0]
 		}
 
 		return (
 			<ul className="gap-bff ml-4 flex list-disc flex-col">
-				{errors.map(
-					(error, index) =>
-						error?.message && <li key={index}>{error.message}</li>,
-				)}
+				{messages.map((message) => (
+					<li key={message}>{message}</li>
+				))}
 			</ul>
 		)
 	}, [children, errors])

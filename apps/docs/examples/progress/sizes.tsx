@@ -1,7 +1,7 @@
 'use client'
 
-import { Progress, ProgressValue } from '@nerdfish/react/progress'
 import { useEffect, useState } from 'react'
+import { Progress, ProgressValue } from '@nerdfish/react/progress'
 
 export default function ProgressSizesExample() {
 	const [progress, setProgress] = useState(45)

@@ -1,9 +1,10 @@
 'use client'
 
+import { type ReactNode, type ComponentProps } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import { Command as CommandPrimitive } from 'cmdk'
 import { SearchIcon } from 'lucide-react'
-import { type ReactNode, type ComponentProps } from 'react'
+
 import {
 	Dialog,
 	DialogContent,
@@ -98,7 +99,7 @@ export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
 	return (
 		<CommandPrimitive.Empty
 			data-slot="command-empty"
-			className="py-friends text-center text-sm"
+			className={cn('py-friends text-center text-sm', className)}
 			{...props}
 		/>
 	)

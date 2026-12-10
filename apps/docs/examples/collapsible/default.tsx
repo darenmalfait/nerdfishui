@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@nerdfish/react/button'
 import {
 	Collapsible,
@@ -7,7 +8,6 @@ import {
 	CollapsibleTrigger,
 } from '@nerdfish/react/collapsible'
 import { ChevronsUpDown } from 'lucide-react'
-import { useState } from 'react'
 
 export default function CollapsibleExample() {
 	const [isOpen, setIsOpen] = useState(false)

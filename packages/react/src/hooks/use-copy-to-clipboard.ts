@@ -1,11 +1,16 @@
 import * as React from 'react'
+
 import { useMountEffect } from './use-mount-effect'
+
+interface UseCopyToClipboardOptions {
+	onError?: (error: Error) => void
+}
+
+const DEFAULT_OPTIONS: UseCopyToClipboardOptions = {}
 
 export function useCopyToClipboard({
 	onError,
-}: {
-	onError?: (error: Error) => void
-} = {}) {
+}: UseCopyToClipboardOptions = DEFAULT_OPTIONS) {
 	const [copiedText, setCopiedText] = React.useState<string | null>(null)
 	const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
 		null,

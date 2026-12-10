@@ -2,8 +2,6 @@
 /* eslint-disable complexity */
 'use client'
 
-import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
-import { AlertCircleIcon, CheckIcon, PlusIcon, XIcon } from 'lucide-react'
 import {
 	type ButtonHTMLAttributes,
 	type ChangeEvent,
@@ -43,9 +41,15 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from '@nerdfish/react/tooltip'
+import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
+import { AlertCircleIcon, CheckIcon, PlusIcon, XIcon } from 'lucide-react'
 
 import { DEFAULT_FILTERS_I18N, type FiltersI18nConfig } from './config'
-import { type FilterFieldsConfig, type FilterFieldConfig } from './types'
+import {
+	type FilterFieldsConfig,
+	type FilterFieldConfig,
+	type FilterOption,
+} from './types'
 import {
 	createFilter,
 	flattenFields,
@@ -482,7 +486,7 @@ function FilterInput<T = unknown>({
 	const [validationMessage, setValidationMessage] = useState('')
 
 	// Validation function to check if input matches pattern
-	const validateInput = (value: string, pattern?: string): boolean => {
+	const isValidInput = (value: string, pattern?: string): boolean => {
 		if (!pattern || !value) return true
 		return getCachedPattern(pattern).test(value)
 	}
@@ -524,7 +528,7 @@ function FilterInput<T = unknown>({
 		if (value && pattern) {
 			const isValidField = field?.validation
 				? field.validation(value)
-				: validateInput(value, pattern)
+				: isValidInput(value, pattern)
 			setIsValid(isValidField)
 
 			const hasCustomPattern = !!(field?.pattern ?? props.pattern)
@@ -591,17 +595,7 @@ function FilterInput<T = unknown>({
 			)}
 			data-slot="filters-input-wrapper"
 		>
-			{field?.prefix ? (
-				<div
-					data-slot="filters-prefix"
-					className={filterFieldAddonVariants({
-						variant: context.variant,
-						size: context.size,
-					})}
-				>
-					{field.prefix}
-				</div>
-			) : null}
+			<FilterFieldAddon slot="filters-prefix">{field?.prefix}</FilterFieldAddon>
 
 			<div className="flex w-full items-stretch">
 				<input
@@ -634,19 +628,33 @@ function FilterInput<T = unknown>({
 				) : null}
 			</div>
 
-			{field?.suffix ? (
-				<div
-					data-slot="filters-suffix"
-					className={cn(
-						filterFieldAddonVariants({
-							variant: context.variant,
-							size: context.size,
-						}),
-					)}
-				>
-					{field.suffix}
-				</div>
-			) : null}
+			<FilterFieldAddon slot="filters-suffix">{field?.suffix}</FilterFieldAddon>
+		</div>
+	)
+}
+
+function FilterFieldAddon({
+	slot,
+	children,
+}: {
+	slot: 'filters-prefix' | 'filters-suffix'
+	children: ReactNode
+}) {
+	const context = useFilterContext()
+
+	if (!children) {
+		return null
+	}
+
+	return (
+		<div
+			data-slot={slot}
+			className={filterFieldAddonVariants({
+				variant: context.variant,
+				size: context.size,
+			})}
+		>
+			{children}
 		</div>
 	)
 }
@@ -667,6 +675,7 @@ function FilterRemoveButton({
 
 	return (
 		<button
+			type="button"
 			data-slot="filters-remove"
 			className={cn(
 				filterRemoveButtonVariants({
@@ -753,9 +762,121 @@ interface SelectOptionsPopoverProps<T = unknown> {
 	values: T[]
 	onChange: (values: T[]) => void
 	onClose?: () => void
-	showBackButton?: boolean
-	onBack?: () => void
 	inline?: boolean
+}
+
+interface SelectedOptionsGroupProps<T = unknown> {
+	options: FilterOption<T>[]
+	heading?: string
+	isEmphasized?: boolean
+	onSelect: (option: FilterOption<T>) => void
+}
+
+function SelectedOptionsGroup<T = unknown>({
+	options,
+	heading,
+	isEmphasized = false,
+	onSelect,
+}: SelectedOptionsGroupProps<T>) {
+	if (options.length === 0) {
+		return null
+	}
+
+	return (
+		<CommandGroup heading={heading}>
+			{options.map((option) => (
+				<CommandItem
+					key={String(option.value)}
+					className={cn('rounded-inner', 'group flex items-center gap-2')}
+					onSelect={() => onSelect(option)}
+				>
+					{option.icon ?? null}
+					<span className={cn('truncate', isEmphasized && 'text-foreground')}>
+						{option.label}
+					</span>
+					<CheckIcon
+						className={cn('ms-auto', isEmphasized && 'text-foreground')}
+					/>
+				</CommandItem>
+			))}
+		</CommandGroup>
+	)
+}
+
+interface AvailableOptionsGroupProps<T = unknown> {
+	options: FilterOption<T>[]
+	hasSeparator: boolean
+	onSelect: (option: FilterOption<T>) => void
+}
+
+function AvailableOptionsGroup<T = unknown>({
+	options,
+	hasSeparator,
+	onSelect,
+}: AvailableOptionsGroupProps<T>) {
+	if (options.length === 0) {
+		return null
+	}
+
+	return (
+		<>
+			{hasSeparator ? <CommandSeparator /> : null}
+			<CommandGroup>
+				{options.map((option) => (
+					<CommandItem
+						key={String(option.value)}
+						className={cn('rounded-inner', 'group flex items-center gap-2')}
+						value={option.label}
+						onSelect={() => onSelect(option)}
+					>
+						{option.icon ?? null}
+						<span className="truncate">{option.label}</span>
+						<CheckIcon className="ms-auto opacity-0" />
+					</CommandItem>
+				))}
+			</CommandGroup>
+		</>
+	)
+}
+
+interface SelectOptionsValueProps<T = unknown> {
+	field: FilterFieldConfig<T>
+	values: T[]
+	selectedOptions: FilterOption<T>[]
+}
+
+function SelectOptionsValue<T = unknown>({
+	field,
+	values,
+	selectedOptions,
+}: SelectOptionsValueProps<T>) {
+	const context = useFilterContext()
+
+	if (field.customValueRenderer) {
+		return field.customValueRenderer(values, field.options ?? [])
+	}
+
+	return (
+		<>
+			{selectedOptions.length > 0 ? (
+				<div
+					className={cn(
+						'flex items-center -space-x-1.5',
+						field.selectedOptionsClassName,
+					)}
+				>
+					{selectedOptions.slice(0, 3).map((option) => (
+						<div key={String(option.value)}>{option.icon}</div>
+					))}
+				</div>
+			) : null}
+			{selectedOptions.length === 1
+				? selectedOptions[0]?.label
+				: selectedOptions.length > 1
+					? `${selectedOptions.length} ${context.i18n.selectedCount}`
+					: context.i18n.select}
+		</>
+	)
 }
 
 function SelectOptionsPopover<T = unknown>({
@@ -778,13 +899,37 @@ function SelectOptionsPopover<T = unknown>({
 	const unselectedOptions =
 		field.options?.filter((opt) => !selectedValues.has(opt.value)) ?? []
 
-	const handleClose = () => {
-		setOpen(false)
-		onClose?.()
-	}
-
-	// If inline mode, render the content directly without popover
 	if (inline) {
+		const applyValues = (next: T[]) => {
+			if (field.onValueChange) {
+				field.onValueChange(next)
+			} else {
+				onChange(next)
+			}
+		}
+
+		const handleInlineDeselect = (option: FilterOption<T>) => {
+			applyValues(
+				isMultiSelect
+					? effectiveValues.filter((v) => v !== option.value)
+					: ([] as T[]),
+			)
+		}
+
+		const handleInlineSelect = (option: FilterOption<T>) => {
+			if (!isMultiSelect) {
+				applyValues([option.value] as T[])
+				onClose?.()
+				return
+			}
+
+			const newValues = [...effectiveValues, option.value] as T[]
+			if (field.maxSelections && newValues.length > field.maxSelections) {
+				return
+			}
+			applyValues(newValues)
+		}
+
 		return (
 			<div className="w-full">
 				<Command>
@@ -800,97 +945,50 @@ function SelectOptionsPopover<T = unknown>({
 					) : null}
 					<CommandList>
 						<CommandEmpty>{context.i18n.noResultsFound}</CommandEmpty>
-
-						{/* Selected items */}
-						{selectedOptions.length > 0 ? (
-							<CommandGroup heading={field.label ?? 'Selected'}>
-								{selectedOptions.map((option) => (
-									<CommandItem
-										key={String(option.value)}
-										className={cn(
-											'rounded-inner',
-											'group flex items-center gap-2',
-										)}
-										onSelect={() => {
-											if (isMultiSelect) {
-												const next = effectiveValues.filter(
-													(v) => v !== option.value,
-												)
-												if (field.onValueChange) {
-													field.onValueChange(next)
-												} else {
-													onChange(next)
-												}
-											} else if (field.onValueChange) {
-												field.onValueChange([] as T[])
-											} else {
-												onChange([] as T[])
-											}
-										}}
-									>
-										{option.icon ?? null}
-										<span className="text-foreground truncate">
-											{option.label}
-										</span>
-										<CheckIcon className="text-foreground ms-auto" />
-									</CommandItem>
-								))}
-							</CommandGroup>
-						) : null}
-
-						{/* Available items */}
-						{unselectedOptions.length > 0 ? (
-							<>
-								{selectedOptions.length > 0 ? <CommandSeparator /> : null}
-								<CommandGroup>
-									{unselectedOptions.map((option) => (
-										<CommandItem
-											key={String(option.value)}
-											className={cn(
-												'rounded-inner',
-												'group flex items-center gap-2',
-											)}
-											value={option.label}
-											onSelect={() => {
-												if (isMultiSelect) {
-													const newValues = [
-														...effectiveValues,
-														option.value,
-													] as T[]
-													if (
-														field.maxSelections &&
-														newValues.length > field.maxSelections
-													) {
-														return // Don't exceed max selections
-													}
-													if (field.onValueChange) {
-														field.onValueChange(newValues)
-													} else {
-														onChange(newValues)
-													}
-													// For multiselect, don't close the popover to allow multiple selections
-												} else {
-													if (field.onValueChange) {
-														field.onValueChange([option.value] as T[])
-													} else {
-														onChange([option.value] as T[])
-													}
-													onClose?.()
-												}
-											}}
-										>
-											{option.icon ?? null}
-											<span className="truncate">{option.label}</span>
-											<CheckIcon className="ms-auto opacity-0" />
-										</CommandItem>
-									))}
-								</CommandGroup>
-							</>
-						) : null}
+						<SelectedOptionsGroup
+							options={selectedOptions}
+							heading={field.label ?? 'Selected'}
+							isEmphasized
+							onSelect={handleInlineDeselect}
+						/>
+						<AvailableOptionsGroup
+							options={unselectedOptions}
+							hasSeparator={selectedOptions.length > 0}
+							onSelect={handleInlineSelect}
+						/>
 					</CommandList>
 				</Command>
 			</div>
 		)
+	}
+
+	const handleClose = () => {
+		setOpen(false)
+		onClose?.()
+	}
+
+	const handleDeselect = (option: FilterOption<T>) => {
+		if (isMultiSelect) {
+			onChange(values.filter((v) => v !== option.value))
+			return
+		}
+
+		onChange([] as T[])
+		handleClose()
+	}
+
+	const handleSelect = (option: FilterOption<T>) => {
+		if (!isMultiSelect) {
+			onChange([option.value] as T[])
+			handleClose()
+			return
+		}
+
+		const newValues = [...values, option.value] as T[]
+		if (field.maxSelections && newValues.length > field.maxSelections) {
+			return
+		}
+		onChange(newValues)
 	}
 
 	return (
@@ -911,29 +1009,11 @@ function SelectOptionsPopover<T = unknown>({
 				})}
 			>
 				<div className="flex items-center gap-1.5">
-					{field.customValueRenderer ? (
-						field.customValueRenderer(values, field.options ?? [])
-					) : (
-						<>
-							{selectedOptions.length > 0 ? (
-								<div
-									className={cn(
-										'flex items-center -space-x-1.5',
-										field.selectedOptionsClassName,
-									)}
-								>
-									{selectedOptions.slice(0, 3).map((option) => (
-										<div key={String(option.value)}>{option.icon}</div>
-									))}
-								</div>
-							) : null}
-							{selectedOptions.length === 1
-								? selectedOptions[0]?.label
-								: selectedOptions.length > 1
-									? `${selectedOptions.length} ${context.i18n.selectedCount}`
-									: context.i18n.select}
-						</>
-					)}
+					<SelectOptionsValue
+						field={field}
+						values={values}
+						selectedOptions={selectedOptions}
+					/>
 				</div>
 			</PopoverTrigger>
 			<PopoverContent
@@ -953,75 +1033,15 @@ function SelectOptionsPopover<T = unknown>({
 					) : null}
 					<CommandList>
 						<CommandEmpty>{context.i18n.noResultsFound}</CommandEmpty>
-
-						{/* Selected items */}
-						{selectedOptions.length > 0 ? (
-							<CommandGroup>
-								{selectedOptions.map((option) => (
-									<CommandItem
-										key={String(option.value)}
-										className={cn(
-											'rounded-inner',
-											'group flex items-center gap-2',
-										)}
-										onSelect={() => {
-											if (isMultiSelect) {
-												onChange(values.filter((v) => v !== option.value))
-											} else {
-												onChange([] as T[])
-											}
-											if (!isMultiSelect) {
-												setOpen(false)
-												handleClose()
-											}
-										}}
-									>
-										{option.icon ?? null}
-										<span className="truncate">{option.label}</span>
-										<CheckIcon className="ms-auto" />
-									</CommandItem>
-								))}
-							</CommandGroup>
-						) : null}
-
-						{/* Available items */}
-						{unselectedOptions.length > 0 ? (
-							<>
-								{selectedOptions.length > 0 ? <CommandSeparator /> : null}
-								<CommandGroup>
-									{unselectedOptions.map((option) => (
-										<CommandItem
-											key={String(option.value)}
-											className={cn(
-												'rounded-inner',
-												'group flex items-center gap-2',
-											)}
-											value={option.label}
-											onSelect={() => {
-												if (isMultiSelect) {
-													const newValues = [...values, option.value] as T[]
-													if (
-														field.maxSelections &&
-														newValues.length > field.maxSelections
-													) {
-														return // Don't exceed max selections
-													}
-													onChange(newValues)
-												} else {
-													onChange([option.value] as T[])
-													setOpen(false)
-													handleClose()
-												}
-											}}
-										>
-											{option.icon ?? null}
-											<span className="truncate">{option.label}</span>
-											<CheckIcon className="ms-auto opacity-0" />
-										</CommandItem>
-									))}
-								</CommandGroup>
-							</>
-						) : null}
+						<SelectedOptionsGroup
+							options={selectedOptions}
+							onSelect={handleDeselect}
+						/>
+						<AvailableOptionsGroup
+							options={unselectedOptions}
+							hasSeparator={selectedOptions.length > 0}
+							onSelect={handleSelect}
+						/>
 					</CommandList>
 				</Command>
 			</PopoverContent>
@@ -1389,6 +1409,30 @@ function FilterValueSelector<T = unknown>({
 	const unselectedOptions =
 		field.options?.filter((opt) => !selectedValues.has(opt.value)) ?? []
 
+	const handleDeselect = (option: FilterOption<T>) => {
+		if (isMultiSelect) {
+			onChange(values.filter((v) => v !== option.value))
+			return
+		}
+
+		onChange([] as T[])
+		setOpen(false)
+	}
+
+	const handleSelect = (option: FilterOption<T>) => {
+		if (!isMultiSelect) {
+			onChange([option.value] as T[])
+			setOpen(false)
+			return
+		}
+
+		const newValues = [...values, option.value] as T[]
+		if (field.maxSelections && newValues.length > field.maxSelections) {
+			return
+		}
+		onChange(newValues)
+	}
+
 	return (
 		<Popover
 			open={open}
@@ -1407,24 +1451,11 @@ function FilterValueSelector<T = unknown>({
 				})}
 			>
 				<div className="flex items-center gap-1.5">
-					{field.customValueRenderer ? (
-						field.customValueRenderer(values, field.options ?? [])
-					) : (
-						<>
-							{selectedOptions.length > 0 ? (
-								<div className="flex items-center -space-x-1.5">
-									{selectedOptions.slice(0, 3).map((option) => (
-										<div key={String(option.value)}>{option.icon}</div>
-									))}
-								</div>
-							) : null}
-							{selectedOptions.length === 1
-								? selectedOptions[0]?.label
-								: selectedOptions.length > 1
-									? `${selectedOptions.length} ${context.i18n.selectedCount}`
-									: context.i18n.select}
-						</>
-					)}
+					<SelectOptionsValue
+						field={field}
+						values={values}
+						selectedOptions={selectedOptions}
+					/>
 				</div>
 			</PopoverTrigger>
 			<PopoverContent
@@ -1443,73 +1474,16 @@ function FilterValueSelector<T = unknown>({
 					) : null}
 					<CommandList>
 						<CommandEmpty>{context.i18n.noResultsFound}</CommandEmpty>
-
-						{/* Selected items */}
-						{selectedOptions.length > 0 ? (
-							<CommandGroup>
-								{selectedOptions.map((option) => (
-									<CommandItem
-										key={String(option.value)}
-										className={cn(
-											'rounded-inner',
-											'group flex items-center gap-2',
-										)}
-										onSelect={() => {
-											if (isMultiSelect) {
-												onChange(values.filter((v) => v !== option.value))
-											} else {
-												onChange([] as T[])
-											}
-											if (!isMultiSelect) setOpen(false)
-										}}
-									>
-										{option.icon ?? null}
-										<span className="text-foreground truncate">
-											{option.label}
-										</span>
-										<CheckIcon className="text-foreground ms-auto" />
-									</CommandItem>
-								))}
-							</CommandGroup>
-						) : null}
-
-						{/* Available items */}
-						{unselectedOptions.length > 0 ? (
-							<>
-								{selectedOptions.length > 0 ? <CommandSeparator /> : null}
-								<CommandGroup>
-									{unselectedOptions.map((option) => (
-										<CommandItem
-											key={String(option.value)}
-											className={cn(
-												'rounded-inner',
-												'group flex items-center gap-2',
-											)}
-											value={option.label}
-											onSelect={() => {
-												if (isMultiSelect) {
-													const newValues = [...values, option.value] as T[]
-													if (
-														field.maxSelections &&
-														newValues.length > field.maxSelections
-													) {
-														return // Don't exceed max selections
-													}
-													onChange(newValues)
-												} else {
-													onChange([option.value] as T[])
-													setOpen(false)
-												}
-											}}
-										>
-											{option.icon ?? null}
-											<span className="truncate">{option.label}</span>
-											<CheckIcon className="ms-auto opacity-0" />
-										</CommandItem>
-									))}
-								</CommandGroup>
-							</>
-						) : null}
+						<SelectedOptionsGroup
+							options={selectedOptions}
+							isEmphasized
+							onSelect={handleDeselect}
+						/>
+						<AvailableOptionsGroup
+							options={unselectedOptions}
+							hasSeparator={selectedOptions.length > 0}
+							onSelect={handleSelect}
+						/>
 					</CommandList>
 				</Command>
 			</PopoverContent>
@@ -1538,11 +1512,11 @@ interface FiltersContentProps<T = unknown> {
 	onChange: (filters: Filter<T>[]) => void
 }
 
-export const FiltersContent = <T = unknown,>({
+export function FiltersContent<T = unknown>({
 	filters,
 	fields,
 	onChange,
-}: FiltersContentProps<T>) => {
+}: FiltersContentProps<T>) {
 	const context = useFilterContext()
 	const fieldsMap = useMemo(() => getFieldsMap(fields), [fields])
 
@@ -1678,23 +1652,25 @@ export function Filters<T = unknown>({
 		useState<FilterFieldConfig<T> | null>(null)
 	const [tempSelectedValues, setTempSelectedValues] = useState<unknown[]>([])
 
-	// Merge provided i18n with defaults
-	const mergedI18n: FiltersI18nConfig = {
-		...DEFAULT_FILTERS_I18N,
-		...i18n,
-		operators: {
-			...DEFAULT_FILTERS_I18N.operators,
-			...i18n?.operators,
-		},
-		placeholders: {
-			...DEFAULT_FILTERS_I18N.placeholders,
-			...i18n?.placeholders,
-		},
-		validation: {
-			...DEFAULT_FILTERS_I18N.validation,
-			...i18n?.validation,
-		},
-	}
+	const mergedI18n = useMemo<FiltersI18nConfig>(
+		() => ({
+			...DEFAULT_FILTERS_I18N,
+			...i18n,
+			operators: {
+				...DEFAULT_FILTERS_I18N.operators,
+				...i18n?.operators,
+			},
+			placeholders: {
+				...DEFAULT_FILTERS_I18N.placeholders,
+				...i18n?.placeholders,
+			},
+			validation: {
+				...DEFAULT_FILTERS_I18N.validation,
+				...i18n?.validation,
+			},
+		}),
+		[i18n],
+	)
 
 	const fieldsMap = useMemo(() => getFieldsMap(fields), [fields])
 
@@ -1730,66 +1706,66 @@ export function Filters<T = unknown>({
 	const addFilter = useCallback(
 		(fieldKey: string) => {
 			const field = fieldsMap[fieldKey]
-			if (field?.key) {
-				// For select and multiselect types, show options directly
-				if (field.type === 'select' || field.type === 'multiselect') {
-					setSelectedFieldForOptions(field)
-					// For multiselect, check if there's already a filter and use its values
-					const existingFilter = filters.find((f) => f.field === fieldKey)
-					const initialValues =
-						field.type === 'multiselect' && existingFilter
-							? existingFilter.values
-							: []
-					setTempSelectedValues(initialValues)
-					return
-				}
+			if (!field?.key) return
 
-				// For other types, add filter directly
-				const defaultOperator =
-					field.defaultOperator ??
-					(field.type === 'daterange'
-						? 'between'
-						: field.type === 'numberrange'
-							? 'between'
-							: field.type === 'boolean'
-								? 'is'
-								: 'is')
-				let defaultValues: unknown[] = []
-
-				if (
-					[
-						'text',
-						'number',
-						'date',
-						'email',
-						'url',
-						'tel',
-						'time',
-						'datetime',
-					].includes(field.type ?? '')
-				) {
-					defaultValues = [''] as unknown[]
-				} else if (field.type === 'daterange') {
-					defaultValues = ['', ''] as unknown[]
-				} else if (field.type === 'numberrange') {
-					defaultValues = [field.min ?? 0, field.max ?? 100] as unknown[]
-				} else if (field.type === 'boolean') {
-					defaultValues = [false] as unknown[]
-				} else if (field.type === 'time') {
-					defaultValues = [''] as unknown[]
-				} else if (field.type === 'datetime') {
-					defaultValues = [''] as unknown[]
-				}
-
-				const newFilter = createFilter<T>(
-					fieldKey,
-					defaultOperator,
-					defaultValues as T[],
-				)
-				const newFilters = [...filters, newFilter]
-				onChange(newFilters)
-				setAddFilterOpen(false)
+			// For select and multiselect types, show options directly
+			if (field.type === 'select' || field.type === 'multiselect') {
+				setSelectedFieldForOptions(field)
+				// For multiselect, check if there's already a filter and use its values
+				const existingFilter = filters.find((f) => f.field === fieldKey)
+				const initialValues =
+					field.type === 'multiselect' && existingFilter
+						? existingFilter.values
+						: []
+				setTempSelectedValues(initialValues)
+				return
 			}
+
+			// For other types, add filter directly
+			const defaultOperator =
+				field.defaultOperator ??
+				(field.type === 'daterange'
+					? 'between'
+					: field.type === 'numberrange'
+						? 'between'
+						: field.type === 'boolean'
+							? 'is'
+							: 'is')
+			let defaultValues: unknown[] = []
+
+			if (
+				[
+					'text',
+					'number',
+					'date',
+					'email',
+					'url',
+					'tel',
+					'time',
+					'datetime',
+				].includes(field.type ?? '')
+			) {
+				defaultValues = [''] as unknown[]
+			} else if (field.type === 'daterange') {
+				defaultValues = ['', ''] as unknown[]
+			} else if (field.type === 'numberrange') {
+				defaultValues = [field.min ?? 0, field.max ?? 100] as unknown[]
+			} else if (field.type === 'boolean') {
+				defaultValues = [false] as unknown[]
+			} else if (field.type === 'time') {
+				defaultValues = [''] as unknown[]
+			} else if (field.type === 'datetime') {
+				defaultValues = [''] as unknown[]
+			}
+
+			const newFilter = createFilter<T>(
+				fieldKey,
+				defaultOperator,
+				defaultValues as T[],
+			)
+			const newFilters = [...filters, newFilter]
+			onChange(newFilters)
+			setAddFilterOpen(false)
 		},
 		[fieldsMap, filters, onChange],
 	)
@@ -1861,25 +1837,43 @@ export function Filters<T = unknown>({
 		})
 	}, [fields, filters, allowMultiple])
 
+	const contextValue = useMemo(
+		() => ({
+			variant,
+			size,
+			radius,
+			i18n: mergedI18n,
+			cursorPointer,
+			className,
+			showAddButton,
+			addButtonText,
+			addButtonIcon,
+			addButtonClassName,
+			addButton,
+			showSearchInput,
+			trigger,
+			allowMultiple,
+		}),
+		[
+			variant,
+			size,
+			radius,
+			mergedI18n,
+			cursorPointer,
+			className,
+			showAddButton,
+			addButtonText,
+			addButtonIcon,
+			addButtonClassName,
+			addButton,
+			showSearchInput,
+			trigger,
+			allowMultiple,
+		],
+	)
+
 	return (
-		<FilterContext
-			value={{
-				variant,
-				size,
-				radius,
-				i18n: mergedI18n,
-				cursorPointer,
-				className,
-				showAddButton,
-				addButtonText,
-				addButtonIcon,
-				addButtonClassName,
-				addButton,
-				showSearchInput,
-				trigger,
-				allowMultiple,
-			}}
-		>
+		<FilterContext value={contextValue}>
 			<div
 				className={cn(filtersContainerVariants({ variant, size }), className)}
 			>
@@ -1888,16 +1882,19 @@ export function Filters<T = unknown>({
 						open={addFilterOpen}
 						onOpenChange={(open) => {
 							setAddFilterOpen(open)
-							if (!open) {
-								setSelectedFieldForOptions(null)
-								setTempSelectedValues([])
+							if (open) {
+								return
 							}
+
+							setSelectedFieldForOptions(null)
+							setTempSelectedValues([])
 						}}
 					>
 						<PopoverTrigger
 							render={
 								(addButton as any) ?? (
 									<button
+										type="button"
 										className={cn(
 											filterAddButtonVariants({
 												variant,
@@ -1937,7 +1934,7 @@ export function Filters<T = unknown>({
 											)
 										}}
 										onClose={() => setAddFilterOpen(false)}
-										inline={true}
+										inline
 									/>
 								) : (
 									// Show field selection
@@ -1972,6 +1969,7 @@ export function Filters<T = unknown>({
 
 													return (
 														<CommandGroup
+															// eslint-disable-next-line react-x/no-array-index-key -- groups and separators have no stable id
 															key={`group-${index}`}
 															heading={item.group ?? 'Fields'}
 														>
@@ -1980,6 +1978,7 @@ export function Filters<T = unknown>({
 																if (field.type === 'separator') {
 																	return (
 																		<CommandSeparator
+																			// eslint-disable-next-line react-x/no-array-index-key -- groups and separators have no stable id
 																			key={`separator-${fieldIndex}`}
 																		/>
 																	)
@@ -2027,6 +2026,7 @@ export function Filters<T = unknown>({
 
 													return (
 														<CommandGroup
+															// eslint-disable-next-line react-x/no-array-index-key -- groups and separators have no stable id
 															key={`group-${index}`}
 															heading={item.group ?? 'Fields'}
 														>
@@ -2035,6 +2035,7 @@ export function Filters<T = unknown>({
 																if (field.type === 'separator') {
 																	return (
 																		<CommandSeparator
+																			// eslint-disable-next-line react-x/no-array-index-key -- groups and separators have no stable id
 																			key={`separator-${fieldIndex}`}
 																		/>
 																	)
@@ -2066,7 +2067,12 @@ export function Filters<T = unknown>({
 
 												// Handle separator
 												if (field.type === 'separator') {
-													return <CommandSeparator key={`separator-${index}`} />
+													return (
+														<CommandSeparator
+															// eslint-disable-next-line react-x/no-array-index-key -- groups and separators have no stable id
+															key={`separator-${index}`}
+														/>
+													)
 												}
 
 												// Regular field

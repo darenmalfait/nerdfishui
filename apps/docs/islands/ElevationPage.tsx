@@ -1,6 +1,6 @@
 'use client'
 
-const levels = [
+const LEVELS = [
 	{
 		name: 'shadow-hairline',
 		className: 'shadow-hairline',
@@ -26,7 +26,7 @@ const levels = [
 	},
 ]
 
-const states = [
+const STATES = [
 	{
 		name: 'bg-state-hover',
 		className: 'bg-state-hover',
@@ -53,7 +53,7 @@ export default function ElevationPage() {
 					separates the layer; the shadow only adds depth, and is stronger in
 					dark mode where soft shadows disappear.
 				</p>
-				{levels.map((level) => (
+				{LEVELS.map((level) => (
 					<div key={level.name} className="gap-best-friends flex flex-col">
 						<div className="text-foreground-muted typography-title">
 							{level.name}
@@ -73,7 +73,7 @@ export default function ElevationPage() {
 					Tints of the text color for hover, selected and pressed backgrounds.
 					They work on every neutral surface.
 				</p>
-				{states.map((state) => (
+				{STATES.map((state) => (
 					<div key={state.name} className="gap-best-friends flex flex-col">
 						<div className="text-foreground-muted typography-title">
 							{state.name}

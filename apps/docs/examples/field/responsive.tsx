@@ -1,5 +1,6 @@
 'use client'
 
+import { useId } from 'react'
 import {
 	Field,
 	FieldContent,
@@ -8,7 +9,6 @@ import {
 	FieldLabel,
 } from '@nerdfish/react/field'
 import { Input } from '@nerdfish/react/input'
-import { useId } from 'react'
 
 export default function FieldResponsiveExample() {
 	const id = useId()

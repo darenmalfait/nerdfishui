@@ -1,6 +1,5 @@
 'use client'
 
-import { cn } from '@nerdfish/utils/class'
 import {
 	type ComponentProps,
 	createContext,
@@ -11,6 +10,7 @@ import {
 	useMemo,
 	type CSSProperties,
 } from 'react'
+import { cn } from '@nerdfish/utils/class'
 import { Legend, ResponsiveContainer, Tooltip } from 'recharts'
 import { type LegendPayload } from 'recharts/types/component/DefaultLegendContent'
 import {
@@ -37,7 +37,10 @@ type ChartContextProps = {
 	config: ChartConfig
 }
 
-export type CustomTooltipProps = TooltipContentProps<ValueType, NameType> & {
+export type ChartTooltipContentProps = TooltipContentProps<
+	ValueType,
+	NameType
+> & {
 	className?: string
 	hideLabel?: boolean
 	hideIndicator?: boolean
@@ -47,6 +50,9 @@ export type CustomTooltipProps = TooltipContentProps<ValueType, NameType> & {
 	labelClassName?: string
 	color?: string
 }
+
+/** @deprecated Use `ChartTooltipContentProps`. */
+export type CustomTooltipProps = ChartTooltipContentProps
 
 export type ChartLegendContentProps = {
 	className?: string
@@ -119,8 +125,10 @@ export function ChartContainer({
 	const uniqueId = useId()
 	const chartId = `chart-${id ?? uniqueId.replace(/:/g, '')}`
 
+	const contextValue = useMemo(() => ({ config }), [config])
+
 	return (
-		<ChartContext value={{ config }}>
+		<ChartContext value={contextValue}>
 			<div
 				data-slot="chart"
 				data-chart={chartId}
@@ -153,7 +161,7 @@ export function ChartTooltipContent({
 	color,
 	nameKey,
 	labelKey,
-}: CustomTooltipProps) {
+}: ChartTooltipContentProps) {
 	const { config } = useChart()
 
 	const tooltipLabel = useMemo(() => {
@@ -218,6 +226,7 @@ export function ChartTooltipContent({
 
 					return (
 						<div
+							// eslint-disable-next-line react-x/no-array-index-key -- `key` repeats when nameKey is set
 							key={`${key}-${index}`}
 							className={cn(
 								'[&>svg]:text-foreground-muted gap-best-friends flex w-full flex-wrap items-stretch [&>svg]:h-2.5 [&>svg]:w-2.5',
@@ -227,56 +236,90 @@ export function ChartTooltipContent({
 							{formatter && item.value !== undefined && item.name ? (
 								formatter(item.value, item.name, item, index, item.payload)
 							) : (
-								<>
-									{itemConfig?.icon ? (
-										<itemConfig.icon />
-									) : (
-										!hideIndicator && (
-											<div
-												className={cn(
-													'shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)',
-													{
-														'h-2.5 w-2.5': indicator === 'dot',
-														'w-1': indicator === 'line',
-														'w-0 border-[1.5px] border-dashed bg-transparent':
-															indicator === 'dashed',
-														'my-0.5': isNestLabel && indicator === 'dashed',
-													},
-												)}
-												style={
-													{
-														'--color-bg': indicatorColor,
-														'--color-border': indicatorColor,
-													} as CSSProperties
-												}
-											/>
-										)
-									)}
-									<div
-										className={cn(
-											'flex flex-1 justify-between leading-none',
-											isNestLabel ? 'items-end' : 'items-center',
-										)}
-									>
-										<div className="gap-bff grid">
-											{isNestLabel ? tooltipLabel : null}
-											<span className="text-foreground-muted">
-												{itemConfig?.label ?? item.name}
-											</span>
-										</div>
-										{item.value != null && item.value !== '' ? (
-											<span className="text-foreground font-mono font-medium tabular-nums">
-												{item.value.toLocaleString()}
-											</span>
-										) : null}
-									</div>
-								</>
+								<ChartTooltipItemContent
+									item={item}
+									itemConfig={itemConfig}
+									indicator={indicator}
+									indicatorColor={indicatorColor}
+									hideIndicator={hideIndicator}
+									isNestLabel={isNestLabel}
+									tooltipLabel={tooltipLabel}
+								/>
 							)}
 						</div>
 					)
 				})}
 			</div>
 		</div>
+	)
+}
+
+type ChartTooltipItem = ChartTooltipContentProps['payload'][number]
+
+interface ChartTooltipItemContentProps {
+	item: ChartTooltipItem
+	itemConfig: ReturnType<typeof getPayloadConfigFromPayload>
+	indicator: NonNullable<ChartTooltipContentProps['indicator']>
+	indicatorColor: string | undefined
+	hideIndicator: boolean
+	isNestLabel: boolean
+	tooltipLabel: ReactNode
+}
+
+function ChartTooltipItemContent({
+	item,
+	itemConfig,
+	indicator,
+	indicatorColor,
+	hideIndicator,
+	isNestLabel,
+	tooltipLabel,
+}: ChartTooltipItemContentProps) {
+	return (
+		<>
+			{itemConfig?.icon ? (
+				<itemConfig.icon />
+			) : (
+				!hideIndicator && (
+					<div
+						className={cn(
+							'shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)',
+							{
+								'h-2.5 w-2.5': indicator === 'dot',
+								'w-1': indicator === 'line',
+								'w-0 border-[1.5px] border-dashed bg-transparent':
+									indicator === 'dashed',
+								'my-0.5': isNestLabel && indicator === 'dashed',
+							},
+						)}
+						style={
+							{
+								'--color-bg': indicatorColor,
+								'--color-border': indicatorColor,
+							} as CSSProperties
+						}
+					/>
+				)
+			)}
+			<div
+				className={cn(
+					'flex flex-1 justify-between leading-none',
+					isNestLabel ? 'items-end' : 'items-center',
+				)}
+			>
+				<div className="gap-bff grid">
+					{isNestLabel ? tooltipLabel : null}
+					<span className="text-foreground-muted">
+						{itemConfig?.label ?? item.name}
+					</span>
+				</div>
+				{item.value != null && item.value !== '' ? (
+					<span className="text-foreground font-mono font-medium tabular-nums">
+						{item.value.toLocaleString()}
+					</span>
+				) : null}
+			</div>
+		</>
 	)
 }
 

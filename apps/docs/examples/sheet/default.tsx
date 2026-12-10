@@ -21,7 +21,7 @@ import {
 	SheetTrigger,
 } from '@nerdfish/react/sheet'
 
-const months = [
+const MONTHS = [
 	{ label: 'MM', value: null },
 	{ label: '01', value: '01' },
 	{ label: '02', value: '02' },
@@ -52,12 +52,12 @@ export default function SheetExample() {
 					</div>
 					<div className="gap-friends grid">
 						<Label htmlFor="sheet-demo-month">Birth Month</Label>
-						<Select items={months}>
+						<Select items={MONTHS}>
 							<SelectTrigger id="sheet-demo-month">
 								<SelectValue />
 							</SelectTrigger>
 							<SelectContent>
-								{months.map((month) => (
+								{MONTHS.map((month) => (
 									<SelectItem key={month.value} value={month.value}>
 										{month.label}
 									</SelectItem>

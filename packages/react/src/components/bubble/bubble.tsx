@@ -1,12 +1,12 @@
-import { mergeProps } from '@base-ui/react/merge-props'
-import { useRender } from '@base-ui/react/use-render'
-import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
 import {
 	type ComponentProps,
 	type JSXElementConstructor,
 	type ReactElement,
 	isValidElement,
 } from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { cn, cva, type VariantProps } from '@nerdfish/utils/class'
 
 const bubbleVariants = cva(
 	'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-bff group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full',

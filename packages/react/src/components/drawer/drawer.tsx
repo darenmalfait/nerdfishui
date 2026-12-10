@@ -1,7 +1,7 @@
 'use client'
 
-import { cn } from '@nerdfish/utils/class'
 import { type ComponentProps, type HTMLAttributes } from 'react'
+import { cn } from '@nerdfish/utils/class'
 import { Drawer as DrawerPrimitive } from 'vaul'
 
 export type DrawerProps = ComponentProps<typeof DrawerPrimitive.Root>
@@ -93,28 +93,32 @@ export function DrawerContent({
 }
 
 export type DrawerHeaderProps = HTMLAttributes<HTMLDivElement>
-export const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => (
-	<div
-		data-slot="drawer-header"
-		className={cn(
-			'gap-best-friends p-friends grid text-center sm:text-left',
-			className,
-		)}
-		{...props}
-	/>
-)
+export function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
+	return (
+		<div
+			data-slot="drawer-header"
+			className={cn(
+				'gap-best-friends p-friends grid text-center sm:text-left',
+				className,
+			)}
+			{...props}
+		/>
+	)
+}
 
 export type DrawerFooterProps = HTMLAttributes<HTMLDivElement>
-export const DrawerFooter = ({ className, ...props }: DrawerFooterProps) => (
-	<div
-		data-slot="drawer-footer"
-		className={cn(
-			'gap-best-friends p-friends mt-auto flex flex-col',
-			className,
-		)}
-		{...props}
-	/>
-)
+export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
+	return (
+		<div
+			data-slot="drawer-footer"
+			className={cn(
+				'gap-best-friends p-friends mt-auto flex flex-col',
+				className,
+			)}
+			{...props}
+		/>
+	)
+}
 
 export type DrawerTitleProps = ComponentProps<typeof DrawerPrimitive.Title>
 export function DrawerTitle({ className, ...props }: DrawerTitleProps) {

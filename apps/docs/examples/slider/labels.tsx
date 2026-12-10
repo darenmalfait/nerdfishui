@@ -1,8 +1,8 @@
 'use client'
 
+import { useState } from 'react'
 import { Label } from '@nerdfish/react/label'
 import { Slider, SliderThumb } from '@nerdfish/react/slider'
-import { useState } from 'react'
 
 export default function SliderLabelsExample() {
 	const min_price = 5

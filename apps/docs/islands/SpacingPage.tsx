@@ -3,7 +3,7 @@
 import { Spacing } from '../lib/tokens/spacing/spacing'
 import { type Spacing as SpacingType } from '../lib/tokens/spacing/types'
 
-const spacing: SpacingType[] = [
+const SPACING: SpacingType[] = [
 	{
 		name: 'spacing-bff',
 		variable: 'var(--spacing-bff)',
@@ -55,7 +55,7 @@ export default function SpacingPage() {
 	return (
 		<div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
-				{spacing.map((item) => (
+				{SPACING.map((item) => (
 					<Spacing key={item.name} spacing={item} />
 				))}
 			</div>

@@ -1,5 +1,5 @@
-import { cn } from '@nerdfish/utils/class'
 import { type ComponentProps, type ReactNode, useMemo, useRef } from 'react'
+import { cn } from '@nerdfish/utils/class'
 
 interface MarqueeProps extends ComponentProps<'div'> {
 	/**
@@ -85,8 +85,8 @@ export function Marquee({
 								className={cn(
 									!vertical ? 'flex-row gap-(--gap)' : 'flex-col gap-(--gap)',
 									'flex shrink-0 justify-around',
-									!vertical && 'animate-marquee flex-row',
-									vertical && 'animate-marquee-vertical flex-col',
+									!vertical && 'motion-safe:animate-marquee flex-row',
+									vertical && 'motion-safe:animate-marquee-vertical flex-col',
 									pauseOnHover && 'group-hover:paused',
 									reverse && 'direction-[reverse]',
 								)}

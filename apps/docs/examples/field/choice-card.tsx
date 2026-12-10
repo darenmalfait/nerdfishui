@@ -1,5 +1,6 @@
 'use client'
 
+import { useId } from 'react'
 import {
 	Field,
 	FieldContent,
@@ -8,9 +9,8 @@ import {
 	FieldTitle,
 } from '@nerdfish/react/field'
 import { RadioGroup, RadioGroupItem } from '@nerdfish/react/radio-group'
-import { useId } from 'react'
 
-const options = [
+const OPTIONS = [
 	{
 		value: 'standard',
 		title: 'Standard delivery',
@@ -31,7 +31,7 @@ export default function FieldChoiceCardExample() {
 			defaultValue="standard"
 			className="w-80 max-w-[calc(100vw-3rem)]"
 		>
-			{options.map((option) => (
+			{OPTIONS.map((option) => (
 				<FieldLabel key={option.value} htmlFor={`${id}-${option.value}`}>
 					<Field orientation="horizontal">
 						<RadioGroupItem value={option.value} id={`${id}-${option.value}`} />

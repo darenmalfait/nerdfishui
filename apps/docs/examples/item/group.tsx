@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@nerdfish/react/avatar'
 import { Button } from '@nerdfish/react/button'
 import {
@@ -13,9 +14,8 @@ import {
 	ItemTitle,
 } from '@nerdfish/react/item'
 import { PlusIcon } from 'lucide-react'
-import * as React from 'react'
 
-const people = [
+const PEOPLE = [
 	{
 		username: 'nerdfish',
 		avatar: 'https://avatars.githubusercontent.com/u/56068461?v=4',
@@ -37,7 +37,7 @@ export default function ItemGroupExample() {
 	return (
 		<div className="gap-casual flex w-full flex-col">
 			<ItemGroup>
-				{people.map((person, index) => (
+				{PEOPLE.map((person, index) => (
 					<React.Fragment key={person.username}>
 						<Item>
 							<ItemMedia>
@@ -56,7 +56,7 @@ export default function ItemGroupExample() {
 								</Button>
 							</ItemActions>
 						</Item>
-						{index !== people.length - 1 ? <ItemSeparator /> : null}
+						{index !== PEOPLE.length - 1 ? <ItemSeparator /> : null}
 					</React.Fragment>
 				))}
 			</ItemGroup>

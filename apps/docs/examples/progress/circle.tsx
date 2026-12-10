@@ -1,7 +1,7 @@
 'use client'
 
-import { ProgressCircle } from '@nerdfish/react/progress'
 import { useEffect, useState } from 'react'
+import { ProgressCircle } from '@nerdfish/react/progress'
 
 export default function ProgressCircleExample() {
 	const [cpuUsage, setCpuUsage] = useState(0)

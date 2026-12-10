@@ -1,5 +1,5 @@
-import { cn } from '@nerdfish/utils/class'
 import { type ComponentProps } from 'react'
+import { cn } from '@nerdfish/utils/class'
 
 export type KbdProps = ComponentProps<'kbd'>
 export function Kbd({ className, ...props }: KbdProps) {

@@ -36,29 +36,36 @@ const items: AttachmentItem[] = [
 	{ name: 'renderer.tsx', meta: 'TSX · 12 KB', icon: FileCodeIcon },
 ]
 
+function AttachmentItemMedia({ item }: { item: AttachmentItem }) {
+	if (item.src) {
+		return (
+			<AttachmentMedia variant="image">
+				<img src={item.src} alt={item.name} width={900} height={900} />
+			</AttachmentMedia>
+		)
+	}
+
+	if (!item.icon) {
+		return null
+	}
+
+	const Icon = item.icon
+
+	return (
+		<AttachmentMedia>
+			<Icon />
+		</AttachmentMedia>
+	)
+}
+
 export default function AttachmentGroupExample() {
 	return (
 		<div className="py-casual mx-auto w-full max-w-sm">
 			<AttachmentGroup className="w-full">
 				{items.map((item) => {
-					const Icon = item.icon
-
 					return (
 						<Attachment key={item.name} className="w-64">
-							{item.src ? (
-								<AttachmentMedia variant="image">
-									<img
-										src={item.src}
-										alt={item.name}
-										width={900}
-										height={900}
-									/>
-								</AttachmentMedia>
-							) : Icon ? (
-								<AttachmentMedia>
-									<Icon />
-								</AttachmentMedia>
-							) : null}
+							<AttachmentItemMedia item={item} />
 							<AttachmentContent>
 								<AttachmentTitle>{item.name}</AttachmentTitle>
 								<AttachmentDescription>{item.meta}</AttachmentDescription>

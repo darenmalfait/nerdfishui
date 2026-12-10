@@ -53,16 +53,15 @@ export function isGroupLevelField<T = unknown>(
 export function flattenFields<T = unknown>(
 	fields: FilterFieldsConfig<T>,
 ): FilterFieldConfig<T>[] {
-	return fields.reduce<FilterFieldConfig<T>[]>((acc, item) => {
+	return fields.flatMap<FilterFieldConfig<T>>((item) => {
 		if (isFieldGroup(item)) {
-			return [...acc, ...item.fields]
+			return item.fields
 		}
-		// Handle group-level fields (new structure)
 		if (isGroupLevelField(item)) {
-			return [...acc, ...item.fields!]
+			return item.fields!
 		}
-		return [...acc, item]
-	}, [])
+		return [item]
+	})
 }
 
 export function getFieldsMap<T = unknown>(

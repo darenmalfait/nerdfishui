@@ -1,10 +1,11 @@
+import { type ComponentProps } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	MoreHorizontalIcon,
 } from 'lucide-react'
-import { type ComponentProps } from 'react'
+
 import { buttonVariants, type Button } from '../button/button'
 
 export type PaginationProps = ComponentProps<'nav'>

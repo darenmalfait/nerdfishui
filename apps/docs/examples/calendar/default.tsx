@@ -1,7 +1,7 @@
 'use client'
 
-import { Calendar } from '@nerdfish/react/calendar'
 import * as React from 'react'
+import { Calendar } from '@nerdfish/react/calendar'
 
 export default function CalendarExample() {
 	const [date, setDate] = React.useState<Date | undefined>(() => new Date())

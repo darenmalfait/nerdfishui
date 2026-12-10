@@ -1,17 +1,18 @@
 'use client'
 
-import { cn } from '@nerdfish/utils/class'
-import {
-	ChevronDownIcon,
-	ChevronLeftIcon,
-	ChevronRightIcon,
-} from 'lucide-react'
 import { type CSSProperties, useCallback, type ComponentProps } from 'react'
 import {
 	type DayButton,
 	DayPicker,
 	getDefaultClassNames,
 } from 'react-day-picker'
+import { cn } from '@nerdfish/utils/class'
+import {
+	ChevronDownIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
+} from 'lucide-react'
+
 import { Button, buttonVariants } from '../button/button'
 
 export { type DateRange } from 'react-day-picker'

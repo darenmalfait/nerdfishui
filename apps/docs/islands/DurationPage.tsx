@@ -3,7 +3,7 @@
 import { DurationShowcase } from '../lib/tokens/duration/duration'
 import { type DurationGroup } from '../lib/tokens/duration/types'
 
-const durationGroups: DurationGroup[] = [
+const DURATION_GROUPS: DurationGroup[] = [
 	{
 		title: 'Fast',
 		description: 'Micro-interactions like hovers, toggles, and focus rings.',
@@ -82,7 +82,7 @@ export default function DurationPage() {
 	return (
 		<div>
 			<div className="mt-acquaintances max-w-xl">
-				<DurationShowcase groups={durationGroups} />
+				<DurationShowcase groups={DURATION_GROUPS} />
 			</div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
 				<h2 className="typography-heading-sm mb-friends">Usage</h2>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Field, FieldLabel } from '@nerdfish/react/field'
 import {
 	InputGroup,
@@ -8,7 +9,6 @@ import {
 	InputGroupInput,
 } from '@nerdfish/react/input-group'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
-import { useState } from 'react'
 
 export default function InputPasswordExample() {
 	const [password, setPassword] = useState('')

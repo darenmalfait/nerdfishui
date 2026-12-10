@@ -1,7 +1,8 @@
+import { type ComponentProps, createContext, use, useId, useMemo } from 'react'
 import { NumberField as NumberInputPrimitive } from '@base-ui/react/number-field'
 import { cn, type VariantProps } from '@nerdfish/utils/class'
 import { MinusIcon, MoveHorizontalIcon, PlusIcon } from 'lucide-react'
-import { type ComponentProps, createContext, use, useId } from 'react'
+
 import { buttonVariants } from '../button/button'
 import { inputVariants } from '../input/input'
 
@@ -39,8 +40,10 @@ export function NumberInput({
 		fieldId = id
 	}
 
+	const contextValue = useMemo(() => ({ id: fieldId }), [fieldId])
+
 	return (
-		<NumberInputContext value={{ id: fieldId }}>
+		<NumberInputContext value={contextValue}>
 			<NumberInputPrimitive.Root
 				id={fieldId}
 				className={cn('flex flex-col items-start gap-1', className)}

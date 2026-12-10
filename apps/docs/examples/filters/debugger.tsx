@@ -1,5 +1,6 @@
 'use client'
 
+import { useCallback, useState } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@nerdfish/react/avatar'
 import { Button } from '@nerdfish/react/button'
 import {
@@ -19,9 +20,8 @@ import {
 	Tag,
 	User,
 } from 'lucide-react'
-import { useCallback, useState } from 'react'
 
-const PriorityIcon = ({ priority }: { priority: string }) => {
+function PriorityIcon({ priority }: { priority: string }) {
 	const colors = {
 		low: 'text-foreground-subtle',
 		medium: 'text-info',

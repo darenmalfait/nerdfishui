@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo, useState } from 'react'
 import {
 	Card,
 	CardContent,
@@ -13,12 +14,11 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from '@nerdfish/react/chart'
-import { useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
 
 export const description = 'An interactive bar chart'
 
-const chartData = [
+const CHART_DATA = [
 	{ date: '2024-04-01', desktop: 222, mobile: 150 },
 	{ date: '2024-04-02', desktop: 97, mobile: 180 },
 	{ date: '2024-04-03', desktop: 167, mobile: 120 },
@@ -112,7 +112,7 @@ const chartData = [
 	{ date: '2024-06-30', desktop: 446, mobile: 400 },
 ]
 
-const chartConfig = {
+const CHART_CONFIG = {
 	views: {
 		label: 'Page Views',
 	},
@@ -128,12 +128,12 @@ const chartConfig = {
 
 export default function ChartExample() {
 	const [activeChart, setActiveChart] =
-		useState<keyof typeof chartConfig>('desktop')
+		useState<keyof typeof CHART_CONFIG>('desktop')
 
 	const total = useMemo(
 		() => ({
-			desktop: chartData.reduce((acc, curr) => acc + curr.desktop, 0),
-			mobile: chartData.reduce((acc, curr) => acc + curr.mobile, 0),
+			desktop: CHART_DATA.reduce((acc, curr) => acc + curr.desktop, 0),
+			mobile: CHART_DATA.reduce((acc, curr) => acc + curr.mobile, 0),
 		}),
 		[],
 	)
@@ -149,16 +149,17 @@ export default function ChartExample() {
 				</div>
 				<div className="flex">
 					{['desktop', 'mobile'].map((key) => {
-						const chart = key as keyof typeof chartConfig
+						const chart = key as keyof typeof CHART_CONFIG
 						return (
 							<button
+								type="button"
 								key={chart}
 								data-active={activeChart === chart}
 								className="data-[active=true]:bg-background-muted px-casual py-friends relative z-30 flex flex-1 flex-col justify-center gap-1 border-l text-left"
 								onClick={() => setActiveChart(chart)}
 							>
 								<span className="text-foreground-muted text-xs">
-									{chartConfig[chart].label}
+									{CHART_CONFIG[chart].label}
 								</span>
 								<span className="text-3xl leading-none font-bold">
 									{total[key as keyof typeof total].toLocaleString()}
@@ -170,12 +171,12 @@ export default function ChartExample() {
 			</CardHeader>
 			<CardContent className="p-friends">
 				<ChartContainer
-					config={chartConfig}
+					config={CHART_CONFIG}
 					className="aspect-auto h-62.5 w-full"
 				>
 					<BarChart
 						accessibilityLayer
-						data={chartData}
+						data={CHART_DATA}
 						margin={{
 							left: 12,
 							right: 12,

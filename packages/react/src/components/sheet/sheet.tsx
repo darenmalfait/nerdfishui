@@ -1,7 +1,8 @@
+import { type ComponentProps } from 'react'
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog'
 import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
 import { XIcon } from 'lucide-react'
-import { type ComponentProps } from 'react'
+
 import { buttonVariants } from '../button/button'
 
 export type SheetProps = ComponentProps<typeof SheetPrimitive.Root>
@@ -52,7 +53,7 @@ function SheetBackdrop({ className, ...props }: SheetBackdropProps) {
 		<SheetPrimitive.Backdrop
 			data-slot="sheet-overlay"
 			className={cn(
-				'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-closed:duration-medium-min data-open:fade-in-0 fixed inset-0 bg-black/50',
+				'motion-safe:data-open:animate-in motion-safe:data-closed:animate-out data-closed:fade-out-0 data-closed:duration-medium-min data-open:fade-in-0 fixed inset-0 bg-black/50',
 				className,
 			)}
 			{...props}
@@ -61,7 +62,7 @@ function SheetBackdrop({ className, ...props }: SheetBackdropProps) {
 }
 
 export const sheetVariants = cva(
-	'bg-background data-[open]:animate-in data-[closed]:animate-out gap-friends fixed flex flex-col shadow-overlay transition ease-standard data-[closed]:duration-medium-min data-[open]:duration-medium-max',
+	'bg-background motion-safe:data-[open]:animate-in motion-safe:data-[closed]:animate-out gap-friends fixed flex flex-col shadow-overlay transition ease-standard data-[closed]:duration-medium-min data-[open]:duration-medium-max',
 	{
 		variants: {
 			variant: {

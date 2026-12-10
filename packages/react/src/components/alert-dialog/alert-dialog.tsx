@@ -1,6 +1,6 @@
+import { type ComponentProps } from 'react'
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type AlertDialogProps = ComponentProps<typeof AlertDialogPrimitive.Root>
 export function AlertDialog({ ...props }: AlertDialogProps) {

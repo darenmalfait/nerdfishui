@@ -1,9 +1,10 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import { type VariantProps, cn } from '@nerdfish/utils/class'
 import { CheckIcon, ChevronDownIcon, XIcon } from 'lucide-react'
-import { type ComponentProps } from 'react'
+
 import { Badge } from '../badge/badge'
 import { inputVariants } from '../input/input'
 

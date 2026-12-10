@@ -1,9 +1,5 @@
 'use client'
 
-import { useRender } from '@base-ui/react/use-render'
-import { cn } from '@nerdfish/utils/class'
-import { addDays, format, isSameDay, isToday } from 'date-fns'
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import {
 	type ComponentProps,
 	createContext,
@@ -14,6 +10,11 @@ import {
 	use,
 	useMemo,
 } from 'react'
+import { useRender } from '@base-ui/react/use-render'
+import { cn } from '@nerdfish/utils/class'
+import { addDays, format, isSameDay, isToday } from 'date-fns'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
+
 import { useControllableState } from '../../hooks/use-controllable-state'
 import { Button } from '../button/button'
 

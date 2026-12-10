@@ -1,5 +1,5 @@
-import { cn, type VariantProps, cva } from '@nerdfish/utils/class'
 import { type ComponentProps } from 'react'
+import { cn, type VariantProps, cva } from '@nerdfish/utils/class'
 
 export function Empty({ className, ...props }: ComponentProps<'div'>) {
 	return (

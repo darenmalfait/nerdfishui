@@ -1,5 +1,6 @@
 'use client'
 
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@nerdfish/react/button'
 import {
@@ -10,7 +11,6 @@ import {
 } from '@nerdfish/react/field'
 import { Input } from '@nerdfish/react/input'
 import { toast } from '@nerdfish/react/toast'
-import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 const FormSchema = z.object({

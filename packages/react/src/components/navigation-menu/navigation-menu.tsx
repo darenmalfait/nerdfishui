@@ -1,7 +1,8 @@
+import { type ComponentProps, type CSSProperties } from 'react'
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu'
 import { cva, cn } from '@nerdfish/utils/class'
 import { ChevronDownIcon } from 'lucide-react'
-import { type ComponentProps, type CSSProperties } from 'react'
+
 import { buttonVariants } from '../button/button'
 
 export type NavigationMenuProps = ComponentProps<

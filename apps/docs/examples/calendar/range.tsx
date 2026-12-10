@@ -1,7 +1,7 @@
 'use client'
 
-import { Calendar, type DateRange } from '@nerdfish/react/calendar'
 import { useState } from 'react'
+import { Calendar, type DateRange } from '@nerdfish/react/calendar'
 
 export default function CalendarRangeExample() {
 	const [range, setRange] = useState<DateRange | undefined>(() => ({

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@nerdfish/react/button'
 import { ButtonGroup } from '@nerdfish/react/button-group'
 import {
@@ -26,7 +27,6 @@ import {
 	TagIcon,
 	Trash2Icon,
 } from 'lucide-react'
-import { useState } from 'react'
 
 export default function ButtonGroupExample() {
 	const [label, setLabel] = useState('personal')

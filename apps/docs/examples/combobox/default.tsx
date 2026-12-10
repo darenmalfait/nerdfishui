@@ -1,5 +1,6 @@
 'use client'
 
+import { useId } from 'react'
 import {
 	Combobox,
 	ComboboxClear,
@@ -13,9 +14,8 @@ import {
 	ComboboxContent,
 	ComboboxValue,
 } from '@nerdfish/react/combobox'
-import { useId } from 'react'
 
-const fruits = [
+const FRUITS = [
 	'Apple',
 	'Banana',
 	'Orange',
@@ -48,7 +48,7 @@ export default function ComboboxExample() {
 
 	return (
 		<div className="w-full">
-			<Combobox items={fruits}>
+			<Combobox items={FRUITS}>
 				<ComboboxControl>
 					<ComboboxValue>
 						<ComboboxInput placeholder="e.g. Apple" id={id} />

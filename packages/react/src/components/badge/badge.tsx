@@ -1,6 +1,6 @@
+import { type ReactElement, type HTMLAttributes } from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
-import { type ReactElement, type HTMLAttributes } from 'react'
 
 export const badgeVariants = cva(
 	'inline-flex items-center justify-center border border-transparent font-medium outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&_svg]:-ms-px [&_svg]:shrink-0',

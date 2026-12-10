@@ -1,9 +1,10 @@
 'use client'
 
+import * as React from 'react'
 import { cn } from '@nerdfish/utils/class'
 import { format } from 'date-fns'
 import { Calendar as CalendarIcon } from 'lucide-react'
-import * as React from 'react'
+
 import { useControllableState } from '../../hooks/use-controllable-state'
 import { Badge } from '../badge/badge'
 import { buttonVariants } from '../button/button'

@@ -1,13 +1,13 @@
-import { mergeProps } from '@base-ui/react/merge-props'
-import { useRender } from '@base-ui/react/use-render'
-import { cn } from '@nerdfish/utils/class'
-import { ChevronRight, MoreHorizontal } from 'lucide-react'
 import {
 	type ComponentProps,
 	type ReactElement,
 	type JSXElementConstructor,
 	isValidElement,
 } from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { cn } from '@nerdfish/utils/class'
+import { ChevronRight, MoreHorizontal } from 'lucide-react'
 
 export type BreadcrumbProps = ComponentProps<'nav'>
 export function Breadcrumb(props: BreadcrumbProps) {

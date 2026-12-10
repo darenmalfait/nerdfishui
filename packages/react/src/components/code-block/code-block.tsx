@@ -1,10 +1,12 @@
 'use client'
 
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import { CheckIcon, CopyIcon } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+
 import { useCopyToClipboard } from '../../hooks/use-copy-to-clipboard'
 import { Button, type ButtonProps } from '../button/button'
+
 import { type LanguageIcon } from './language-icon-types'
 import { languageLabel } from './language-registry'
 
@@ -136,36 +138,44 @@ export function CodeBlock({
 	const label = title ?? languageLabel(language)
 	const shouldShowHeader =
 		header !== false && (Boolean(label) || actions != null)
-	const copyTarget = code ?? ''
+
+	if (!shouldShowHeader) {
+		return (
+			<CodeBlockFrame className={className} {...props}>
+				{code == null ? null : (
+					<>
+						<CodeBlockCopyButton
+							code={code}
+							className="top-best-friends right-friends absolute z-2"
+						/>
+						<CodeBlockCode
+							code={code}
+							language={language}
+							className={cn('[&_code]:pe-14', codeClassName)}
+						/>
+					</>
+				)}
+			</CodeBlockFrame>
+		)
+	}
 
 	return (
 		<CodeBlockFrame className={className} {...props}>
-			{shouldShowHeader ? (
-				<CodeBlockHeader
-					language={language}
-					title={title}
-					code={code}
-					actions={actions}
-					icon={icon}
-					className={headerClassName}
-				/>
-			) : null}
-			{!shouldShowHeader && code != null ? (
-				<CodeBlockCopyButton
-					code={copyTarget}
-					className="top-best-friends right-friends absolute z-2"
-				/>
-			) : null}
-			{code != null ? (
+			<CodeBlockHeader
+				language={language}
+				title={title}
+				code={code}
+				actions={actions}
+				icon={icon}
+				className={headerClassName}
+			/>
+			{code == null ? null : (
 				<CodeBlockCode
 					code={code}
 					language={language}
-					className={cn(
-						shouldShowHeader ? HEADER_PADDING_CLASS : '[&_code]:pe-14',
-						codeClassName,
-					)}
+					className={cn(HEADER_PADDING_CLASS, codeClassName)}
 				/>
-			) : null}
+			)}
 		</CodeBlockFrame>
 	)
 }
@@ -184,11 +194,11 @@ export function CodeBlockCode({
 	const [highlightedHtml, setHighlightedHtml] = useState<string | null>(null)
 
 	useEffect(() => {
-		let cancelled = false
+		let isCancelled = false
 
 		async function highlight() {
 			if (!code) {
-				if (!cancelled) {
+				if (!isCancelled) {
 					setHighlightedHtml(withCodeTabStop('<pre><code></code></pre>'))
 				}
 				return
@@ -196,16 +206,17 @@ export function CodeBlockCode({
 
 			try {
 				const highlighter = await getHighlighter(language)
-				const html = withCodeTabStop(
-					highlighter.codeToHtml(code.replace(/\n+$/u, ''), {
-						lang: language,
-						theme: 'css-variables',
-					}),
+				if (isCancelled) return
+				setHighlightedHtml(
+					withCodeTabStop(
+						highlighter.codeToHtml(code.replace(/\n+$/u, ''), {
+							lang: language,
+							theme: 'css-variables',
+						}),
+					),
 				)
-				if (cancelled) return
-				setHighlightedHtml(html)
 			} catch {
-				if (!cancelled) {
+				if (!isCancelled) {
 					setHighlightedHtml(null)
 				}
 			}
@@ -214,7 +225,7 @@ export function CodeBlockCode({
 		void highlight()
 
 		return () => {
-			cancelled = true
+			isCancelled = true
 		}
 	}, [code, language])
 
@@ -267,8 +278,8 @@ export function CodeBlockCopyButton({
 	code: string
 }) {
 	const { handleCopy, copiedText } = useCopyToClipboard()
-	const copied = Boolean(copiedText)
-	const label = copied ? 'Copied' : 'Copy code'
+	const isCopied = Boolean(copiedText)
+	const label = isCopied ? 'Copied' : 'Copy code'
 
 	return (
 		<Button
@@ -280,8 +291,8 @@ export function CodeBlockCopyButton({
 			{...props}
 			className={cn(
 				'bg-background text-foreground-muted border-transparent',
-				!copied && 'hover:bg-background-muted hover:text-foreground',
-				copied && 'text-success hover:text-success hover:bg-transparent',
+				!isCopied && 'hover:bg-background-muted hover:text-foreground',
+				isCopied && 'text-success hover:text-success hover:bg-transparent',
 				className,
 			)}
 			onClick={() => void handleCopy(code, COPY_TIMEOUT)}
@@ -291,14 +302,14 @@ export function CodeBlockCopyButton({
 					aria-hidden
 					className={cn(
 						'absolute inset-0 size-3 transition-transform',
-						copied ? 'scale-100' : 'scale-0',
+						isCopied ? 'scale-100' : 'scale-0',
 					)}
 				/>
 				<CopyIcon
 					aria-hidden
 					className={cn(
 						'absolute inset-0 size-3 transition-transform',
-						copied ? 'scale-0' : 'scale-100',
+						isCopied ? 'scale-0' : 'scale-100',
 					)}
 				/>
 			</span>
@@ -323,23 +334,23 @@ function CodeBlockLanguageIcon({ language }: { language: string }) {
 
 	// justified useEffect because async
 	useEffect(() => {
-		let cancelled = false
+		let isCancelled = false
 
 		void import('./language-icons')
 			.then(({ loadLanguageIcon }) => loadLanguageIcon(language))
 			.then((next) => {
-				if (!cancelled) {
+				if (!isCancelled) {
 					setIcon(next)
 				}
 			})
 			.catch(() => {
-				if (!cancelled) {
+				if (!isCancelled) {
 					setIcon(null)
 				}
 			})
 
 		return () => {
-			cancelled = true
+			isCancelled = true
 		}
 	}, [language])
 

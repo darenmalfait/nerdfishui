@@ -13,7 +13,7 @@ import {
 import { ScrollArea } from '@nerdfish/react/scroll-area'
 
 // User data
-const users = [
+const USERS = [
 	{
 		id: '1',
 		name: 'Kathryn Campbell',
@@ -104,7 +104,7 @@ export default function ScrollAreaExample() {
 			</CardHeader>
 			<CardContent>
 				<ScrollArea className="h-75 pe-3.5">
-					{users.map((user) => {
+					{USERS.map((user) => {
 						return (
 							<div
 								key={user.id}

@@ -1,8 +1,8 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type TooltipProviderProps = ComponentProps<
 	typeof TooltipPrimitive.Provider

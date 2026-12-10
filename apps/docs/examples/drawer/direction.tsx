@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import { Button } from '@nerdfish/react/button'
 import {
 	Drawer,
@@ -12,10 +13,9 @@ import {
 	DrawerTrigger,
 } from '@nerdfish/react/drawer'
 import { Minus, Plus } from 'lucide-react'
-import * as React from 'react'
 import { Bar, BarChart, ResponsiveContainer } from 'recharts'
 
-const data = [
+const DATA = [
 	{
 		goal: 400,
 	},
@@ -101,7 +101,7 @@ function DrawerContentContent() {
 				</div>
 				<div className="mt-3 h-30">
 					<ResponsiveContainer width="100%" height="100%">
-						<BarChart data={data}>
+						<BarChart data={DATA}>
 							<Bar
 								dataKey="goal"
 								style={{

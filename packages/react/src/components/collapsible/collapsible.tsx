@@ -1,8 +1,8 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type CollapsibleProps = ComponentProps<typeof BaseCollapsible.Root>
 export function Collapsible({ ...props }: CollapsibleProps) {

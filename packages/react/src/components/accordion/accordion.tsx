@@ -1,9 +1,9 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { cn } from '@nerdfish/utils/class'
 import { ChevronDown } from 'lucide-react'
-import { type ComponentProps } from 'react'
 
 export type AccordionProps = ComponentProps<typeof AccordionPrimitive.Root>
 export function Accordion({ className, ...props }: AccordionProps) {

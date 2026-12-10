@@ -1,5 +1,7 @@
 'use client'
 
+import { type CSSProperties } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@nerdfish/react/button'
 import {
@@ -25,8 +27,6 @@ import {
 	InputGroupTextarea,
 } from '@nerdfish/react/input-group'
 import { toast } from '@nerdfish/react/toast'
-import { type CSSProperties } from 'react'
-import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 const formSchema = z.object({

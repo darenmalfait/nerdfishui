@@ -13,28 +13,28 @@ export interface IEmailOptions {
 	requireTld?: boolean
 }
 
-const defaultFqdnOptions = {
+const DEFAULT_FQDN_OPTIONS = {
 	requireTld: true,
 	allowUnderscores: false,
 	allowTrailingDot: false,
 }
 
-const defaultEmailOptions = {
+const DEFAULT_EMAIL_OPTIONS = {
 	allowDisplayName: false,
 	requireDisplayName: false,
 	allowUtf8LocalPart: true,
 	requireTld: true,
 }
 
-const displayName =
+const DISPLAY_NAME =
 	/^[a-z\d!#$%&'*+\-/=?^_`{|}~.\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+[a-z\d!#$%&'*+\-/=?^_`{|}~,.\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF\s]*<(.+)>$/i
-const emailUserPart = /^[a-z\d!#$%&'*+\-/=?^_`{|}~]+$/i
-const quotedEmailUser =
+const EMAIL_USER_PART = /^[a-z\d!#$%&'*+\-/=?^_`{|}~]+$/i
+const QUOTED_EMAIL_USER =
 	// eslint-disable-next-line no-control-regex
 	/^([\s\x01-\x08\x0b\x0c\x0e-\x1f\x7f\x21\x23-\x5b\x5d-\x7e]|(\\[\x01-\x09\x0b\x0c\x0d-\x7f]))*$/i
-const emailUserUtf8Part =
+const EMAIL_USER_UTF8_PART =
 	/^[a-z\d!#$%&'*+\-/=?^_`{|}~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+$/i
-const quotedEmailUserUtf8 =
+const QUOTED_EMAIL_USER_UTF8 =
 	// eslint-disable-next-line no-control-regex
 	/^([\s\x01-\x08\x0b\x0c\x0e-\x1f\x7f\x21\x23-\x5b\x5d-\x7e\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|(\\[\x01-\x09\x0b\x0c\x0d-\x7f\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))*$/i
 
@@ -52,7 +52,7 @@ function isByteLength(str: string, options?: { min?: number; max?: number }) {
 }
 
 function isFQDN(str: string, options?: IFqdnOptions) {
-	options = { ...defaultFqdnOptions, ...options }
+	options = { ...DEFAULT_FQDN_OPTIONS, ...options }
 
 	/* Remove the optional trailing dot before checking validity */
 	if (options.allowTrailingDot && str.endsWith('.')) {
@@ -99,10 +99,10 @@ function isFQDN(str: string, options?: IFqdnOptions) {
 }
 
 export function isEmail(str: string, options?: IEmailOptions) {
-	options = { ...defaultEmailOptions, ...options }
+	options = { ...DEFAULT_EMAIL_OPTIONS, ...options }
 
 	if (options.requireDisplayName || options.allowDisplayName) {
-		const displayEmail = str.match(displayName)
+		const displayEmail = str.match(DISPLAY_NAME)
 		if (displayEmail) {
 			str = displayEmail[1] ?? ''
 		} else if (options.requireDisplayName) {
@@ -130,11 +130,13 @@ export function isEmail(str: string, options?: IEmailOptions) {
 	if (user.startsWith('"')) {
 		user = user.slice(1, user.length - 1)
 		return options.allowUtf8LocalPart
-			? quotedEmailUserUtf8.test(user)
-			: quotedEmailUser.test(user)
+			? QUOTED_EMAIL_USER_UTF8.test(user)
+			: QUOTED_EMAIL_USER.test(user)
 	}
 
-	const pattern = options.allowUtf8LocalPart ? emailUserUtf8Part : emailUserPart
+	const pattern = options.allowUtf8LocalPart
+		? EMAIL_USER_UTF8_PART
+		: EMAIL_USER_PART
 	const userParts = user.split('.')
 
 	for (let i = 0; i < userParts.length; i++) {

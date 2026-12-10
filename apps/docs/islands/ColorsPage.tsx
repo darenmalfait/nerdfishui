@@ -8,13 +8,13 @@ import {
 
 // Swatches read the theme variables (`--accent`), which are always defined.
 // The `--color-*` aliases only exist once a utility uses them.
-const themeVariables: Record<string, string> = {
+const THEME_VARIABLES: Record<string, string> = {
 	inverse: 'foreground',
 	'on-inverse': 'background',
 }
 
 function toVariable(name: string) {
-	return `var(--${themeVariables[name] ?? name})`
+	return `var(--${THEME_VARIABLES[name] ?? name})`
 }
 
 function toColor(name: string, foreground: string, utility = 'bg'): Color {
@@ -26,7 +26,7 @@ function toColor(name: string, foreground: string, utility = 'bg'): Color {
 	}
 }
 
-const statusDescriptions: Record<string, string> = {
+const STATUS_DESCRIPTIONS: Record<string, string> = {
 	destructive: 'Errors and destructive actions.',
 	success: 'Confirmations and completed states.',
 	info: 'Neutral highlights, links to more detail, and badges like "today".',
@@ -36,7 +36,7 @@ const statusDescriptions: Record<string, string> = {
 function toStatusPalette(status: string): ColorPaletteType {
 	return {
 		name: status.charAt(0).toUpperCase() + status.slice(1),
-		description: `${statusDescriptions[status]} Use \`${status}\` with \`on-${status}\` for solid fills, and \`${status}-container\` with \`on-${status}-container\` for soft tints such as alerts and muted badges.`,
+		description: `${STATUS_DESCRIPTIONS[status]} Use \`${status}\` with \`on-${status}\` for solid fills, and \`${status}-container\` with \`on-${status}-container\` for soft tints such as alerts and muted badges.`,
 		colors: [
 			toColor(status, `on-${status}`),
 			toColor(`on-${status}`, status),

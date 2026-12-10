@@ -1,6 +1,6 @@
+import { type ComponentProps } from 'react'
 import { cn } from '@nerdfish/utils/class'
 import * as LabelPrimitive from '@radix-ui/react-label'
-import { type ComponentProps } from 'react'
 
 export type LabelProps = ComponentProps<typeof LabelPrimitive.Root>
 export function Label({ className, ...props }: LabelProps) {

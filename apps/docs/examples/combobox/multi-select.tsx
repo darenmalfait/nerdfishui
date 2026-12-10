@@ -1,5 +1,6 @@
 'use client'
 
+import { Fragment, useId, useRef } from 'react'
 import {
 	Combobox,
 	ComboboxChip,
@@ -14,14 +15,13 @@ import {
 	ComboboxValue,
 } from '@nerdfish/react/combobox'
 import { Label } from '@nerdfish/react/label'
-import { Fragment, useId, useRef } from 'react'
 
 interface ProgrammingLanguage {
 	id: string
 	value: string
 }
 
-const langs: ProgrammingLanguage[] = [
+const LANGS: ProgrammingLanguage[] = [
 	{ id: 'js', value: 'JavaScript' },
 	{ id: 'ts', value: 'TypeScript' },
 	{ id: 'py', value: 'Python' },
@@ -40,7 +40,7 @@ export default function MultiSelectComboboxExample() {
 	const id = useId()
 
 	return (
-		<Combobox items={langs} multiple>
+		<Combobox items={LANGS} multiple>
 			<div className="gap-friends flex w-full max-w-[500px] flex-col">
 				<Label htmlFor={id}>Programming languages</Label>
 				<ComboboxChips ref={containerRef}>

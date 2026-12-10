@@ -3,7 +3,7 @@
 import { EasingShowcase } from '../lib/tokens/easing/easing'
 import { type Easing } from '../lib/tokens/easing/types'
 
-const easings: Easing[] = [
+const EASINGS: Easing[] = [
 	{
 		name: 'ease-standard',
 		variable: 'var(--ease-standard)',
@@ -17,7 +17,7 @@ export default function EasingPage() {
 	return (
 		<div>
 			<div className="mt-acquaintances max-w-xl">
-				<EasingShowcase easings={easings} />
+				<EasingShowcase easings={EASINGS} />
 			</div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
 				<h2 className="typography-heading-sm mb-friends">Usage</h2>

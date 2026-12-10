@@ -3,7 +3,7 @@
 import { Radius } from '../lib/tokens/radius/radius'
 import { type Radius as RadiusType } from '../lib/tokens/radius/types'
 
-const radii: RadiusType[] = [
+const RADII: RadiusType[] = [
 	{
 		name: 'rounded-compact',
 		variable: 'var(--radius-compact)',
@@ -32,7 +32,7 @@ export default function RadiusPage() {
 	return (
 		<div>
 			<div className="gap-casual mt-acquaintances flex max-w-xl flex-col">
-				{radii.map((item) => (
+				{RADII.map((item) => (
 					<Radius key={item.description} radius={item} />
 				))}
 			</div>

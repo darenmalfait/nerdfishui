@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import {
 	NavigationMenu,
 	NavigationMenuArrow,
@@ -13,9 +14,8 @@ import {
 	navigationMenuTriggerStyle,
 } from '@nerdfish/react/navigation-menu'
 import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from 'lucide-react'
-import * as React from 'react'
 
-const components: { title: string; href: string; description: string }[] = [
+const COMPONENTS: { title: string; href: string; description: string }[] = [
 	{
 		title: 'Alert Dialog',
 		href: '/docs/primitives/alert-dialog',
@@ -88,7 +88,7 @@ export default function NavigationMenuExample() {
 					<NavigationMenuTrigger>Components</NavigationMenuTrigger>
 					<NavigationMenuContent>
 						<ul className="grid w-125 grid-cols-2 gap-2">
-							{components.map((component) => (
+							{COMPONENTS.map((component) => (
 								<ListItem
 									key={component.title}
 									title={component.title}

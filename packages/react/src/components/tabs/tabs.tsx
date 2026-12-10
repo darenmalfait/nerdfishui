@@ -1,8 +1,8 @@
 'use client'
 
+import { type ComponentProps, createContext, use, useMemo } from 'react'
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
-import { type ComponentProps, createContext, use } from 'react'
 
 // Variants for TabsList
 const tabsListVariants = cva('flex items-center shrink-0 w-fit', {
@@ -222,8 +222,13 @@ export function TabsList({
 	size,
 	...props
 }: TabsListProps) {
+	const contextValue = useMemo(
+		() => ({ variant: variant ?? 'default', size: size ?? 'md' }),
+		[variant, size],
+	)
+
 	return (
-		<TabsContext value={{ variant: variant ?? 'default', size: size ?? 'md' }}>
+		<TabsContext value={contextValue}>
 			<TabsPrimitive.List
 				data-slot="tabs-list"
 				className={cn(tabsListVariants({ variant, shape, size }), className)}

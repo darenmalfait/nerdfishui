@@ -1,6 +1,6 @@
+import { type ReactNode, type ComponentProps } from 'react'
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import { cn } from '@nerdfish/utils/class'
-import { type ReactNode, type ComponentProps } from 'react'
 
 export type ProgressProps = ComponentProps<typeof ProgressPrimitive.Root>
 export function Progress({ className, children, ...props }: ProgressProps) {

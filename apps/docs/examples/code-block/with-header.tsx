@@ -2,7 +2,7 @@
 
 import { CodeBlock } from '@nerdfish/react/code-block'
 
-const code = `import { useState } from 'react'
+const CODE = `import { useState } from 'react'
 
 export default function useCounter(initial = 0) {
   const [count, setCount] = useState(initial)
@@ -15,5 +15,5 @@ export default function useCounter(initial = 0) {
 }`
 
 export default function CodeBlockWithHeaderExample() {
-	return <CodeBlock title="useCounter.ts" language="typescript" code={code} />
+	return <CodeBlock title="useCounter.ts" language="typescript" code={CODE} />
 }

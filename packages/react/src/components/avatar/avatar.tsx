@@ -1,8 +1,8 @@
 'use client'
 
+import { type ComponentProps } from 'react'
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import { cn } from '@nerdfish/utils/class'
-import { type ComponentProps } from 'react'
 
 export type AvatarProps = ComponentProps<typeof AvatarPrimitive.Root>
 export function Avatar({ className, ...props }: AvatarProps) {

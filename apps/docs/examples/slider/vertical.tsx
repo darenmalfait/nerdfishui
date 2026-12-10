@@ -11,7 +11,7 @@ export default function SliderVerticalExample() {
 					max={10}
 					orientation="vertical"
 					aria-label="Vertical slider"
-					showTooltip={true}
+					showTooltip
 					tooltipContent={(value) => `Value: ${value}`}
 					tooltipVariant="light"
 				/>

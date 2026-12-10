@@ -8,7 +8,7 @@ import {
 	ItemTitle,
 } from '@nerdfish/react/item'
 
-const music = [
+const MUSIC = [
 	{
 		title: 'Midnight City Lights',
 		artist: 'Neon Dreams',
@@ -33,7 +33,7 @@ export default function ItemImageExample() {
 	return (
 		<div className="flex w-full flex-col gap-6">
 			<ItemGroup className="gap-4">
-				{music.map((song) => (
+				{MUSIC.map((song) => (
 					<Item
 						key={song.title}
 						variant="outline"

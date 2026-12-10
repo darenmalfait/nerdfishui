@@ -19,9 +19,9 @@ function subscribe(breakpoint: number, callback: (isMobile: boolean) => void) {
 		const mql = window.matchMedia(`(max-width: ${breakpoint - 1}px)`)
 		const subscribers = new Set<(isMobile: boolean) => void>()
 		const onChange = () => {
-			const matches = getIsMobile(breakpoint)
+			const isMatches = getIsMobile(breakpoint)
 			for (const subscriber of subscribers) {
-				subscriber(matches)
+				subscriber(isMatches)
 			}
 		}
 
@@ -36,10 +36,12 @@ function subscribe(breakpoint: number, callback: (isMobile: boolean) => void) {
 
 	return () => {
 		current.subscribers.delete(callback)
-		if (current.subscribers.size === 0) {
-			current.mql.removeEventListener('change', current.onChange)
-			breakpointListeners.delete(breakpoint)
+		if (!(current.subscribers.size === 0)) {
+			return
 		}
+
+		current.mql.removeEventListener('change', current.onChange)
+		breakpointListeners.delete(breakpoint)
 	}
 }
 

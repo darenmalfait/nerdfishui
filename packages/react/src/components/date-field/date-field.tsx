@@ -1,6 +1,5 @@
 'use client'
 
-import { cn, type VariantProps } from '@nerdfish/utils/class'
 import { type ComponentProps } from 'react'
 import {
 	composeRenderProps,
@@ -16,6 +15,8 @@ import {
 	TimeField as TimeFieldRa,
 	type TimeValue as TimeValueRa,
 } from 'react-aria-components'
+import { cn, type VariantProps } from '@nerdfish/utils/class'
+
 import { inputVariants } from '../input/input'
 
 export type DateValue = DateValueRa
@@ -36,7 +37,7 @@ export function DateField<T extends DateValueRa>({
 				className={composeRenderProps(className, (c) => cn(c))}
 				data-slot="datefield"
 				hourCycle={24}
-				shouldForceLeadingZeros={true}
+				shouldForceLeadingZeros
 				{...props}
 			>
 				{children}
@@ -59,7 +60,7 @@ export function TimeField<T extends TimeValueRa>({
 				className={composeRenderProps(className, (c) => cn(c))}
 				data-slot="datefield"
 				hourCycle={24}
-				shouldForceLeadingZeros={true}
+				shouldForceLeadingZeros
 				{...props}
 			>
 				{children}
