@@ -139,9 +139,9 @@ export default function ChartExample() {
 	)
 
 	return (
-		<Card className="my-casual w-full">
-			<CardHeader className="flex flex-row items-stretch space-y-0 border-b p-0">
-				<div className="flex flex-1 flex-col justify-center gap-1 px-6 py-6">
+		<Card className="my-casual w-180 max-w-[calc(100vw-3rem)]">
+			<CardHeader className="border-border flex flex-row items-stretch border-b p-0">
+				<div className="gap-bff p-casual flex flex-1 flex-col justify-center">
 					<CardTitle>Bar Chart - Interactive</CardTitle>
 					<CardDescription>
 						Showing total visitors for the last 3 months
@@ -155,7 +155,7 @@ export default function ChartExample() {
 								type="button"
 								key={chart}
 								data-active={activeChart === chart}
-								className="data-[active=true]:bg-background-muted px-casual py-friends relative z-30 flex flex-1 flex-col justify-center gap-1 border-l text-left"
+								className="data-[active=true]:bg-background-muted px-casual py-friends gap-bff border-border relative z-30 flex flex-1 flex-col justify-center border-l text-left"
 								onClick={() => setActiveChart(chart)}
 							>
 								<span className="text-foreground-muted text-xs">
