@@ -310,3 +310,8 @@ Without a declaration, `rounded-inner` assumes a popover (`rounded-popover` + `p
 - **Controls:** checked checkboxes and radios are a solid accent fill. Dialogs and alert dialogs have larger corners (`rounded-page`) and more padding (`p-casual`); check custom dialog content that relied on the old 16px padding.
 - **Inset sidebar:** `variant="inset"` puts the sidebar and its wrapper on the new `bg-canvas` (off-white in light mode, darker in dark mode), so the main area reads as a sheet. Use `bg-canvas` for your own app shells.
 - **`--spacing` is `0.25rem`** (was `4px`). Same size at the default font size; spacing now scales when users change their browser font size.
+
+## 6. Removed utilities
+
+- **Animations:** `animate-shake`, `animate-pop`, `animate-rubber`, `animate-squeeze`, `animate-loader` and `animate-loader-inner` are gone, with their keyframes. No component used them. If you do, copy the keyframes from the v1 `tokens.css` into your own stylesheet.
+- **`bg-blurred`** is gone. Use a solid `bg-surface` instead, or write the blur in your own CSS if the design needs it.

@@ -17,7 +17,3 @@
 		@apply relative touch-manipulation after:absolute after:-inset-2;
 	}
 }
-
-@utility bg-blurred {
-	@apply bg-background/10 backdrop-blur-sm backdrop-saturate-150;
-}

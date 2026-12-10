@@ -35,13 +35,7 @@ const twMerge = extendTailwindMerge<'nest-radius' | 'nest-inset'>({
 			animate: [
 				'accordion-down',
 				'accordion-up',
-				'shake',
-				'pop',
 				'caret-blink',
-				'rubber',
-				'squeeze',
-				'loader',
-				'loader-inner',
 				'marquee',
 				'marquee-vertical',
 			],

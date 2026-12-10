@@ -109,10 +109,7 @@ export function NumberInputScrubArea({
 			>
 				{children}
 			</label>
-			<NumberInputPrimitive.ScrubAreaCursor
-				className="drop-shadow-sm filter"
-				data-slot="number-field-scrub-area-cursor"
-			>
+			<NumberInputPrimitive.ScrubAreaCursor data-slot="number-field-scrub-area-cursor">
 				<MoveHorizontalIcon className="size-4.5" />
 			</NumberInputPrimitive.ScrubAreaCursor>
 		</NumberInputPrimitive.ScrubArea>
