@@ -29,9 +29,9 @@ const components: { title: string; href: string; description: string }[] = [
 			'Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.',
 	},
 	{
-		title: 'Scroll-area',
+		title: 'Scroll Area',
 		href: '/docs/primitives/scroll-area',
-		description: 'Visually or semantically separates content.',
+		description: 'A scrollable region with custom-styled scrollbars.',
 	},
 	{
 		title: 'Tabs',
@@ -59,19 +59,21 @@ export default function NavigationMenuExample() {
 								<NavigationMenuLink
 									render={
 										<a
-											className="from-background-muted/50 to-background-muted rounded-inner focus:shadow-raised flex h-full w-full flex-col justify-end bg-linear-to-b p-6 no-underline select-none focus-visible:outline-hidden"
+											className="bg-background-muted rounded-inner focus:shadow-raised p-casual flex h-full w-full flex-col justify-end no-underline select-none focus-visible:outline-hidden"
 											href="/"
 										/>
 									}
 								>
-									<div className="mt-4 mb-2 text-lg font-medium">ReUI</div>
+									<div className="mt-friends mb-best-friends text-lg font-medium">
+										Nerdfishui
+									</div>
 									<p className="text-foreground-muted text-sm leading-tight">
-										Beautifully designed components built with Tailwind CSS.
+										React components and design tokens for Tailwind CSS.
 									</p>
 								</NavigationMenuLink>
 							</li>
 							<ListItem href="/docs" title="Introduction">
-								Re-usable components built using Radix UI and Tailwind CSS.
+								Components built on Base UI and Tailwind CSS.
 							</ListItem>
 							<ListItem href="/docs/installation" title="Installation">
 								How to install dependencies and structure your app.

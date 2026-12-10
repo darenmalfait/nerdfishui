@@ -21,17 +21,11 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Introducing Nerdfishui - a custom component library built with React and
-TailwindCSS to help streamline proof of concept development and provide visually
-pleasing and functional components. Nerdfishui is the perfect tool for
-developers who want to quickly create stunning and user-friendly interfaces.
+Nerdfishui is the Nerdfish design system: React components and design tokens for
+Tailwind CSS v4, built on [Base UI](https://base-ui.com) primitives and inspired
+by [shadcn/ui](https://ui.shadcn.com).
 
-It's an opinionated library, so you might not agree with all the design, but you
-can add your own styles to the components.
-
-It's mainly [radix-ui](https://www.radix-ui.com) primitives with some custom
-styling, with strong inspiration from
-[https://ui.shadcn.com](https://ui.shadcn.com)
+The styling is opinionated. Override any component with your own classes.
 
 ## Usage
 

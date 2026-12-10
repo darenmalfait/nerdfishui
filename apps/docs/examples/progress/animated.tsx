@@ -10,9 +10,9 @@ export default function ProgressAnimatedExample() {
 		const timer = setInterval(() => {
 			setProgress((prev) => {
 				if (prev >= 100) {
-					return 0 // Reset for continuous loop
+					return 0
 				}
-				return prev + Math.random() * 2 + 0.5 // Random increment 0.5-2.5
+				return prev + Math.random() * 2 + 0.5
 			})
 		}, 200)
 
@@ -22,14 +22,10 @@ export default function ProgressAnimatedExample() {
 	}, [])
 
 	return (
-		<div className="w-125 max-w-[calc(100vw-3rem)] space-y-2">
-			<h3 className="text-sm font-medium">Pulsing Animation</h3>
-			<Progress
-				value={progress}
-				className="**:data-[slot=progress-indicator]:animate-pulse **:data-[slot=progress-indicator]:bg-purple-600"
-			/>
-			<div className="text-foreground-muted inline-flex items-center gap-2 text-xs">
-				Processing data…
+		<div className="gap-best-friends flex w-125 max-w-[calc(100vw-3rem)] flex-col">
+			<Progress value={progress} aria-label="Import progress" />
+			<div className="text-foreground-muted gap-best-friends inline-flex items-center text-xs">
+				Importing contacts…
 				<span>{Math.round(progress)}%</span>
 			</div>
 		</div>

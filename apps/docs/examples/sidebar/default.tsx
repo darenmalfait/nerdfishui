@@ -491,11 +491,11 @@ export default function SidebarExample() {
 					</header>
 					<div className="flex flex-1 flex-col gap-4 p-4 pt-0">
 						<div className="grid auto-rows-min grid-cols-3 gap-4">
-							<div className="bg-background-muted/50 aspect-video rounded-xl" />
-							<div className="bg-background-muted/50 aspect-video rounded-xl" />
-							<div className="bg-background-muted/50 aspect-video rounded-xl" />
+							<div className="bg-background-muted/50 rounded-container aspect-video" />
+							<div className="bg-background-muted/50 rounded-container aspect-video" />
+							<div className="bg-background-muted/50 rounded-container aspect-video" />
 						</div>
-						<div className="bg-background-muted/50 min-h-min flex-1 rounded-xl" />
+						<div className="bg-background-muted/50 rounded-container min-h-min flex-1" />
 					</div>
 				</SidebarInset>
 			</SidebarProvider>

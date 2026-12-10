@@ -31,14 +31,13 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 
-// Priority icon component
 const PriorityIconIcon = ({ priority }: { priority: string }) => {
 	const colors = {
-		low: 'bg-green-500',
-		medium: 'bg-yellow-500',
-		high: 'bg-violet-500',
-		urgent: 'bg-orange-500',
-		critical: 'bg-red-500',
+		low: 'bg-foreground-subtle',
+		medium: 'bg-info',
+		high: 'bg-warning',
+		urgent: 'bg-destructive',
+		critical: 'bg-inverse',
 	}
 	return (
 		<div
@@ -51,7 +50,6 @@ const PriorityIconIcon = ({ priority }: { priority: string }) => {
 }
 
 export default function FiltersExample() {
-	// Example: All Possible Filter Field Types with Grouping
 	const fields: FilterFieldConfig[] = [
 		{
 			group: 'Basic',
@@ -113,12 +111,12 @@ export default function FiltersExample() {
 						{
 							value: 'in-progress',
 							label: 'In Progress',
-							icon: <AlertCircleIcon className="size-3 text-yellow-500" />,
+							icon: <AlertCircleIcon className="text-info size-3" />,
 						},
 						{
 							value: 'done',
 							label: 'Done',
-							icon: <CheckCircleIcon className="size-3 text-green-500" />,
+							icon: <CheckCircleIcon className="text-success size-3" />,
 						},
 						{
 							value: 'cancelled',
@@ -172,22 +170,22 @@ export default function FiltersExample() {
 						{
 							value: 'john',
 							label: 'John Doe',
-							icon: <div className="size-3 rounded-full bg-blue-400" />,
+							icon: <div className="bg-chart-1 size-3 rounded-full" />,
 						},
 						{
 							value: 'jane',
 							label: 'Jane Smith',
-							icon: <div className="size-3 rounded-full bg-green-400" />,
+							icon: <div className="bg-chart-2 size-3 rounded-full" />,
 						},
 						{
 							value: 'bob',
 							label: 'Bob Johnson',
-							icon: <div className="size-3 rounded-full bg-purple-400" />,
+							icon: <div className="bg-chart-3 size-3 rounded-full" />,
 						},
 						{
 							value: 'unassigned',
 							label: 'Unassigned',
-							icon: <BuildingIcon className="size-3 text-gray-400" />,
+							icon: <BuildingIcon className="text-foreground-subtle size-3" />,
 						},
 					],
 				},
@@ -202,17 +200,17 @@ export default function FiltersExample() {
 						{
 							value: 'premium',
 							label: 'Premium',
-							icon: <StarIcon className="size-3 text-yellow-500" />,
+							icon: <StarIcon className="text-warning size-3" />,
 						},
 						{
 							value: 'standard',
 							label: 'Standard',
-							icon: <BuildingIcon className="size-3 text-blue-500" />,
+							icon: <BuildingIcon className="text-info size-3" />,
 						},
 						{
 							value: 'trial',
 							label: 'Trial',
-							icon: <ClockIcon className="size-3 text-gray-500" />,
+							icon: <ClockIcon className="text-foreground-muted size-3" />,
 						},
 					],
 				},

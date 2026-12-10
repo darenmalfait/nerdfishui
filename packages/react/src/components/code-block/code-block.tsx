@@ -10,12 +10,12 @@ import { languageLabel } from './language-registry'
 
 const COPY_TIMEOUT = 1500
 
-/** Chrome height for the absolute header bar (Blume: 2.75rem). */
+/** The header is absolutely positioned, so the code needs matching top padding. */
 const HEADER_HEIGHT_CLASS = 'h-11'
 const HEADER_PADDING_CLASS = 'pt-11'
-/** Clearance for the absolute copy control (Blume: 3rem). */
+/** Keeps the first line of code from running under the copy button. */
 const COPY_CLEARANCE_CLASS = 'pe-14'
-/** Blume mono leading — no semantic token for 1.55. */
+/** No line-height token fits monospace code. */
 const CODE_LEADING_CLASS = 'leading-[1.55]'
 
 interface CodeHighlighter {
@@ -221,7 +221,6 @@ export function CodeBlockCode({
 	const classNames = cn(
 		'w-full overflow-hidden',
 		'[&>pre]:font-inherit [&>pre]:m-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:text-inherit',
-		// 24rem scroll cap matches Blume prose code blocks
 		'[&_code]:block [&_code]:max-h-96 [&_code]:overflow-auto',
 		'[&_code]:px-friends [&_code]:pb-best-friends',
 		className,

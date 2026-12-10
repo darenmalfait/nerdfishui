@@ -21,13 +21,12 @@ import {
 } from 'lucide-react'
 import { useCallback, useState } from 'react'
 
-// Priority icon component
 const PriorityIcon = ({ priority }: { priority: string }) => {
 	const colors = {
-		low: 'text-green-500',
-		medium: 'text-yellow-500',
-		high: 'text-orange-500',
-		urgent: 'text-red-500',
+		low: 'text-foreground-subtle',
+		medium: 'text-info',
+		high: 'text-warning',
+		urgent: 'text-destructive',
 	}
 	return <Star className={colors[priority as keyof typeof colors]} />
 }

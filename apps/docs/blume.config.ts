@@ -2,7 +2,7 @@ import { defineConfig } from 'blume'
 
 export default defineConfig({
 	title: 'Nerdfishui',
-	description: 'User-friendly UI components built with Tailwind CSS',
+	description: 'React components and design tokens for Tailwind CSS',
 	content: {
 		root: 'content',
 	},
