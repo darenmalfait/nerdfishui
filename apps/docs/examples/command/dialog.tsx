@@ -26,7 +26,8 @@ export default function CommandDialogExample() {
 
 	React.useEffect(() => {
 		const down = (e: KeyboardEvent) => {
-			if (!(e.key === 'j' && (e.metaKey || e.ctrlKey))) {
+			const isShortcut = e.key === 'j' && (e.metaKey || e.ctrlKey)
+			if (!isShortcut) {
 				return
 			}
 

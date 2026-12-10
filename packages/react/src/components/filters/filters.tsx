@@ -626,13 +626,12 @@ function FilterInput<T = unknown>({
 	)
 }
 
-function FilterFieldAddon({
-	slot,
-	children,
-}: {
+interface FilterFieldAddonProps {
 	slot: 'filters-prefix' | 'filters-suffix'
 	children: ReactNode
-}) {
+}
+
+function FilterFieldAddon({ slot, children }: FilterFieldAddonProps) {
 	const context = useFilterContext()
 
 	if (!children) {
@@ -761,14 +760,12 @@ interface SelectOptionsPopoverProps<T = unknown> {
 interface SelectedOptionsGroupProps<T = unknown> {
 	options: FilterOption<T>[]
 	heading?: string
-	isEmphasized?: boolean
 	onSelect: (option: FilterOption<T>) => void
 }
 
 function SelectedOptionsGroup<T = unknown>({
 	options,
 	heading,
-	isEmphasized = false,
 	onSelect,
 }: SelectedOptionsGroupProps<T>) {
 	if (options.length === 0) {
@@ -780,16 +777,12 @@ function SelectedOptionsGroup<T = unknown>({
 			{options.map((option) => (
 				<CommandItem
 					key={String(option.value)}
-					className={cn('rounded-inner', 'group flex items-center gap-2')}
+					className="rounded-inner"
 					onSelect={() => onSelect(option)}
 				>
 					{option.icon ?? null}
-					<span className={cn('truncate', isEmphasized && 'text-foreground')}>
-						{option.label}
-					</span>
-					<CheckIcon
-						className={cn('ms-auto', isEmphasized && 'text-foreground')}
-					/>
+					<span className="truncate">{option.label}</span>
+					<CheckIcon className="text-foreground ms-auto" />
 				</CommandItem>
 			))}
 		</CommandGroup>
@@ -818,7 +811,7 @@ function AvailableOptionsGroup<T = unknown>({
 				{options.map((option) => (
 					<CommandItem
 						key={String(option.value)}
-						className={cn('rounded-inner', 'group flex items-center gap-2')}
+						className="rounded-inner"
 						value={option.label}
 						onSelect={() => onSelect(option)}
 					>
@@ -941,7 +934,6 @@ function SelectOptionsPopover<T = unknown>({
 						<SelectedOptionsGroup
 							options={selectedOptions}
 							heading={field.label ?? 'Selected'}
-							isEmphasized
 							onSelect={handleInlineDeselect}
 						/>
 						<AvailableOptionsGroup
@@ -1469,7 +1461,6 @@ function FilterValueSelector<T = unknown>({
 						<CommandEmpty>{context.i18n.noResultsFound}</CommandEmpty>
 						<SelectedOptionsGroup
 							options={selectedOptions}
-							isEmphasized
 							onSelect={handleDeselect}
 						/>
 						<AvailableOptionsGroup

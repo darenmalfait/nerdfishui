@@ -62,22 +62,20 @@ export default function AttachmentGroupExample() {
 	return (
 		<div className="py-casual mx-auto w-full max-w-sm">
 			<AttachmentGroup className="w-full">
-				{items.map((item) => {
-					return (
-						<Attachment key={item.name} className="w-64">
-							<AttachmentItemMedia item={item} />
-							<AttachmentContent>
-								<AttachmentTitle>{item.name}</AttachmentTitle>
-								<AttachmentDescription>{item.meta}</AttachmentDescription>
-							</AttachmentContent>
-							<AttachmentActions>
-								<AttachmentAction aria-label={`Remove ${item.name}`}>
-									<XIcon />
-								</AttachmentAction>
-							</AttachmentActions>
-						</Attachment>
-					)
-				})}
+				{items.map((item) => (
+					<Attachment key={item.name} className="w-64">
+						<AttachmentItemMedia item={item} />
+						<AttachmentContent>
+							<AttachmentTitle>{item.name}</AttachmentTitle>
+							<AttachmentDescription>{item.meta}</AttachmentDescription>
+						</AttachmentContent>
+						<AttachmentActions>
+							<AttachmentAction aria-label={`Remove ${item.name}`}>
+								<XIcon />
+							</AttachmentAction>
+						</AttachmentActions>
+					</Attachment>
+				))}
 			</AttachmentGroup>
 		</div>
 	)

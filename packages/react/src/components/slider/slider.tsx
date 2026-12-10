@@ -55,12 +55,11 @@ export function Slider({
 		}
 	}
 
-	const [showTooltipState, setShowTooltipState] = useState(false)
+	const [isTooltipOpen, setIsTooltipOpen] = useState(false)
 
 	const handlePointerDown = () => {
-		if (!showTooltip) return
-		setShowTooltipState(true)
-		document.addEventListener('pointerup', () => setShowTooltipState(false), {
+		setIsTooltipOpen(true)
+		document.addEventListener('pointerup', () => setIsTooltipOpen(false), {
 			once: true,
 		})
 	}
@@ -89,7 +88,7 @@ export function Slider({
 								// eslint-disable-next-line react-x/no-array-index-key -- thumbs are positional
 								key={index}
 								value={thumbValue}
-								isOpen={showTooltipState}
+								isOpen={isTooltipOpen}
 								side={props.orientation === 'vertical' ? 'right' : 'top'}
 								tooltipContent={tooltipContent}
 								onPointerDown={handlePointerDown}
@@ -123,7 +122,7 @@ function SliderTooltipThumb({
 					render={<SliderThumb onPointerDown={onPointerDown} />}
 				/>
 				<TooltipContent
-					className="px-2 py-1 text-xs"
+					className="px-best-friends py-bff text-xs"
 					sideOffset={8}
 					side={side}
 				>

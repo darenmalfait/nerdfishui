@@ -96,16 +96,16 @@ export function SidebarProvider({
 
 	const setOpen = useCallback(
 		(value: boolean | ((value: boolean) => boolean)) => {
-			const isOpenState =
+			const isNextOpen =
 				typeof value === 'function' ? value(openRef.current) : value
 			if (setOpenPropRef.current) {
-				setOpenPropRef.current(isOpenState)
+				setOpenPropRef.current(isNextOpen)
 			} else {
-				_setOpen(isOpenState)
+				_setOpen(isNextOpen)
 			}
 
 			// This sets the cookie to keep the sidebar state.
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${isOpenState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+			document.cookie = `${SIDEBAR_COOKIE_NAME}=${isNextOpen}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
 		},
 		[],
 	)
@@ -118,10 +118,10 @@ export function SidebarProvider({
 	// Adds a keyboard shortcut to toggle the sidebar.
 	useMountEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (!(
+			const isShortcut =
 				event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
 				(event.metaKey || event.ctrlKey)
-			)) {
+			if (!isShortcut) {
 				return
 			}
 
