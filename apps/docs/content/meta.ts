@@ -15,5 +15,6 @@ export default defineMeta({
 		'duration',
 		'easing',
 		'migrating-to-v2',
+		'migrating-to-v3',
 	],
 })

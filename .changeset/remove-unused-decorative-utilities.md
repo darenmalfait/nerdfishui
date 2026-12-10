@@ -9,3 +9,5 @@ Remove unused decorative utilities.
 - `bg-blurred`.
 
 `cn` (`@nerdfish/utils`) no longer lists the removed animation names.
+
+See the v3 migration guide for replacements.

@@ -1,0 +1,54 @@
+---
+title: 'Migrating to v3'
+description: 'Update Phone Input to its new API and replace the removed decorative utilities.'
+sidebar:
+  label: 'Migrating to v3'
+  order: 11
+---
+
+v3 rebuilds Phone Input and removes utilities that no component used. If you don't use `PhoneInput`, `bg-blurred` or the `shake` / `pop` / `rubber` / `squeeze` / `loader` animations, you can upgrade without code changes. Check [Smaller changes](#3-smaller-changes) for visual differences.
+
+## 1. Phone Input
+
+`PhoneInput` is rebuilt on [`react-international-phone`](https://github.com/ybrusentsov/react-international-phone) instead of `react-phone-number-input`. It loads about 10 KB gzipped instead of about 107 KB, and flags load in a separate chunk the first time they're shown.
+
+```tsx
+// v2
+<PhoneInput defaultCountry="BE" international value={phone} onChange={setPhone} />
+
+// v3
+<PhoneInput defaultCountry="be" value={phone} onChange={setPhone} />
+```
+
+- **Country codes are lowercase.** `defaultCountry="BE"` becomes `defaultCountry="be"`. The exported `CountryCode` type changes the same way.
+- **`react-phone-number-input` props are gone**: `international`, `withCountryCallingCode`, `countrySelectComponent`, `flagComponent`, `smartCaret` and the rest. The input shows the dial code before the number.
+- **`scrollAreaClassName` is removed.** The country list scrolls on its own. `popupClassName` still styles the popup.
+- **New props:** `preferredCountries` (listed first), `countries` (limit the list), `locale` (country names), `searchPlaceholder` and `emptyText`.
+- **`value` and `onChange` still use E.164 strings** (`+32470123456`). `onChange` now sends `''` when only the dial code is left, so a `required` or `min(1)` check catches an empty field.
+- **Validation is not built in.** v2 pulled in `libphonenumber-js` through `react-phone-number-input`; v3 doesn't. If you validated numbers, add it yourself:
+
+```tsx
+import { isValidPhoneNumber } from 'libphonenumber-js'
+
+const schema = z.object({
+	phone: z.string().refine(isValidPhoneNumber, 'Enter a valid phone number.'),
+})
+```
+
+## 2. Removed utilities
+
+- **Animations:** `animate-shake`, `animate-pop`, `animate-rubber`, `animate-squeeze`, `animate-loader` and `animate-loader-inner` are gone, with their keyframes. To keep one, copy its `@keyframes` block and `--animate-*` variable from the v2 `tokens.css` into your own stylesheet.
+- **`bg-blurred`** is gone. Use a solid `bg-surface`, or write the blur in your own CSS if the design needs it.
+
+## 3. Smaller changes
+
+These need no code changes, but you might notice them.
+
+- **Reduced motion:** Spinner, the toast loading icon, Skeleton's pulse, Marquee, the Input OTP caret, and the open and close animations of Dropdown Menu, Context Menu, Select and Sheet now use `motion-safe:`. Users who ask for reduced motion see them without movement.
+- **`className` merges instead of replacing** on `CommandEmpty`, `ContextMenuPositioner`, `SelectPositioner` and `Toaster`. Before, `CommandEmpty` ignored it and the others dropped their own classes. Check overrides that relied on that.
+- **Buttons don't submit forms:** the buttons inside Filters, Phone Input and the Sidebar rail have `type="button"`.
+- **`FieldError`** drops duplicate messages, and renders nothing when no error has a message.
+- **Skeleton** uses the `bg-state-selected` tint. It looks the same in light mode and is 1% stronger in dark mode.
+- **Filters** applies `selectedOptionsClassName` in every select field, and the check mark on a selected option always uses the foreground color.
+- **`Combobox` is typed by its items.** `value`, `onValueChange`, `filter` and the other callbacks take your item type instead of `unknown`. Callbacks annotated with a different type now fail to compile; fix the annotation.
+- **Renamed types:** `CustomTooltipProps` is now `ChartTooltipContentProps`, and `SideMenuSubProps` is now `SidebarMenuSubProps`. The old names still work but are deprecated.
