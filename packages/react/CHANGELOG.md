@@ -1,5 +1,65 @@
 # @nerdfish/react
 
+## 3.0.0
+
+### Major Changes
+
+- Rebuild `PhoneInput` on `react-international-phone`.
+
+  - About 10 KB gzipped instead of about 107 KB. Flags load as a separate chunk
+    on first use.
+  - Formats as you type and switches country when you type or paste a dial code.
+  - The country picker searches by name, ISO code and dial code, shows
+    translated country names, and supports `preferredCountries` and `countries`.
+  - Breaking: country codes are lowercase (`'be'`), and the
+    `react-phone-number-input` props and `scrollAreaClassName` are removed. See
+    the v3 migration guide.
+
+- Remove unused decorative utilities.
+
+  - `animate-shake`, `animate-pop`, `animate-rubber`, `animate-squeeze`,
+    `animate-loader` and `animate-loader-inner`, with their keyframes. No
+    component used them.
+  - `bg-blurred`.
+
+  `cn` (`@nerdfish/utils`) no longer lists the removed animation names.
+
+  See the v3 migration guide for replacements.
+
+### Patch Changes
+
+- `Combobox` passes its item type through to `value`, `onValueChange`, `filter`
+  and the other item callbacks, instead of typing them as `unknown`.
+
+- Fixes from the `@nerdfish/config` 4.4.0 lint rules.
+
+  - `className` now merges with the defaults on `CommandEmpty`,
+    `ContextMenuPositioner`, `SelectPositioner` and `Toaster`. Before,
+    `CommandEmpty` dropped it and the others replaced their own classes with it.
+  - Buttons inside Filters, Phone Input and the Sidebar rail have
+    `type="button"`, so they no longer submit a surrounding form.
+  - `FieldError` drops duplicate messages, and renders nothing when no error has
+    a message.
+  - Filters applies `selectedOptionsClassName` to the selected-option icons in
+    every select field, not only some. The check mark on a selected option is
+    the foreground color in every option list.
+  - Context values in Chart, Filters, Number Input, Radio Group, Switch, Tabs
+    and Toggle Group are memoized, so consumers re-render less.
+  - Renamed `CustomTooltipProps` to `ChartTooltipContentProps` and
+    `SideMenuSubProps` to `SidebarMenuSubProps`. The old names remain as
+    deprecated aliases.
+
+- Filters and Slider import their sibling components (Command, Dropdown Menu,
+  Popover, Switch, Tooltip) by relative path instead of through
+  `@nerdfish/react/*`, so the built package no longer imports itself.
+
+- Skeleton uses the `bg-state-selected` tint instead of `bg-inverse/10`. The
+  Number Input scrub cursor no longer has a drop shadow.
+
+- Updated dependencies
+  [[`dfd7439`](https://github.com/darenmalfait/nerdfishui/commit/dfd7439980609a58166f60f347607462395035a9)]:
+  - @nerdfish/utils@3.1.1
+
 ## 2.0.0
 
 ### Major Changes
