@@ -5,13 +5,14 @@ import {
 	Slider as SliderPrimitive,
 	type SliderRootChangeEventDetails,
 } from '@base-ui/react/slider'
+import { cn } from '@nerdfish/utils/class'
+
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from '@nerdfish/react/tooltip'
-import { cn } from '@nerdfish/utils/class'
+} from '../tooltip/tooltip'
 
 export type SliderProps = ComponentProps<typeof SliderPrimitive.Root> & {
 	showTooltip?: boolean

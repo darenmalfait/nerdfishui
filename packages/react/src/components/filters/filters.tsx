@@ -15,6 +15,9 @@ import {
 	useMemo,
 	useState,
 } from 'react'
+import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
+import { AlertCircleIcon, CheckIcon, PlusIcon, XIcon } from 'lucide-react'
+
 import {
 	Command,
 	CommandEmpty,
@@ -23,26 +26,16 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from '@nerdfish/react/command'
+} from '../command/command'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from '@nerdfish/react/dropdown-menu'
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from '@nerdfish/react/popover'
-import { Switch } from '@nerdfish/react/switch'
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from '@nerdfish/react/tooltip'
-import { cva, cn, type VariantProps } from '@nerdfish/utils/class'
-import { AlertCircleIcon, CheckIcon, PlusIcon, XIcon } from 'lucide-react'
+} from '../dropdown-menu/dropdown-menu'
+import { Popover, PopoverContent, PopoverTrigger } from '../popover/popover'
+import { Switch } from '../switch/switch'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip/tooltip'
 
 import { DEFAULT_FILTERS_I18N, type FiltersI18nConfig } from './config'
 import {
